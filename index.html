@@ -1,0 +1,2166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#060d1f" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Luz Amazonas • Puerto Ayacucho</title>
+  <style>
+    /* ==========================================================================
+       TOKENS DE DISEÑO (Dark Midnight Blue + Bento Grid + Glassmorphism)
+       ========================================================================== */
+    :root {
+      --bg-deep: #060d1f;
+      --bg-mid: #0a1630;
+      --glass-bg: rgba(9, 19, 40, 0.62);
+      --glass-bg-strong: rgba(7, 15, 34, 0.78);
+      --glass-border: rgba(255, 255, 255, 0.13);
+      --glass-border-bright: rgba(255, 255, 255, 0.24);
+      --glass-shadow: 0 18px 42px rgba(2, 6, 18, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+
+      /* Estado reactivo (actualizado en body.state-on / body.state-off) */
+      --accent: #00e5ff;
+      --accent-2: #10b981;
+      --accent-soft: rgba(16, 185, 129, 0.16);
+      --accent-border: rgba(0, 229, 255, 0.42);
+      --accent-glow: rgba(0, 229, 255, 0.28);
+
+      /* Colores de circuitos */
+      --c0: #38bdf8;
+      --c1: #f59e0b;
+      --c2: #c084fc;
+
+      --radius-xl: 22px;
+      --radius-md: 15px;
+      --radius-sm: 11px;
+      --map-opacity: 0.45;
+    }
+
+    body.state-on {
+      --accent: #00e5ff;
+      --accent-2: #10b981;
+      --accent-soft: rgba(16, 185, 129, 0.15);
+      --accent-border: rgba(16, 185, 129, 0.45);
+      --accent-glow: rgba(0, 229, 255, 0.26);
+    }
+
+    body.state-off {
+      --accent: #f59e0b;
+      --accent-2: #ef4444;
+      --accent-soft: rgba(239, 68, 68, 0.16);
+      --accent-border: rgba(239, 68, 68, 0.48);
+      --accent-glow: rgba(245, 158, 11, 0.30);
+    }
+
+    /* ==========================================================================
+       RESET Y BASE
+       ========================================================================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg-deep);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.4;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    svg.icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* ==========================================================================
+       FONDO: MAPA MIDNIGHT BLUE + PNG PERSONALIZADO + GRADIENT MESH REACTIVO
+       ========================================================================== */
+    .bg-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      background: radial-gradient(circle at 75% 18%, #0d1e40 0%, var(--bg-deep) 74%);
+      pointer-events: none;
+    }
+
+    #mapCanvas,
+    #customBgImg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: var(--map-opacity);
+      transition: opacity 0.25s ease;
+    }
+
+    #customBgImg {
+      display: none;
+    }
+
+    .mesh-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: 0.24;
+      mix-blend-mode: screen;
+      transition: background 1s ease;
+      will-change: transform;
+    }
+
+    .orb-1 {
+      width: 56vmax;
+      height: 56vmax;
+      top: -18vmax;
+      right: -12vmax;
+      background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+      animation: floatOrb1 20s ease-in-out infinite alternate;
+    }
+
+    .orb-2 {
+      width: 50vmax;
+      height: 50vmax;
+      bottom: -16vmax;
+      left: -14vmax;
+      background: radial-gradient(circle, var(--accent-2) 0%, transparent 70%);
+      animation: floatOrb2 24s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatOrb1 {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-4vmax, 4vmax) scale(1.07); }
+    }
+
+    @keyframes floatOrb2 {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(4vmax, -4vmax) scale(1.08); }
+    }
+
+    .map-coords {
+      position: fixed;
+      bottom: 10px;
+      right: 14px;
+      z-index: 1;
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(186, 214, 255, 0.30);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* ==========================================================================
+       CONTENEDOR PRINCIPAL Y HEADER COMPACTO
+       ========================================================================== */
+    .app-shell {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 14px 14px calc(24px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .top-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, rgba(0, 229, 255, 0.2), rgba(16, 185, 129, 0.16));
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      transition: color 0.4s ease;
+    }
+
+    .brand-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .action-chip {
+      height: 36px;
+      padding: 0 11px;
+      border-radius: 999px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--glass-border);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: transform 0.14s ease, background 0.2s ease, border-color 0.2s ease;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.26);
+    }
+
+    .action-chip:hover {
+      background: rgba(255, 255, 255, 0.11);
+      border-color: var(--glass-border-bright);
+    }
+
+    .action-chip:active {
+      transform: scale(0.96);
+    }
+
+    .action-chip svg.icon {
+      width: 15px;
+      height: 15px;
+      color: var(--accent);
+    }
+
+    .action-chip.highlight {
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+    }
+
+    /* ==========================================================================
+       BENTO GRID ADAPTABLE (VERTICAL: 1 COLUMNA | HORIZONTAL/PC: 2 COLUMNAS)
+       ========================================================================== */
+    .main-bento {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+
+    .col-left,
+    .col-right {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    @media (orientation: landscape) and (min-width: 680px), (min-width: 880px) {
+      .app-shell {
+        padding: 16px 22px 24px;
+      }
+
+      .main-bento {
+        grid-template-columns: minmax(320px, 1fr) minmax(360px, 1.18fr);
+        gap: 16px;
+        align-items: stretch;
+      }
+
+      .col-right .schedule-card {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .schedule-list {
+        flex: 1;
+      }
+    }
+
+    /* ==========================================================================
+       TARJETAS GLASSMORPHISM
+       ========================================================================== */
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px) saturate(140%);
+      -webkit-backdrop-filter: blur(16px) saturate(140%);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-xl);
+      padding: 16px;
+      box-shadow: var(--glass-shadow);
+      position: relative;
+    }
+
+    .card-kicker {
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 11px;
+    }
+
+    /* ==========================================================================
+       TARJETA PROTAGONISTA (ESTADO EN VIVO)
+       ========================================================================== */
+    .hero-card {
+      border-color: var(--accent-border);
+      background: linear-gradient(155deg, var(--accent-soft) 0%, var(--glass-bg-strong) 62%);
+      transition: border-color 0.45s ease, background 0.45s ease;
+    }
+
+    .hero-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+      box-shadow: 0 0 18px var(--accent-glow);
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 9px var(--accent);
+      animation: pulseDot 1.8s infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.75); }
+    }
+
+    .clock-badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      background: rgba(0, 0, 0, 0.25);
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .hero-countdown {
+      text-align: center;
+      margin: 14px 0 12px;
+    }
+
+    .hero-label {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .hero-timer {
+      font-size: clamp(2.4rem, 7vw, 3.35rem);
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      line-height: 1.08;
+      margin: 3px 0 4px;
+      color: var(--text-primary);
+      text-shadow: 0 0 24px var(--accent-glow);
+    }
+
+    .hero-next {
+      font-size: 0.82rem;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.7rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .progress-track {
+      height: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      box-shadow: 0 0 12px var(--accent-glow);
+      transition: width 0.5s ease;
+    }
+
+    .city-now-strip {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: rgba(0, 0, 0, 0.26);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.76rem;
+    }
+
+    .city-now-strip strong {
+      color: var(--text-primary);
+      display: block;
+      font-size: 0.82rem;
+    }
+
+    .calib-tag {
+      display: none;
+      margin-top: 10px;
+      padding: 7px 10px;
+      border-radius: 10px;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.38);
+      color: #fde68a;
+      font-size: 0.72rem;
+      font-weight: 600;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .calib-tag.visible {
+      display: flex;
+    }
+
+    /* ==========================================================================
+       SELECTOR DE CIRCUITO (3 PILLS CON RELIEVE SUTIL)
+       ========================================================================== */
+    .tactile-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-md);
+      color: var(--text-primary);
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.14s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 6px 14px rgba(0, 0, 0, 0.24);
+    }
+
+    .tactile-btn:hover {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .tactile-btn:active {
+      transform: scale(0.97);
+    }
+
+    .circuit-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .circuit-btn {
+      padding: 11px 7px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 4px;
+    }
+
+    .circuit-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+    }
+
+    .circuit-btn[data-c="0"] .circuit-dot { background: var(--c0); box-shadow: 0 0 9px var(--c0); }
+    .circuit-btn[data-c="1"] .circuit-dot { background: var(--c1); box-shadow: 0 0 9px var(--c1); }
+    .circuit-btn[data-c="2"] .circuit-dot { background: var(--c2); box-shadow: 0 0 9px var(--c2); }
+
+    .circuit-btn .c-title {
+      font-size: 0.8rem;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .circuit-btn .c-desc {
+      font-size: 0.64rem;
+      color: var(--text-secondary);
+      line-height: 1.2;
+    }
+
+    .circuit-btn.active {
+      background: rgba(255, 255, 255, 0.13);
+      border-color: var(--accent-border);
+      box-shadow: 0 0 18px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+
+    /* ==========================================================================
+       TARJETAS BENTO COMPACTAS (PRÓXIMO CORTE & RESUMEN DEL DÍA)
+       ========================================================================== */
+    .mini-bento-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .mini-stat-card {
+      padding: 14px;
+    }
+
+    .mini-stat-value {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    .mini-stat-sub {
+      font-size: 0.72rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-top: 4px;
+      line-height: 1.3;
+    }
+
+    /* ==========================================================================
+       CRONOGRAMA DEL DÍA (COLUMNA DERECHA EN HORIZONTAL)
+       ========================================================================== */
+    .date-bar {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .date-input {
+      flex: 1;
+      min-width: 0;
+      height: 38px;
+      background: rgba(4, 11, 24, 0.58);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 0 10px;
+      text-align: center;
+      color-scheme: dark;
+    }
+
+    .today-btn {
+      height: 38px;
+      padding: 0 12px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .today-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    .schedule-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+
+    .block-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: rgba(4, 11, 24, 0.48);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-left: 4px solid transparent;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .block-row[data-c="0"] { border-left-color: var(--c0); }
+    .block-row[data-c="1"] { border-left-color: var(--c1); }
+    .block-row[data-c="2"] { border-left-color: var(--c2); }
+
+    .block-row.is-mine {
+      background: rgba(239, 68, 68, 0.14);
+      border-color: rgba(239, 68, 68, 0.35);
+    }
+
+    .block-row.is-now {
+      box-shadow: 0 0 0 1.5px var(--accent), 0 0 16px var(--accent-glow);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .block-time {
+      font-size: 0.79rem;
+      font-weight: 800;
+      white-space: nowrap;
+      color: var(--text-primary);
+    }
+
+    .block-info {
+      text-align: right;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .block-sector {
+      font-size: 0.79rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .block-row.is-mine .block-sector,
+    .block-row.is-now .block-sector {
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+
+    .badge-group {
+      display: inline-flex;
+      gap: 5px;
+      margin-top: 2px;
+    }
+
+    .mini-badge {
+      font-size: 0.58rem;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .mini-badge.now {
+      background: var(--accent);
+      color: #04101f;
+    }
+
+    .mini-badge.mine {
+      background: #ef4444;
+      color: #fff;
+    }
+
+    .primary-action {
+      width: 100%;
+      height: 44px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #04101f;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 10px 24px var(--accent-glow);
+      transition: transform 0.14s ease, filter 0.2s ease;
+    }
+
+    .primary-action:hover { filter: brightness(1.06); }
+    .primary-action:active { transform: scale(0.97); }
+
+    /* ==========================================================================
+       MODALES GLASSMORPHISM
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(3, 8, 20, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 480px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: rgba(9, 19, 40, 0.88);
+      backdrop-filter: blur(22px) saturate(150%);
+      -webkit-backdrop-filter: blur(22px) saturate(150%);
+      border: 1px solid var(--glass-border-bright);
+      border-radius: var(--radius-xl);
+      padding: 18px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      transform: translateY(14px) scale(0.98);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-backdrop.open .modal-card {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .modal-title {
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    .modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-primary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      height: 40px;
+      background: rgba(4, 11, 24, 0.66);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0 12px;
+      color-scheme: dark;
+    }
+
+    .offset-chips {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-top: 7px;
+    }
+
+    .offset-chip {
+      height: 32px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .format-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .format-btn {
+      padding: 9px 8px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .format-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      background: rgba(4, 11, 24, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: var(--radius-sm);
+      margin-bottom: 12px;
+    }
+
+    .switch {
+      position: relative;
+      width: 44px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.25s ease;
+    }
+
+    .slider::before {
+      content: "";
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      left: 3px;
+      top: 3px;
+      border-radius: 50%;
+      background: #fff;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .switch input:checked + .slider {
+      background: var(--accent);
+    }
+
+    .switch input:checked + .slider::before {
+      transform: translateX(20px);
+    }
+
+    .poster-preview-shell {
+      background: rgba(3, 8, 18, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-md);
+      padding: 8px;
+      display: flex;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    #posterCanvas {
+      width: 100%;
+      max-width: 280px;
+      height: auto;
+      border-radius: 10px;
+      display: block;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+    }
+
+    .action-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .secondary-action {
+      height: 44px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .danger-btn {
+      width: 100%;
+      height: 38px;
+      margin-top: 9px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(239, 68, 68, 0.42);
+      background: rgba(239, 68, 68, 0.1);
+      color: #fca5a5;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .file-upload-label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 44px;
+      border-radius: var(--radius-sm);
+      border: 1px dashed var(--glass-border-bright);
+      background: rgba(255, 255, 255, 0.04);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 12px;
+    }
+
+    .range-input {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    /* ==========================================================================
+       TOAST
+       ========================================================================== */
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-80px);
+      z-index: 200;
+      background: rgba(8, 18, 38, 0.92);
+      backdrop-filter: blur(14px);
+      color: var(--text-primary);
+      border: 1px solid var(--accent-border);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.26s cubic-bezier(0.34, 1.56, 0.64, 1);
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body class="state-on">
+  <!-- FONDO: MAPA DE PUERTO AYACUCHO (PNG / VECTORIAL) + GRADIENT MESH -->
+  <div class="bg-stage" aria-hidden="true">
+    <canvas id="mapCanvas"></canvas>
+    <img id="customBgImg" alt="" />
+    <div class="mesh-orb orb-1"></div>
+    <div class="mesh-orb orb-2"></div>
+  </div>
+  <div class="map-coords" aria-hidden="true">PUERTO AYACUCHO · 5.6552° N / 67.6001° W</div>
+
+  <!-- PANTALLA PRINCIPAL ÚNICA -->
+  <main class="app-shell">
+    <header class="top-header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24" style="width:20px;height:20px;">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">Luz Amazonas</h1>
+          <p class="brand-sub">Puerto Ayacucho • Administración de Carga</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="action-chip" id="btnOpenBgModal">
+          <svg class="icon" viewBox="0 0 24 24">
+            <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon>
+            <line x1="8" y1="2" x2="8" y2="18"></line>
+            <line x1="16" y1="6" x2="16" y2="22"></line>
+          </svg>
+          Fondo
+        </button>
+        <button type="button" class="action-chip" id="btnOpenCalibModal">
+          <svg class="icon" viewBox="0 0 24 24">
+            <polyline points="23 4 23 10 17 10"></polyline>
+            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+          </svg>
+          Recalibrar
+        </button>
+        <button type="button" class="action-chip highlight" id="btnOpenImgModalTop">
+          <svg class="icon" viewBox="0 0 24 24">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+            <circle cx="8.5" cy="8.5" r="1.5"></circle>
+            <polyline points="21 15 16 10 5 21"></polyline>
+          </svg>
+          Imagen
+        </button>
+      </div>
+    </header>
+
+    <!-- TABLERO BENTO DE 1 PANTALLA -->
+    <div class="main-bento">
+      <!-- COLUMNA IZQUIERDA: EN VIVO + SELECTOR + TARJETAS RÁPIDAS -->
+      <div class="col-left">
+        <!-- 1. Tarjeta Protagonista -->
+        <article class="glass-card hero-card">
+          <div class="hero-top-row">
+            <span class="status-pill">
+              <span class="live-dot"></span>
+              <span id="heroStatusText">TIENE LUZ</span>
+            </span>
+            <span class="clock-badge tabular" id="liveClock">--:--:-- --</span>
+          </div>
+
+          <div class="hero-countdown">
+            <div class="hero-label" id="heroCountdownLabel">Próximo corte en</div>
+            <div class="hero-timer tabular" id="heroTimer">00:00:00</div>
+            <div class="hero-next" id="heroNextTime">Calculando...</div>
+          </div>
+
+          <div>
+            <div class="progress-meta tabular">
+              <span id="progressStart">--:--</span>
+              <span id="progressPct">0% del bloque</span>
+              <span id="progressEnd">--:--</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+          </div>
+
+          <div class="city-now-strip">
+            <div>
+              <span style="color:var(--text-secondary);">Sin luz ahora en la ciudad:</span>
+              <strong id="cityNowName">--</strong>
+            </div>
+            <span class="tabular" id="cityNowWindow" style="color:var(--accent);font-weight:700;white-space:nowrap;">--</span>
+          </div>
+
+          <div class="calib-tag" id="calibBanner">
+            <span>Ciclo recalibrado manualmente</span>
+            <button type="button" class="tactile-btn" style="padding:3px 8px;font-size:0.68rem;" id="btnCalibBannerEdit">Ajustar</button>
+          </div>
+        </article>
+
+        <!-- 2. Selector de Mi Circuito -->
+        <article class="glass-card">
+          <div class="card-kicker">
+            <span>Mi Circuito</span>
+            <span id="myCircuitLabel">Aramare</span>
+          </div>
+          <div class="circuit-grid" id="circuitSelector">
+            <button type="button" class="tactile-btn circuit-btn" data-c="0">
+              <span class="circuit-dot"></span>
+              <span class="c-title">Aramare</span>
+              <span class="c-desc">Aeropuerto</span>
+            </button>
+            <button type="button" class="tactile-btn circuit-btn" data-c="1">
+              <span class="circuit-dot"></span>
+              <span class="c-title">Gobernación</span>
+              <span class="c-desc">Exprés · Perico</span>
+            </button>
+            <button type="button" class="tactile-btn circuit-btn" data-c="2">
+              <span class="circuit-dot"></span>
+              <span class="c-title">Carinagua</span>
+              <span class="c-desc">Samariapo · Pavoni</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- 3. Tarjetas Bento Compactas -->
+        <div class="mini-bento-row">
+          <article class="glass-card mini-stat-card">
+            <div class="card-kicker" style="margin-bottom:6px;">
+              <span>Próximo Corte</span>
+            </div>
+            <div class="mini-stat-value tabular" id="nextOutageTime">--:--</div>
+            <div class="mini-stat-sub tabular" id="nextOutageIn">--</div>
+          </article>
+
+          <article class="glass-card mini-stat-card">
+            <div class="card-kicker" style="margin-bottom:6px;">
+              <span>Resumen del Día</span>
+            </div>
+            <div class="mini-stat-value tabular" id="dayTotalHours">-- horas</div>
+            <div class="mini-stat-sub" id="dayTotalSub">Sin luz ese día</div>
+          </article>
+        </div>
+      </div>
+
+      <!-- COLUMNA DERECHA: CRONOGRAMA COMPLETO DEL DÍA -->
+      <div class="col-right">
+        <article class="glass-card schedule-card">
+          <div class="card-kicker">
+            <span>Cronograma del Día</span>
+            <span id="schedulePrettyDate">--</span>
+          </div>
+
+          <div class="date-bar">
+            <button type="button" class="tactile-btn icon-btn" id="btnPrevDay" aria-label="Día anterior">
+              <svg class="icon" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            </button>
+            <input type="date" id="scheduleDateInput" class="date-input tabular" />
+            <button type="button" class="tactile-btn today-btn" id="btnToday">Hoy</button>
+            <button type="button" class="tactile-btn icon-btn" id="btnNextDay" aria-label="Día siguiente">
+              <svg class="icon" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </button>
+          </div>
+
+          <div class="schedule-list" id="scheduleList"></div>
+
+          <button type="button" class="primary-action" id="btnOpenImgModalMain">
+            <svg class="icon" viewBox="0 0 24 24">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+              <circle cx="8.5" cy="8.5" r="1.5"></circle>
+              <polyline points="21 15 16 10 5 21"></polyline>
+            </svg>
+            Generar Imagen del Día (PNG)
+          </button>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <!-- ========================================================================
+       MODAL 1: GENERAR IMAGEN DEL DÍA (PNG)
+       ======================================================================== -->
+  <div class="modal-backdrop" id="modalImage" role="dialog" aria-modal="true" aria-labelledby="modalImageTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modalImageTitle">Generar Imagen del Día (PNG)</h2>
+        <button type="button" class="modal-close" data-close="modalImage" aria-label="Cerrar">✕</button>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="imgDateInput">Fecha del cronograma</label>
+        <input type="date" id="imgDateInput" class="form-control tabular" />
+      </div>
+
+      <div class="form-label">Formato</div>
+      <div class="format-grid">
+        <button type="button" class="tactile-btn format-btn active" data-format="4:5">
+          Clásico (4:5)<br /><span style="font-size:0.65rem;opacity:0.7;">1080 × 1350</span>
+        </button>
+        <button type="button" class="tactile-btn format-btn" data-format="9:16">
+          Estado WhatsApp (9:16)<br /><span style="font-size:0.65rem;opacity:0.7;">1080 × 1920</span>
+        </button>
+      </div>
+
+      <div class="toggle-row">
+        <div>
+          <div style="font-size:0.82rem;font-weight:700;">Resaltar mi circuito</div>
+          <div style="font-size:0.68rem;color:var(--text-secondary);" id="imgHighlightDesc">Marca tus turnos en color de acento</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="chkHighlightMine" checked />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="poster-preview-shell">
+        <canvas id="posterCanvas" width="1080" height="1350"></canvas>
+      </div>
+
+      <div class="action-grid-2">
+        <button type="button" class="primary-action" id="btnDownloadPng">
+          <svg class="icon" viewBox="0 0 24 24">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          Descargar PNG
+        </button>
+        <button type="button" class="tactile-btn secondary-action" id="btnSharePng">
+          <svg class="icon" viewBox="0 0 24 24">
+            <circle cx="18" cy="5" r="3"></circle>
+            <circle cx="6" cy="12" r="3"></circle>
+            <circle cx="18" cy="19" r="3"></circle>
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+          </svg>
+          Compartir
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 2: RECALIBRAR CICLO
+       ======================================================================== -->
+  <div class="modal-backdrop" id="modalCalib" role="dialog" aria-modal="true" aria-labelledby="modalCalibTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modalCalibTitle">Recalibrar Ciclo</h2>
+        <button type="button" class="modal-close" data-close="modalCalib" aria-label="Cerrar">✕</button>
+      </div>
+
+      <p style="font-size:0.78rem;color:var(--text-secondary);margin-bottom:13px;">
+        Indica qué circuito está <strong>sin luz en este momento</strong> y la hora exacta en que comenzó ese bloque. Todo el calendario se ajustará automáticamente.
+      </p>
+
+      <div class="form-group">
+        <label class="form-label" for="calibCircuitSelect">Circuito sin luz en ese bloque</label>
+        <select id="calibCircuitSelect" class="form-control">
+          <option value="0">Aramare / Aeropuerto</option>
+          <option value="1">Gobernación / Exprés / Cerro Perico</option>
+          <option value="2">Carinagua / Samariapo / Pavoni</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="calibDateTime">Inicio del bloque actual</label>
+        <input type="datetime-local" id="calibDateTime" class="form-control tabular" />
+        <div class="offset-chips">
+          <button type="button" class="tactile-btn offset-chip" data-min="-60">-1h</button>
+          <button type="button" class="tactile-btn offset-chip" data-min="-30">-30m</button>
+          <button type="button" class="tactile-btn offset-chip" data-min="30">+30m</button>
+          <button type="button" class="tactile-btn offset-chip" data-min="60">+1h</button>
+        </div>
+      </div>
+
+      <button type="button" class="primary-action" id="btnApplyCalib">Guardar Recalibración</button>
+      <button type="button" class="danger-btn" id="btnResetCalib">Restablecer base (23 Dic · 3:00 am)</button>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 3: FONDO DE MAPA (PNG)
+       ======================================================================== -->
+  <div class="modal-backdrop" id="modalBg" role="dialog" aria-modal="true" aria-labelledby="modalBgTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modalBgTitle">Fondo de Mapa (PNG)</h2>
+        <button type="button" class="modal-close" data-close="modalBg" aria-label="Cerrar">✕</button>
+      </div>
+
+      <p style="font-size:0.78rem;color:var(--text-secondary);margin-bottom:13px;">
+        Carga tu imagen PNG/JPG del mapa de Puerto Ayacucho. Se redimensionará automáticamente para guardarse de forma permanente en tu dispositivo (también detecta <code>./fondo-mapa.png</code> si está en la misma carpeta).
+      </p>
+
+      <label class="file-upload-label" for="bgFileInput">
+        <svg class="icon" viewBox="0 0 24 24">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="17 8 12 3 7 8"></polyline>
+          <line x1="12" y1="3" x2="12" y2="15"></line>
+        </svg>
+        Seleccionar imagen PNG / JPG
+      </label>
+      <input type="file" id="bgFileInput" accept="image/*" style="display:none;" />
+
+      <div class="form-group">
+        <label class="form-label" for="mapOpacityRange">
+          Visibilidad del mapa: <strong id="mapOpacityVal" style="color:var(--text-primary);">45%</strong>
+        </label>
+        <input type="range" id="mapOpacityRange" class="range-input" min="15" max="100" value="45" />
+      </div>
+
+      <button type="button" class="danger-btn" id="btnResetBg">Quitar imagen y usar mapa vectorial</button>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* ==========================================================================
+       1. CONSTANTES Y ESTADO
+       ========================================================================== */
+    const CIRCUITS = [
+      { id: 0, short: "Aramare", full: "Aramare / Aeropuerto", color: "#38bdf8" },
+      { id: 1, short: "Gobernación", full: "Gobernación / Exprés / Cerro Perico", color: "#f59e0b" },
+      { id: 2, short: "Carinagua", full: "Carinagua / Samariapo / Pavoni", color: "#c084fc" }
+    ];
+
+    const BLOCK_MS = 3 * 60 * 60 * 1000; // 3 horas
+    // Referencia base: Miércoles 23 de Diciembre de 2026 a las 03:00 AM (hora local) -> Grupo 0
+    const DEFAULT_ANCHOR_MS = new Date(2026, 11, 23, 3, 0, 0, 0).getTime();
+    const DEFAULT_ANCHOR_CIRCUIT = 0;
+
+    const STORAGE_KEYS = {
+      circuit: "luz_amazonas_my_circuit",
+      anchorMs: "luz_amazonas_anchor_ms",
+      anchorCircuit: "luz_amazonas_anchor_circuit",
+      customBg: "luz_amazonas_custom_bg_v2",
+      mapOpacity: "luz_amazonas_map_opacity_v2"
+    };
+
+    const state = {
+      myCircuit: 0,
+      anchorMs: DEFAULT_ANCHOR_MS,
+      anchorCircuit: DEFAULT_ANCHOR_CIRCUIT,
+      isCustomCalib: false,
+      scheduleDateStr: "",
+      imgDateStr: "",
+      imgFormat: "4:5",
+      highlightMine: true,
+      loadedBgImage: null // HTMLImageElement listo para dibujar también en el afiche PNG
+    };
+
+    /* ==========================================================================
+       2. MOTOR MATEMÁTICO DEL CICLO CONTINUO (MÓDULO POSITIVO)
+       ========================================================================== */
+    function mod3(idx) {
+      return ((idx % 3) + 3) % 3;
+    }
+
+    function getBlockAt(ts) {
+      const idx = Math.floor((ts - state.anchorMs) / BLOCK_MS);
+      const startMs = state.anchorMs + idx * BLOCK_MS;
+      const endMs = startMs + BLOCK_MS;
+      const circuit = mod3(state.anchorCircuit + idx);
+      return { idx, startMs, endMs, circuit };
+    }
+
+    /**
+     * Devuelve los 8 bloques de 3 horas de la fecha local seleccionada
+     * (desde 12:00 am - 03:00 am hasta 09:00 pm - 12:00 am).
+     */
+    function getDailyBlocks(dateStr) {
+      const [y, m, d] = dateStr.split("-").map(Number);
+      const dayStart = new Date(y, m - 1, d, 0, 0, 0, 0).getTime();
+      const dayEnd = new Date(y, m - 1, d, 23, 59, 59, 999).getTime();
+
+      const blocks = [];
+      let cursor = getBlockAt(dayStart);
+      if (cursor.endMs <= dayStart) {
+        cursor = getBlockAt(dayStart + 1000);
+      }
+
+      while (cursor.startMs <= dayEnd && blocks.length < 8) {
+        blocks.push(cursor);
+        cursor = getBlockAt(cursor.endMs + 1000);
+      }
+      return blocks;
+    }
+
+    /* ==========================================================================
+       3. UTILIDADES DE FECHA Y FORMATO
+       ========================================================================== */
+    function toDateInputStr(date) {
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, "0");
+      const d = String(date.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function toDateTimeLocalStr(date) {
+      const hh = String(date.getHours()).padStart(2, "0");
+      const mm = String(date.getMinutes()).padStart(2, "0");
+      return `${toDateInputStr(date)}T${hh}:${mm}`;
+    }
+
+    function formatTime12h(ms) {
+      const d = new Date(ms);
+      const h = d.getHours();
+      const m = d.getMinutes();
+      const mm = String(m).padStart(2, "0");
+      if (h === 12 && m === 0) return "12:00 m";
+      if (h === 0) return `12:${mm} am`;
+      if (h < 12) return `${String(h).padStart(2, "0")}:${mm} am`;
+      if (h === 12) return `12:${mm} pm`;
+      return `${String(h - 12).padStart(2, "0")}:${mm} pm`;
+    }
+
+    function formatClockLive(date) {
+      const h = date.getHours();
+      const m = String(date.getMinutes()).padStart(2, "0");
+      const s = String(date.getSeconds()).padStart(2, "0");
+      const ampm = h >= 12 ? "pm" : "am";
+      return `${h % 12 || 12}:${m}:${s} ${ampm}`;
+    }
+
+    function formatCountdown(ms) {
+      const sec = Math.max(0, Math.floor(ms / 1000));
+      const h = String(Math.floor(sec / 3600)).padStart(2, "0");
+      const m = String(Math.floor((sec % 3600) / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return `${h}:${m}:${s}`;
+    }
+
+    function formatShortDuration(ms) {
+      const mins = Math.max(0, Math.round(ms / 60000));
+      const h = Math.floor(mins / 60);
+      const m = mins % 60;
+      if (h === 0) return `en ${m} min`;
+      return `en ${h}h ${m}m`;
+    }
+
+    function formatSpanishDate(dateStr, uppercase = false) {
+      const [y, m, d] = dateStr.split("-").map(Number);
+      const dt = new Date(y, m - 1, d);
+      const days = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
+      const months = [
+        "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
+        "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"
+      ];
+      const txt = `${days[dt.getDay()]}, ${d} de ${months[m - 1]} de ${y}`;
+      return uppercase ? txt.toUpperCase() : txt;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    /* ==========================================================================
+       4. FONDO DE MAPA (AUTO ./fondo-mapa.png + LOCALSTORAGE + VECTORIAL)
+       ========================================================================== */
+    function drawFallbackVectorMap(ctx, w, h, isPoster = false) {
+      const bg = ctx.createLinearGradient(0, 0, w, h);
+      bg.addColorStop(0, "#050c1d");
+      bg.addColorStop(0.55, "#08152e");
+      bg.addColorStop(1, "#040a18");
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, w, h);
+
+      // Silueta del Río Orinoco
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(w * 0.23, 0);
+      ctx.bezierCurveTo(w * 0.16, h * 0.24, w * 0.27, h * 0.45, w * 0.18, h * 0.70);
+      ctx.bezierCurveTo(w * 0.13, h * 0.85, w * 0.20, h * 0.94, w * 0.15, h);
+      ctx.lineTo(0, h);
+      ctx.closePath();
+      ctx.fillStyle = "#030814";
+      ctx.fill();
+
+      ctx.strokeStyle = "rgba(96, 165, 250, 0.24)";
+      ctx.lineWidth = isPoster ? 2.2 : 1.4;
+      ctx.stroke();
+
+      // Retícula urbana sutil
+      let seed = 56552;
+      const rand = () => {
+        seed = (seed * 16807) % 2147483647;
+        return (seed - 1) / 2147483646;
+      };
+
+      ctx.strokeStyle = "rgba(120, 175, 255, 0.10)";
+      ctx.lineWidth = isPoster ? 1.2 : 0.85;
+      const stepX = Math.max(26, w / 26);
+      const stepY = Math.max(26, h / 26);
+
+      for (let x = w * 0.22; x < w * 0.96; x += stepX) {
+        const j = (rand() - 0.5) * 14;
+        ctx.beginPath();
+        ctx.moveTo(x + j, h * (0.06 + rand() * 0.12));
+        ctx.lineTo(x - j * 0.5, h * (0.84 + rand() * 0.12));
+        ctx.stroke();
+      }
+
+      for (let y = h * 0.08; y < h * 0.94; y += stepY) {
+        ctx.beginPath();
+        ctx.moveTo(w * (0.21 + rand() * 0.06), y);
+        ctx.lineTo(w * (0.76 + rand() * 0.2), y + (rand() - 0.5) * 18);
+        ctx.stroke();
+      }
+
+      // Arterias principales
+      ctx.strokeStyle = "rgba(130, 190, 255, 0.22)";
+      ctx.lineWidth = isPoster ? 2.8 : 1.6;
+      ctx.beginPath();
+      ctx.moveTo(w * 0.26, h * 0.32);
+      ctx.quadraticCurveTo(w * 0.54, h * 0.38, w * 0.95, h * 0.24);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(w * 0.25, h * 0.58);
+      ctx.quadraticCurveTo(w * 0.52, h * 0.54, w * 0.88, h * 0.72);
+      ctx.stroke();
+
+      // Pista del Aeropuerto Cacique Aramare
+      ctx.strokeStyle = "rgba(148, 210, 255, 0.30)";
+      ctx.lineWidth = isPoster ? 5.5 : 3.2;
+      ctx.beginPath();
+      ctx.moveTo(w * 0.64, h * 0.84);
+      ctx.lineTo(w * 0.84, h * 0.73);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function resizeVectorMap() {
+      const canvas = document.getElementById("mapCanvas");
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      canvas.width = Math.floor(w * dpr);
+      canvas.height = Math.floor(h * dpr);
+      const ctx = canvas.getContext("2d");
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      drawFallbackVectorMap(ctx, w, h, false);
+    }
+
+    function applyBackgroundImage(src) {
+      const imgEl = document.getElementById("customBgImg");
+      const canvasEl = document.getElementById("mapCanvas");
+      const loader = new Image();
+      loader.onload = () => {
+        state.loadedBgImage = loader;
+        imgEl.src = src;
+        imgEl.style.display = "block";
+        canvasEl.style.display = "none";
+      };
+      loader.onerror = () => {
+        state.loadedBgImage = null;
+        imgEl.style.display = "none";
+        canvasEl.style.display = "block";
+      };
+      loader.src = src;
+    }
+
+    /**
+     * Redimensiona la imagen subida mediante un canvas oculto para que quepa
+     * holgadamente en localStorage (máx 1440px, JPEG/PNG optimizado).
+     */
+    function processAndSaveUploadedBg(file) {
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const maxDim = 1440;
+          let w = img.width;
+          let h = img.height;
+          if (w > maxDim || h > maxDim) {
+            const ratio = Math.min(maxDim / w, maxDim / h);
+            w = Math.round(w * ratio);
+            h = Math.round(h * ratio);
+          }
+          const c = document.createElement("canvas");
+          c.width = w;
+          c.height = h;
+          const ctx = c.getContext("2d");
+          ctx.drawImage(img, 0, 0, w, h);
+          const compressedDataUrl = c.toDataURL("image/jpeg", 0.82);
+
+          applyBackgroundImage(compressedDataUrl);
+          try {
+            localStorage.setItem(STORAGE_KEYS.customBg, compressedDataUrl);
+            showToast("Mapa de fondo guardado");
+          } catch (_) {
+            showToast("Mapa aplicado (solo para esta sesión)");
+          }
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    /* ==========================================================================
+       5. PERSISTENCIA EN LOCALSTORAGE
+       ========================================================================== */
+    function loadState() {
+      try {
+        const savedC = localStorage.getItem(STORAGE_KEYS.circuit);
+        if (savedC !== null && [0, 1, 2].includes(Number(savedC))) {
+          state.myCircuit = Number(savedC);
+        }
+
+        const savedAnchorMs = localStorage.getItem(STORAGE_KEYS.anchorMs);
+        const savedAnchorC = localStorage.getItem(STORAGE_KEYS.anchorCircuit);
+        if (savedAnchorMs !== null && savedAnchorC !== null) {
+          state.anchorMs = Number(savedAnchorMs);
+          state.anchorCircuit = Number(savedAnchorC);
+          state.isCustomCalib =
+            state.anchorMs !== DEFAULT_ANCHOR_MS || state.anchorCircuit !== DEFAULT_ANCHOR_CIRCUIT;
+        }
+
+        const savedOpacity = localStorage.getItem(STORAGE_KEYS.mapOpacity);
+        if (savedOpacity !== null) {
+          document.documentElement.style.setProperty("--map-opacity", savedOpacity);
+          const pct = Math.round(Number(savedOpacity) * 100);
+          document.getElementById("mapOpacityRange").value = pct;
+          document.getElementById("mapOpacityVal").textContent = `${pct}%`;
+        }
+
+        const savedBg = localStorage.getItem(STORAGE_KEYS.customBg);
+        if (savedBg) {
+          applyBackgroundImage(savedBg);
+        } else {
+          // Intentar cargar automáticamente ./fondo-mapa.png si existe en la misma carpeta
+          applyBackgroundImage("./fondo-mapa.png");
+        }
+      } catch (err) {
+        console.warn("Error leyendo almacenamiento local:", err);
+      }
+    }
+
+    function saveCircuit(c) {
+      state.myCircuit = c;
+      try {
+        localStorage.setItem(STORAGE_KEYS.circuit, String(c));
+      } catch (_) {}
+      updateCircuitUI();
+      renderLive();
+      renderSchedule();
+      showToast(`Tu circuito: ${CIRCUITS[c].short}`);
+    }
+
+    /* ==========================================================================
+       6. RENDERIZADO DE LA PANTALLA PRINCIPAL
+       ========================================================================== */
+    function updateCircuitUI() {
+      document.querySelectorAll("#circuitSelector .circuit-btn").forEach((btn) => {
+        btn.classList.toggle("active", Number(btn.dataset.c) === state.myCircuit);
+      });
+      document.getElementById("myCircuitLabel").textContent = CIRCUITS[state.myCircuit].short;
+      document.getElementById("imgHighlightDesc").textContent =
+        `Marca los turnos de ${CIRCUITS[state.myCircuit].short}`;
+    }
+
+    function renderLive() {
+      const now = new Date();
+      const nowMs = now.getTime();
+      document.getElementById("liveClock").textContent = formatClockLive(now);
+
+      const current = getBlockAt(nowMs);
+      const isOutage = current.circuit === state.myCircuit;
+
+      document.body.classList.toggle("state-off", isOutage);
+      document.body.classList.toggle("state-on", !isOutage);
+      document.getElementById("heroStatusText").textContent = isOutage ? "ESTÁ SIN LUZ" : "TIENE LUZ";
+
+      // Buscar el próximo bloque de corte para mi circuito
+      let nextOutageBlock = null;
+      let probe = getBlockAt(current.endMs + 1000);
+      for (let i = 0; i < 4; i++) {
+        if (probe.circuit === state.myCircuit) {
+          nextOutageBlock = probe;
+          break;
+        }
+        probe = getBlockAt(probe.endMs + 1000);
+      }
+
+      if (isOutage) {
+        document.getElementById("heroCountdownLabel").textContent = "Vuelve la luz en";
+        document.getElementById("heroTimer").textContent = formatCountdown(current.endMs - nowMs);
+        document.getElementById("heroNextTime").textContent = `Regresa a las ${formatTime12h(current.endMs)}`;
+      } else {
+        const targetMs = nextOutageBlock ? nextOutageBlock.startMs : current.endMs;
+        document.getElementById("heroCountdownLabel").textContent = "Próximo corte en";
+        document.getElementById("heroTimer").textContent = formatCountdown(targetMs - nowMs);
+        document.getElementById("heroNextTime").textContent = `Se va a las ${formatTime12h(targetMs)}`;
+      }
+
+      // Tarjeta compacta "Próximo corte"
+      if (nextOutageBlock) {
+        document.getElementById("nextOutageTime").textContent = formatTime12h(nextOutageBlock.startMs);
+        document.getElementById("nextOutageIn").textContent = formatShortDuration(nextOutageBlock.startMs - nowMs);
+      }
+
+      // Barra de progreso del bloque actual de 3h
+      const pct = Math.min(100, Math.max(0, ((nowMs - current.startMs) / BLOCK_MS) * 100));
+      document.getElementById("progressFill").style.width = `${pct.toFixed(1)}%`;
+      document.getElementById("progressStart").textContent = formatTime12h(current.startMs);
+      document.getElementById("progressEnd").textContent = formatTime12h(current.endMs);
+      document.getElementById("progressPct").textContent = `${Math.round(pct)}% del bloque`;
+
+      // Circuito sin servicio actualmente en la ciudad
+      document.getElementById("cityNowName").textContent = CIRCUITS[current.circuit].full;
+      document.getElementById("cityNowWindow").textContent =
+        `${formatTime12h(current.startMs)} – ${formatTime12h(current.endMs)}`;
+
+      // Banner de recalibración manual
+      document.getElementById("calibBanner").classList.toggle("visible", state.isCustomCalib);
+
+      // Si cambió el bloque activo y estamos viendo "hoy", refrescar el cronograma
+      if (renderLive._lastIdx !== current.idx) {
+        renderLive._lastIdx = current.idx;
+        renderSchedule();
+      }
+    }
+
+    function renderSchedule() {
+      const dateStr = state.scheduleDateStr;
+      document.getElementById("scheduleDateInput").value = dateStr;
+      document.getElementById("schedulePrettyDate").textContent = formatSpanishDate(dateStr);
+
+      const todayStr = toDateInputStr(new Date());
+      document.getElementById("btnToday").classList.toggle("active", dateStr === todayStr);
+
+      const blocks = getDailyBlocks(dateStr);
+      const activeIdx = dateStr === todayStr ? getBlockAt(Date.now()).idx : -999999;
+
+      // Actualizar tarjeta compacta "Resumen del día"
+      const myCount = blocks.filter((b) => b.circuit === state.myCircuit).length;
+      document.getElementById("dayTotalHours").textContent = `${myCount * 3} horas`;
+      document.getElementById("dayTotalSub").textContent =
+        `${myCount} bloques · ${CIRCUITS[state.myCircuit].short}`;
+
+      // Renderizar lista de los 8 bloques
+      document.getElementById("scheduleList").innerHTML = blocks
+        .map((b) => {
+          const isMine = b.circuit === state.myCircuit;
+          const isNow = b.idx === activeIdx;
+          const badges = [];
+          if (isNow) badges.push('<span class="mini-badge now">Ahora</span>');
+          if (isMine) badges.push('<span class="mini-badge mine">Mi circuito</span>');
+
+          return `
+            <div class="block-row ${isMine ? "is-mine" : ""} ${isNow ? "is-now" : ""}" data-c="${b.circuit}">
+              <div class="block-time tabular">${formatTime12h(b.startMs)} – ${formatTime12h(b.endMs)}</div>
+              <div class="block-info">
+                <div class="block-sector">${CIRCUITS[b.circuit].full}</div>
+                ${badges.length ? `<div class="badge-group">${badges.join("")}</div>` : ""}
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    /* ==========================================================================
+       7. GENERADOR DE IMAGEN PNG EN ALTA RESOLUCIÓN (100% OFFLINE)
+       ========================================================================== */
+    function roundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    function drawCoverImage(ctx, img, w, h) {
+      const imgRatio = img.width / img.height;
+      const canvasRatio = w / h;
+      let dw, dh, dx, dy;
+      if (imgRatio > canvasRatio) {
+        dh = h;
+        dw = h * imgRatio;
+        dx = (w - dw) / 2;
+        dy = 0;
+      } else {
+        dw = w;
+        dh = w / imgRatio;
+        dx = 0;
+        dy = (h - dh) / 2;
+      }
+      ctx.drawImage(img, dx, dy, dw, dh);
+    }
+
+    function renderPosterCanvas() {
+      const canvas = document.getElementById("posterCanvas");
+      const isStory = state.imgFormat === "9:16";
+      const W = 1080;
+      const H = isStory ? 1920 : 1350;
+      canvas.width = W;
+      canvas.height = H;
+
+      const ctx = canvas.getContext("2d");
+
+      // 1. Fondo Midnight Blue (incorpora el PNG del usuario si está cargado)
+      ctx.fillStyle = "#060d1f";
+      ctx.fillRect(0, 0, W, H);
+
+      if (state.loadedBgImage) {
+        ctx.save();
+        ctx.globalAlpha = 0.34;
+        drawCoverImage(ctx, state.loadedBgImage, W, H);
+        ctx.restore();
+      } else {
+        drawFallbackVectorMap(ctx, W, H, true);
+      }
+
+      // Velo oscuro sutil para máxima legibilidad
+      const veil = ctx.createLinearGradient(0, 0, 0, H);
+      veil.addColorStop(0, "rgba(6, 13, 31, 0.55)");
+      veil.addColorStop(0.5, "rgba(6, 13, 31, 0.42)");
+      veil.addColorStop(1, "rgba(6, 13, 31, 0.72)");
+      ctx.fillStyle = veil;
+      ctx.fillRect(0, 0, W, H);
+
+      // Orbes de luz suaves
+      const g1 = ctx.createRadialGradient(W * 0.85, H * 0.12, 20, W * 0.85, H * 0.12, W * 0.65);
+      g1.addColorStop(0, "rgba(0, 229, 255, 0.20)");
+      g1.addColorStop(1, "rgba(0, 229, 255, 0)");
+      ctx.fillStyle = g1;
+      ctx.fillRect(0, 0, W, H);
+
+      // 2. Encabezado
+      const topPad = isStory ? 150 : 72;
+      ctx.textAlign = "center";
+
+      roundRect(ctx, W / 2 - 230, topPad - 12, 460, 44, 22);
+      ctx.fillStyle = "rgba(0, 229, 255, 0.14)";
+      ctx.fill();
+      ctx.strokeStyle = "rgba(0, 229, 255, 0.45)";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.fillStyle = "#7dd3fc";
+      ctx.font = "800 20px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
+      ctx.fillText("PUERTO AYACUCHO · AMAZONAS", W / 2, topPad + 17);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "900 46px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
+      ctx.fillText("ADMINISTRACIÓN DE CARGA", W / 2, topPad + 94);
+
+      ctx.fillStyle = "#fbbf24";
+      ctx.font = "800 30px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
+      ctx.fillText(formatSpanishDate(state.imgDateStr, true), W / 2, topPad + 146);
+
+      // 3. Los 8 bloques del día
+      const blocks = getDailyBlocks(state.imgDateStr);
+      const listStartY = topPad + (isStory ? 230 : 205);
+      const cardW = W - 120;
+      const cardX = 60;
+      const cardH = isStory ? 142 : 104;
+      const gap = isStory ? 24 : 16;
+
+      blocks.forEach((b, i) => {
+        const y = listStartY + i * (cardH + gap);
+        const isMine = state.highlightMine && b.circuit === state.myCircuit;
+        const cObj = CIRCUITS[b.circuit];
+
+        roundRect(ctx, cardX, y, cardW, cardH, 22);
+        ctx.fillStyle = isMine ? "rgba(239, 68, 68, 0.24)" : "rgba(9, 19, 40, 0.78)";
+        ctx.fill();
+        ctx.strokeStyle = isMine ? "rgba(248, 113, 113, 0.75)" : "rgba(255, 255, 255, 0.16)";
+        ctx.lineWidth = isMine ? 3 : 2;
+        ctx.stroke();
+
+        // Indicador lateral de circuito
+        roundRect(ctx, cardX + 14, y + 18, 10, cardH - 36, 5);
+        ctx.fillStyle = cObj.color;
+        ctx.fill();
+
+        // Horario
+        ctx.textAlign = "left";
+        ctx.fillStyle = "#f8fafc";
+        ctx.font = `800 ${isStory ? 30 : 27}px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif`;
+        ctx.fillText(`${formatTime12h(b.startMs)} - ${formatTime12h(b.endMs)}`, cardX + 46, y + cardH / 2 + 10);
+
+        // Separador
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.16)";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(cardX + 390, y + 22);
+        ctx.lineTo(cardX + 390, y + cardH - 22);
+        ctx.stroke();
+
+        // Sector
+        ctx.fillStyle = isMine ? "#ffffff" : "#e2e8f0";
+        ctx.font = `700 ${isStory ? 28 : 25}px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif`;
+        ctx.fillText(cObj.full, cardX + 416, y + cardH / 2 + (isMine ? -2 : 9));
+
+        if (isMine) {
+          ctx.fillStyle = "#fca5a5";
+          ctx.font = "800 18px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
+          ctx.fillText("★ MI CIRCUITO", cardX + 416, y + cardH / 2 + 28);
+        }
+      });
+
+      // 4. Pie de página
+      ctx.textAlign = "center";
+      ctx.fillStyle = "rgba(186, 214, 255, 0.65)";
+      ctx.font = "600 22px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
+      ctx.fillText("Luz Amazonas  ·  5.6552° N / 67.6001° W", W / 2, H - (isStory ? 86 : 42));
+    }
+
+    function downloadPoster() {
+      const canvas = document.getElementById("posterCanvas");
+      const link = document.createElement("a");
+      link.download = `cronograma-puerto-ayacucho-${state.imgDateStr}.png`;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+      showToast("Imagen PNG descargada");
+    }
+
+    async function sharePoster() {
+      const canvas = document.getElementById("posterCanvas");
+      try {
+        const blob = await new Promise((res) => canvas.toBlob(res, "image/png"));
+        const file = new File([blob], `cronograma-puerto-ayacucho-${state.imgDateStr}.png`, {
+          type: "image/png"
+        });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({
+            title: "Cronograma Eléctrico Puerto Ayacucho",
+            text: `Cronograma para el ${formatSpanishDate(state.imgDateStr)}`,
+            files: [file]
+          });
+          showToast("Imagen compartida");
+        } else {
+          downloadPoster();
+        }
+      } catch (err) {
+        if (err && err.name !== "AbortError") downloadPoster();
+      }
+    }
+
+    /* ==========================================================================
+       8. CONTROL DE MODALES Y EVENTOS
+       ========================================================================== */
+    function openModal(id) {
+      document.getElementById(id).classList.add("open");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function openImageModal() {
+      state.imgDateStr = state.scheduleDateStr;
+      document.getElementById("imgDateInput").value = state.imgDateStr;
+      renderPosterCanvas();
+      openModal("modalImage");
+    }
+
+    function openCalibModal() {
+      const cur = getBlockAt(Date.now());
+      document.getElementById("calibCircuitSelect").value = String(cur.circuit);
+      document.getElementById("calibDateTime").value = toDateTimeLocalStr(new Date(cur.startMs));
+      openModal("modalCalib");
+    }
+
+    function shiftScheduleDate(delta) {
+      const [y, m, d] = state.scheduleDateStr.split("-").map(Number);
+      const dt = new Date(y, m - 1, d + delta);
+      state.scheduleDateStr = toDateInputStr(dt);
+      renderSchedule();
+    }
+
+    function bindEvents() {
+      // Selector de circuito
+      document.querySelectorAll("#circuitSelector .circuit-btn").forEach((btn) => {
+        btn.addEventListener("click", () => saveCircuit(Number(btn.dataset.c)));
+      });
+
+      // Selector de fecha del cronograma
+      document.getElementById("scheduleDateInput").addEventListener("change", (e) => {
+        if (e.target.value) {
+          state.scheduleDateStr = e.target.value;
+          renderSchedule();
+        }
+      });
+      document.getElementById("btnPrevDay").addEventListener("click", () => shiftScheduleDate(-1));
+      document.getElementById("btnNextDay").addEventListener("click", () => shiftScheduleDate(1));
+      document.getElementById("btnToday").addEventListener("click", () => {
+        state.scheduleDateStr = toDateInputStr(new Date());
+        renderSchedule();
+      });
+
+      // Apertura de modales
+      document.getElementById("btnOpenImgModalTop").addEventListener("click", openImageModal);
+      document.getElementById("btnOpenImgModalMain").addEventListener("click", openImageModal);
+      document.getElementById("btnOpenCalibModal").addEventListener("click", openCalibModal);
+      document.getElementById("btnCalibBannerEdit").addEventListener("click", openCalibModal);
+      document.getElementById("btnOpenBgModal").addEventListener("click", () => openModal("modalBg"));
+
+      // Cierre de modales (botón X y clic fuera)
+      document.querySelectorAll(".modal-close").forEach((btn) => {
+        btn.addEventListener("click", () => closeModal(btn.dataset.close));
+      });
+      document.querySelectorAll(".modal-backdrop").forEach((bd) => {
+        bd.addEventListener("click", (e) => {
+          if (e.target === bd) closeModal(bd.id);
+        });
+      });
+
+      // Controles del Modal de Imagen
+      document.getElementById("imgDateInput").addEventListener("change", (e) => {
+        if (e.target.value) {
+          state.imgDateStr = e.target.value;
+          renderPosterCanvas();
+        }
+      });
+      document.querySelectorAll(".format-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.imgFormat = btn.dataset.format;
+          document.querySelectorAll(".format-btn").forEach((b) =>
+            b.classList.toggle("active", b === btn)
+          );
+          renderPosterCanvas();
+        });
+      });
+      document.getElementById("chkHighlightMine").addEventListener("change", (e) => {
+        state.highlightMine = e.target.checked;
+        renderPosterCanvas();
+      });
+      document.getElementById("btnDownloadPng").addEventListener("click", downloadPoster);
+      document.getElementById("btnSharePng").addEventListener("click", sharePoster);
+
+      // Controles del Modal de Recalibración
+      document.querySelectorAll(".offset-chip").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const input = document.getElementById("calibDateTime");
+          const base = input.value ? new Date(input.value) : new Date();
+          base.setMinutes(base.getMinutes() + Number(btn.dataset.min));
+          input.value = toDateTimeLocalStr(base);
+        });
+      });
+
+      document.getElementById("btnApplyCalib").addEventListener("click", () => {
+        const dtVal = document.getElementById("calibDateTime").value;
+        const cVal = Number(document.getElementById("calibCircuitSelect").value);
+        if (!dtVal) {
+          showToast("Selecciona una fecha y hora válida");
+          return;
+        }
+        state.anchorMs = new Date(dtVal).getTime();
+        state.anchorCircuit = cVal;
+        state.isCustomCalib = true;
+        try {
+          localStorage.setItem(STORAGE_KEYS.anchorMs, String(state.anchorMs));
+          localStorage.setItem(STORAGE_KEYS.anchorCircuit, String(state.anchorCircuit));
+        } catch (_) {}
+        renderLive._lastIdx = null;
+        renderLive();
+        renderSchedule();
+        closeModal("modalCalib");
+        showToast("Ciclo recalibrado");
+      });
+
+      document.getElementById("btnResetCalib").addEventListener("click", () => {
+        state.anchorMs = DEFAULT_ANCHOR_MS;
+        state.anchorCircuit = DEFAULT_ANCHOR_CIRCUIT;
+        state.isCustomCalib = false;
+        try {
+          localStorage.removeItem(STORAGE_KEYS.anchorMs);
+          localStorage.removeItem(STORAGE_KEYS.anchorCircuit);
+        } catch (_) {}
+        renderLive._lastIdx = null;
+        renderLive();
+        renderSchedule();
+        closeModal("modalCalib");
+        showToast("Cronograma base restaurado");
+      });
+
+      // Controles del Modal de Fondo de Mapa
+      document.getElementById("bgFileInput").addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (file) processAndSaveUploadedBg(file);
+      });
+
+      document.getElementById("mapOpacityRange").addEventListener("input", (e) => {
+        const pct = Number(e.target.value);
+        const op = (pct / 100).toFixed(2);
+        document.documentElement.style.setProperty("--map-opacity", op);
+        document.getElementById("mapOpacityVal").textContent = `${pct}%`;
+        try {
+          localStorage.setItem(STORAGE_KEYS.mapOpacity, op);
+        } catch (_) {}
+      });
+
+      document.getElementById("btnResetBg").addEventListener("click", () => {
+        state.loadedBgImage = null;
+        document.getElementById("customBgImg").style.display = "none";
+        document.getElementById("mapCanvas").style.display = "block";
+        try {
+          localStorage.removeItem(STORAGE_KEYS.customBg);
+        } catch (_) {}
+        resizeVectorMap();
+        showToast("Mapa vectorial restaurado");
+      });
+
+      window.addEventListener("resize", resizeVectorMap);
+    }
+
+    /* ==========================================================================
+       9. INICIALIZACIÓN
+       ========================================================================== */
+    function init() {
+      const todayStr = toDateInputStr(new Date());
+      state.scheduleDateStr = todayStr;
+      state.imgDateStr = todayStr;
+
+      loadState();
+      resizeVectorMap();
+      updateCircuitUI();
+      bindEvents();
+
+      renderLive();
+      renderSchedule();
+      setInterval(renderLive, 1000);
+    }
+
+    window.addEventListener("DOMContentLoaded", init);
+  </script>
+</body>
+</html>
