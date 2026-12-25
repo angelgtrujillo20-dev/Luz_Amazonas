@@ -13,9 +13,9 @@
       --bg-deep: #071120;
       --bg-midnight: #0b182e;
       --glass-bg: rgba(11, 24, 46, 0.64);
-      --glass-bg-strong: rgba(8, 17, 34, 0.88);
+      --glass-bg-strong: rgba(8, 17, 34, 0.90);
       --glass-border: rgba(148, 197, 255, 0.16);
-      --glass-border-strong: rgba(148, 197, 255, 0.30);
+      --glass-border-strong: rgba(148, 197, 255, 0.32);
       --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.10);
 
       --text-primary: #f8fafc;
@@ -43,7 +43,7 @@
       --radius-md: 14px;
       --radius-sm: 10px;
 
-      --map-opacity: 0.30;
+      --map-opacity: 0.28;
       --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
 
@@ -97,7 +97,7 @@
       object-position: center;
       opacity: 0;
       transition: opacity 0.5s ease;
-      filter: saturate(1.05) contrast(1.04);
+      filter: saturate(1.05) contrast(1.06);
     }
 
     .bg-map-img.loaded {
@@ -137,19 +137,18 @@
       background: radial-gradient(circle, rgba(56, 189, 248, 0.34), transparent 70%);
     }
 
-    /* Estado alerta cuando el circuito seleccionado está sin luz o hay corte activo */
     body.mesh-alert .mesh-blob-1 {
-      background: radial-gradient(circle, rgba(244, 63, 94, 0.78), transparent 68%);
+      background: radial-gradient(circle, rgba(244, 63, 94, 0.76), transparent 68%);
     }
 
     body.mesh-alert .mesh-blob-2 {
-      background: radial-gradient(circle, rgba(245, 158, 11, 0.65), transparent 70%);
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.64), transparent 70%);
     }
 
     .bg-vignette {
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(7, 17, 32, 0.48) 0%, rgba(7, 17, 32, 0.20) 45%, rgba(7, 17, 32, 0.80) 100%);
+      background: linear-gradient(180deg, rgba(7, 17, 32, 0.48) 0%, rgba(7, 17, 32, 0.20) 45%, rgba(7, 17, 32, 0.82) 100%);
     }
 
     .map-coords-tag {
@@ -239,53 +238,6 @@
       font-weight: 700;
     }
 
-    .sync-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      font-size: 0.66rem;
-      font-weight: 700;
-      color: var(--text-secondary);
-      cursor: pointer;
-      transition: background 0.2s ease, border-color 0.2s ease;
-    }
-
-    .sync-pill:hover {
-      background: rgba(255, 255, 255, 0.12);
-    }
-
-    .sync-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #94a3b8;
-      flex-shrink: 0;
-    }
-
-    .sync-pill.online {
-      color: #99f6e4;
-      border-color: rgba(45, 212, 191, 0.35);
-      background: rgba(16, 185, 129, 0.12);
-    }
-    .sync-pill.online .sync-dot {
-      background: #2dd4bf;
-      box-shadow: 0 0 8px #2dd4bf;
-    }
-
-    .sync-pill.local {
-      color: #fde68a;
-      border-color: rgba(251, 191, 36, 0.40);
-      background: rgba(245, 158, 11, 0.14);
-    }
-    .sync-pill.local .sync-dot {
-      background: #fbbf24;
-      box-shadow: 0 0 8px #fbbf24;
-    }
-
     .header-actions {
       display: flex;
       align-items: center;
@@ -298,13 +250,13 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 9px 12px;
+      padding: 8px 12px;
       border-radius: var(--radius-md);
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(148, 197, 255, 0.18);
       color: var(--text-primary);
       font-family: inherit;
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       font-weight: 600;
       cursor: pointer;
       box-shadow: 0 4px 12px rgba(2, 6, 18, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.08);
@@ -322,16 +274,16 @@
     }
 
     .tactile-btn.accent-sky {
-      background: rgba(56, 189, 248, 0.16);
-      border-color: rgba(56, 189, 248, 0.38);
+      background: rgba(56, 189, 248, 0.15);
+      border-color: rgba(56, 189, 248, 0.36);
       color: #e0f2fe;
     }
 
     .tactile-btn.accent-sky:hover {
-      background: rgba(56, 189, 248, 0.26);
+      background: rgba(56, 189, 248, 0.25);
     }
 
-    /* Botón secreto JSON: oculto por defecto */
+    /* Botón secreto JSON: oculto por defecto para todos */
     .admin-secret-btn {
       display: none;
     }
@@ -341,8 +293,8 @@
     }
 
     .icon {
-      width: 16px;
-      height: 16px;
+      width: 15px;
+      height: 15px;
       stroke: currentColor;
       fill: none;
       stroke-width: 2;
@@ -391,22 +343,22 @@
     }
 
     /* ==========================================================================
-       5. HERO CARD (SIN LUZ AHORA) + 2 TARJETAS INFERIORES (ANTERIOR / PRÓXIMO)
+       5. HERO CARD (ESTADO GLOBAL) + 2 TARJETAS INFERIORES (ANTERIOR / PRÓXIMO)
        ========================================================================== */
     .hero-card {
-      background: linear-gradient(155deg, rgba(244, 63, 94, 0.18) 0%, rgba(11, 24, 46, 0.72) 58%, rgba(8, 17, 34, 0.84) 100%);
+      background: linear-gradient(155deg, rgba(244, 63, 94, 0.18) 0%, rgba(11, 24, 46, 0.72) 58%, rgba(8, 17, 34, 0.86) 100%);
       border-color: var(--accent-now-border);
       padding: 20px;
       transition: border-color 0.35s ease, background 0.35s ease;
     }
 
     .hero-card.state-pre {
-      background: linear-gradient(155deg, rgba(56, 189, 248, 0.18) 0%, rgba(11, 24, 46, 0.72) 58%, rgba(8, 17, 34, 0.84) 100%);
+      background: linear-gradient(155deg, rgba(56, 189, 248, 0.18) 0%, rgba(11, 24, 46, 0.72) 58%, rgba(8, 17, 34, 0.86) 100%);
       border-color: var(--accent-sky-border);
     }
 
     .hero-card.state-done {
-      background: linear-gradient(155deg, rgba(16, 185, 129, 0.18) 0%, rgba(11, 24, 46, 0.72) 58%, rgba(8, 17, 34, 0.84) 100%);
+      background: linear-gradient(155deg, rgba(16, 185, 129, 0.18) 0%, rgba(11, 24, 46, 0.72) 58%, rgba(8, 17, 34, 0.86) 100%);
       border-color: var(--accent-prev-border);
     }
 
@@ -565,7 +517,7 @@
       font-weight: 600;
     }
 
-    /* Grid 50% / 50%: IZQUIERDA Anterior | DERECHA Próximo */
+    /* Grid 50% / 50% siempre en una fila: IZQUIERDA Anterior | DERECHA Próximo */
     .sub-cards-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -661,7 +613,7 @@
     }
 
     .mini-timer-value {
-      font-size: 1.08rem;
+      font-size: 1.06rem;
       font-weight: 800;
       color: #ffffff;
       margin-top: 2px;
@@ -676,7 +628,7 @@
     }
 
     /* ==========================================================================
-       6. TARJETA "MI CIRCUITO" + BOTÓN DISCRETO "AGENDAR ALERTA"
+       6. TARJETA "MI CIRCUITO" + BARRA HÍBRIDA DE ALERTAS (DISCRETA)
        ========================================================================== */
     .circuit-card {
       padding: 15px 16px;
@@ -699,9 +651,21 @@
       color: var(--text-secondary);
     }
 
-    /* Botón "Agendar alerta": pequeño, discreto y OCULTO por defecto */
-    .schedule-alert-btn {
+    /* COMPLETAMENTE OCULTA cuando no hay circuito seleccionado */
+    .alert-actions-bar {
       display: none;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .alert-actions-bar.visible {
+      display: inline-flex;
+    }
+
+    /* Botón principal discreto: abre Google Calendar directo */
+    .schedule-alert-btn {
+      display: inline-flex;
       align-items: center;
       gap: 5px;
       padding: 4px 9px;
@@ -717,19 +681,39 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    .schedule-alert-btn.visible {
-      display: inline-flex;
-    }
-
     .schedule-alert-btn:hover {
-      background: rgba(255, 255, 255, 0.11);
-      border-color: rgba(148, 197, 255, 0.40);
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(148, 197, 255, 0.42);
       color: #ffffff;
     }
 
     .schedule-alert-btn .icon {
       width: 12px;
       height: 12px;
+    }
+
+    /* Botón complementario aún más discreto: descarga Todos (.ics) */
+    .ics-sub-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(148, 197, 255, 0.14);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.65rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .ics-sub-btn:hover {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(148, 197, 255, 0.30);
+      color: #e2e8f0;
     }
 
     .filter-pills {
@@ -868,7 +852,7 @@
     }
 
     .block-row.is-completed {
-      opacity: 0.54;
+      opacity: 0.50;
     }
 
     .block-row.is-highlighted {
@@ -971,6 +955,38 @@
       color: #bae6fd;
     }
 
+    /* Ícono discreto de calendario por fila futura de "Mi Circuito" */
+    .row-cal-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      padding: 0;
+      border-radius: 8px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      color: #bae6fd;
+      cursor: pointer;
+      transition: background 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .row-cal-btn:hover {
+      background: rgba(56, 189, 248, 0.24);
+      border-color: rgba(56, 189, 248, 0.56);
+      color: #ffffff;
+    }
+
+    .row-cal-btn:active {
+      transform: scale(0.94);
+    }
+
+    .row-cal-btn .icon {
+      width: 13px;
+      height: 13px;
+    }
+
     .schedule-footer {
       display: flex;
       flex-wrap: wrap;
@@ -986,7 +1002,7 @@
     }
 
     /* ==========================================================================
-       8. MODALES GLASSMORPHISM (JSON ADMIN + GENERADOR PNG)
+       8. MODALES GLASSMORPHISM (JSON ADMIN + GENERADOR AFICHE PNG)
        ========================================================================== */
     .modal-backdrop {
       position: fixed;
@@ -1096,7 +1112,7 @@
 
     .blocks-editor-textarea {
       width: 100%;
-      min-height: 150px;
+      min-height: 148px;
       resize: vertical;
       padding: 10px 12px;
       border-radius: var(--radius-md);
@@ -1110,7 +1126,7 @@
 
     .json-textarea {
       width: 100%;
-      min-height: 115px;
+      min-height: 112px;
       resize: vertical;
       padding: 10px 12px;
       border-radius: var(--radius-sm);
@@ -1353,10 +1369,6 @@
             <span id="headerSubtitle">PAC 25DIC26 · Puerto Ayacucho</span>
             <span>·</span>
             <span class="brand-clock tabular" id="liveClock">--:--:-- --</span>
-            <button type="button" class="sync-pill" id="btnSyncNow" title="Sincronizar config.json">
-              <span class="sync-dot"></span>
-              <span id="syncStatusText">Offline · v3</span>
-            </button>
           </div>
         </div>
       </div>
@@ -1368,7 +1380,7 @@
             <circle cx="8.5" cy="8.5" r="1.5"></circle>
             <polyline points="21 15 16 10 5 21"></polyline>
           </svg>
-          <span>Imagen</span>
+          <span>Afiche PNG</span>
         </button>
         <!-- Botón secreto: solo aparece tras 7 toques en "Luz Amazonas" -->
         <button type="button" class="tactile-btn admin-secret-btn" id="btnOpenConfig">
@@ -1426,7 +1438,7 @@
                   <span>Anterior</span>
                 </div>
               </div>
-              <h3 class="mini-circuit-name" id="prevCircuit">Sin bloque previo</h3>
+              <h3 class="mini-circuit-name" id="prevCircuit">Sin corte previo</h3>
             </div>
 
             <div class="mini-timer-wrap">
@@ -1459,17 +1471,24 @@
           </article>
         </div>
 
-        <!-- 3. SELECTOR "MI CIRCUITO" + BOTÓN DISCRETO "AGENDAR ALERTA" -->
+        <!-- 3. SELECTOR "MI CIRCUITO" + SISTEMA HÍBRIDO DE ALERTAS -->
         <article class="glass-card circuit-card">
           <div class="circuit-card-head">
             <span class="circuit-card-title">Mi Circuito</span>
-            <button type="button" class="schedule-alert-btn" id="btnScheduleAlert" title="Descargar recordatorio .ics (-30 min y -5 min)">
-              <svg class="icon" viewBox="0 0 24 24">
-                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
-                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
-              </svg>
-              <span>Agendar alerta</span>
-            </button>
+            <div class="alert-actions-bar" id="alertActionsBar">
+              <button type="button" class="schedule-alert-btn" id="btnScheduleAlert" title="Abrir próximo corte en Google Calendar">
+                <svg class="icon" viewBox="0 0 24 24">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                  <line x1="16" y1="2" x2="16" y2="6"></line>
+                  <line x1="8" y1="2" x2="8" y2="6"></line>
+                  <line x1="3" y1="10" x2="21" y2="10"></line>
+                </svg>
+                <span>Agendar alerta</span>
+              </button>
+              <button type="button" class="ics-sub-btn" id="btnDownloadIcs" title="Descargar todos los cortes pendientes (.ics con alertas -30m y -5m)">
+                <span>Todos (.ics)</span>
+              </button>
+            </div>
           </div>
 
           <div class="filter-pills" id="filterPillsWrap" role="group" aria-label="Seleccionar mi circuito"></div>
@@ -1498,7 +1517,7 @@
                 <polyline points="7 10 12 15 17 10"></polyline>
                 <line x1="12" y1="15" x2="12" y2="3"></line>
               </svg>
-              <span>Generar imagen PNG</span>
+              <span>Afiche PNG</span>
             </button>
           </div>
         </article>
@@ -1516,7 +1535,7 @@
         <button type="button" class="tactile-btn modal-close" data-close="modalConfig" aria-label="Cerrar">✕</button>
       </div>
       <p class="modal-desc">
-        Pega bloques estilo WhatsApp (ej. <strong>*10:00-13:00:* Samariapo/Carinagua</strong>) o un JSON completo. Al copiar o descargar se sugiere automáticamente <strong>v+1</strong>.
+        Pega bloques estilo WhatsApp (ej. <strong>*10:00-13:00:* Samariapo/Carinagua</strong>, soporta <strong>24:00</strong> y cruce de medianoche) o un JSON completo. Al copiar o descargar se sugiere automáticamente <strong>v+1</strong>.
       </p>
 
       <div class="form-row-2">
@@ -1536,7 +1555,7 @@
           <input type="text" id="cfgSubtitleInput" class="form-control" placeholder="Viernes 25 – Madrugada 26 Dic 2026" />
         </div>
         <div class="form-group">
-          <label class="form-label" for="cfgBaseDateInput">Fecha base (para texto)</label>
+          <label class="form-label" for="cfgBaseDateInput">Fecha base</label>
           <input type="date" id="cfgBaseDateInput" class="form-control tabular" />
         </div>
       </div>
@@ -1564,7 +1583,7 @@
   </div>
 
   <!-- ========================================================================
-       MODAL 2: GENERADOR DE IMAGEN PNG (CANVAS HTML5 100% OFFLINE)
+       MODAL 2: GENERADOR DE AFICHE PNG (CANVAS HTML5 100% OFFLINE)
        ======================================================================== -->
   <div class="modal-backdrop" id="modalPoster" role="dialog" aria-modal="true" aria-labelledby="modalPosterTitle">
     <div class="modal-card">
@@ -1574,8 +1593,8 @@
       </div>
 
       <div class="seg-control" role="group" aria-label="Formato de imagen">
-        <button type="button" class="seg-btn active" data-fmt="4:5">Clásico (4:5)</button>
-        <button type="button" class="seg-btn" data-fmt="9:16">Estado WhatsApp (9:16)</button>
+        <button type="button" class="seg-btn active" data-fmt="4:5">Post (4:5)</button>
+        <button type="button" class="seg-btn" data-fmt="9:16">Estado (9:16)</button>
       </div>
 
       <label class="check-row" for="posterHighlightCheck">
@@ -1631,7 +1650,6 @@
 
       const state = {
         config: cloneObj(DEFAULT_CONFIG),
-        syncStatus: "offline", // "online" | "offline" | "local"
         selectedSector: "",
         adminVisible: false,
         posterFormat: "4:5",
@@ -1641,7 +1659,7 @@
       };
 
       /* ========================================================================
-         2. UTILIDADES DE FECHA LOCAL EXPLÍCITA Y FORMATO
+         2. UTILIDADES DE FECHA LOCAL ESTRICTA Y FORMATO
          ======================================================================== */
       function cloneObj(obj) {
         return JSON.parse(JSON.stringify(obj));
@@ -1660,8 +1678,8 @@
       }
 
       /**
-       * Parsea "YYYY-MM-DDTHH:MM" o "YYYY-MM-DD HH:MM" estrictamente en hora local
-       * usando new Date(y, m - 1, d, hh, mm, 0) para evitar cualquier desfase UTC-4.
+       * Parsea "YYYY-MM-DDTHH:MM" estrictamente en hora local
+       * con new Date(year, month - 1, day, hour, minute, 0) para evitar desfases UTC.
        */
       function parseLocalDateTime(str) {
         const m = String(str || "").trim().match(/^(\d{4})-(\d{2})-(\d{2})[T\s](\d{2}):(\d{2})/);
@@ -1684,6 +1702,18 @@
           pad2(dateObj.getDate()) + "T" +
           pad2(dateObj.getHours()) + ":" +
           pad2(dateObj.getMinutes())
+        );
+      }
+
+      function formatLocalCompactDateTime(dateObj) {
+        return (
+          dateObj.getFullYear() +
+          pad2(dateObj.getMonth() + 1) +
+          pad2(dateObj.getDate()) +
+          "T" +
+          pad2(dateObj.getHours()) +
+          pad2(dateObj.getMinutes()) +
+          "00"
         );
       }
 
@@ -1752,7 +1782,7 @@
       }
 
       /* ========================================================================
-         3. NORMALIZACIÓN DE CONFIG (SOPORTA ESQUEMA NUEVO Y ANTERIOR)
+         3. NORMALIZACIÓN DE CONFIGURACIÓN Y RESOLUCIÓN DE BLOQUES
          ======================================================================== */
       function splitSectorsFromLabel(label) {
         return String(label || "")
@@ -1764,7 +1794,6 @@
       function normalizeConfig(raw) {
         if (!raw || typeof raw !== "object") return cloneObj(DEFAULT_CONFIG);
 
-        // Esquema principal: { version, title, subtitle, blocks: [{ start, end, label/sectors }] }
         if (Array.isArray(raw.blocks) && raw.blocks.length) {
           return {
             version: Math.max(1, Number(raw.version) || 3),
@@ -1787,49 +1816,6 @@
                 sectors: sectorsArr
               };
             })
-          };
-        }
-
-        // Compatibilidad con esquema alterno: { bloques: [{ inicio, fin, sector }], fechaBase }
-        if (Array.isArray(raw.bloques) && raw.bloques.length) {
-          const baseParts = String(raw.fechaBase || "2026-12-25").split("-").map(Number);
-          const by = baseParts[0] || 2026;
-          const bm = baseParts[1] || 12;
-          const bd = baseParts[2] || 25;
-          let dayOff = 0;
-          let prevMin = -1;
-
-          const converted = raw.bloques.map((b) => {
-            const st = String(b.inicio || "10:00").split(":").map(Number);
-            const en = String(b.fin || "13:00").split(":").map(Number);
-            let sh = st[0] || 0, sm = st[1] || 0;
-            let eh = en[0] || 0, em = en[1] || 0;
-
-            if (sh === 24 && sm === 0) { dayOff += 1; sh = 0; sm = 0; }
-            else if (prevMin >= 0 && (sh * 60 + sm) < prevMin) { dayOff += 1; }
-
-            let endOff = dayOff;
-            if (eh === 24 && em === 0) { eh = 0; em = 0; endOff = dayOff + 1; }
-            else if ((eh * 60 + em) <= (sh * 60 + sm)) { endOff = dayOff + 1; }
-
-            prevMin = sh * 60 + sm;
-            const dStart = new Date(by, bm - 1, bd + dayOff, sh, sm, 0, 0);
-            const dEnd = new Date(by, bm - 1, bd + endOff, eh, em, 0, 0);
-            const lbl = String(b.sector || "Sector").trim();
-            return {
-              start: formatLocalISO(dStart),
-              end: formatLocalISO(dEnd),
-              label: lbl,
-              sectors: splitSectorsFromLabel(lbl)
-            };
-          });
-
-          return {
-            version: Math.max(1, Number(raw.version) || 3),
-            mode: "contingency",
-            title: String(raw.titulo || DEFAULT_CONFIG.title),
-            subtitle: String(raw.subtitulo || DEFAULT_CONFIG.subtitle),
-            blocks: converted
           };
         }
 
@@ -1889,31 +1875,13 @@
       }
 
       /* ========================================================================
-         4. SINCRONIZACIÓN CON ./config.json + CACHÉ OFFLINE
+         4. SINCRONIZACIÓN SILENCIOSA CON ./config.json + CACHÉ LOCAL
          ======================================================================== */
-      function updateSyncBadge(status) {
-        state.syncStatus = status;
-        const pill = document.getElementById("btnSyncNow");
-        const label = document.getElementById("syncStatusText");
-        pill.classList.remove("online", "local");
-        const vTag = `v${state.config.version}`;
-        if (status === "online") {
-          pill.classList.add("online");
-          label.textContent = `config.json ${vTag}`;
-        } else if (status === "local") {
-          pill.classList.add("local");
-          label.textContent = `Local · ${vTag}`;
-        } else {
-          label.textContent = `Offline · ${vTag}`;
-        }
-      }
-
-      function applyConfig(cfg, isLocal) {
+      function applyConfig(cfg) {
         state.config = normalizeConfig(cfg);
         document.getElementById("headerSubtitle").textContent = `${state.config.title} · Puerto Ayacucho`;
         document.getElementById("scheduleTitle").textContent = state.config.title;
         document.getElementById("scheduleSubtitle").textContent = state.config.subtitle;
-        updateSyncBadge(isLocal ? "local" : state.syncStatus);
       }
 
       function loadInitialLocalState() {
@@ -1929,12 +1897,12 @@
         const localRaw = safeGetStorage(STORAGE_KEYS.localOverride);
         if (localRaw) {
           try {
-            applyConfig(JSON.parse(localRaw), true);
+            applyConfig(JSON.parse(localRaw));
           } catch (_) {
-            applyConfig(baseCfg, false);
+            applyConfig(baseCfg);
           }
         } else {
-          applyConfig(baseCfg, false);
+          applyConfig(baseCfg);
         }
 
         const savedSec = safeGetStorage(STORAGE_KEYS.selectedSector);
@@ -1946,46 +1914,23 @@
         loadMapBackground("./fondo-mapa.png");
       }
 
-      async function fetchRemoteConfig(manual) {
+      async function fetchRemoteConfigSilently() {
         try {
-          const res = await fetch(`./config.json?t=${Date.now()}`, { cache: "no-store" });
-          if (!res.ok) throw new Error("HTTP " + res.status);
+          const res = await fetch("./config.json?t=" + Date.now(), { cache: "no-store" });
+          if (!res.ok) return;
           const remoteRaw = await res.json();
           const remoteCfg = normalizeConfig(remoteRaw);
 
-          const cachedRaw = safeGetStorage(STORAGE_KEYS.configCache);
-          let cachedVersion = DEFAULT_CONFIG.version;
-          if (cachedRaw) {
-            try { cachedVersion = Number(JSON.parse(cachedRaw).version) || 1; } catch (_) {}
-          }
-
-          if (remoteCfg.version >= cachedVersion) {
-            safeSetStorage(STORAGE_KEYS.configCache, JSON.stringify(remoteCfg));
-          }
-
-          const hasLocal = Boolean(safeGetStorage(STORAGE_KEYS.localOverride));
-          if (!hasLocal && remoteCfg.version >= state.config.version) {
-            state.syncStatus = "online";
-            applyConfig(remoteCfg, false);
-            renderFilterPills();
-            renderLive(true);
-            renderSchedule();
-            if (manual) showToast(`Sincronizado con config.json (v${remoteCfg.version})`);
-          } else if (hasLocal && remoteCfg.version > state.config.version) {
+          if (remoteCfg.version > state.config.version) {
             safeRemoveStorage(STORAGE_KEYS.localOverride);
-            state.syncStatus = "online";
-            applyConfig(remoteCfg, false);
+            safeSetStorage(STORAGE_KEYS.configCache, JSON.stringify(remoteCfg));
+            applyConfig(remoteCfg);
             renderFilterPills();
             renderLive(true);
             renderSchedule();
-            if (manual) showToast(`Nueva versión v${remoteCfg.version} aplicada`);
-          } else {
-            updateSyncBadge(hasLocal ? "local" : "online");
-            if (manual) showToast(`Al día (v${state.config.version})`);
           }
         } catch (_) {
-          updateSyncBadge(safeGetStorage(STORAGE_KEYS.localOverride) ? "local" : "offline");
-          if (manual) showToast("Offline · Usando caché local");
+          // Falla silenciosa si no hay internet o aún no existe config.json
         }
       }
 
@@ -2029,16 +1974,10 @@
         heroCard.classList.remove("state-pre", "state-done");
         heroBadge.classList.remove("state-pre", "state-done");
 
-        let selectedIsOutNow = false;
-
         if (activeIdx >= 0) {
           const cur = blocks[activeIdx];
           const prev = activeIdx > 0 ? blocks[activeIdx - 1] : null;
           const next = activeIdx < blocks.length - 1 ? blocks[activeIdx + 1] : null;
-
-          if (state.selectedSector && blockHasSector(cur, state.selectedSector)) {
-            selectedIsOutNow = true;
-          }
 
           heroBadgeText.textContent = "SIN LUZ AHORA";
           heroDurPill.style.display = "inline-block";
@@ -2062,7 +2001,7 @@
             document.getElementById("prevCountdown").textContent = formatHMS(nowMs - prev.endMs);
             document.getElementById("prevRange").textContent = `${formatTime12h(prev.startMs)} – ${formatTime12h(prev.endMs)}`;
           } else {
-            document.getElementById("prevCircuit").textContent = "Sin bloque previo";
+            document.getElementById("prevCircuit").textContent = "Sin corte previo";
             document.getElementById("prevTimerLabel").textContent = "Estado";
             document.getElementById("prevCountdown").textContent = "--:--:--";
             document.getElementById("prevRange").textContent = "Primer bloque de la jornada";
@@ -2078,10 +2017,10 @@
             document.getElementById("nextRange").textContent = `${formatTime12h(next.startMs)} – ${formatTime12h(next.endMs)}`;
           } else {
             nextDurBadge.style.display = "none";
-            document.getElementById("nextCircuit").textContent = "Fin de jornada";
+            document.getElementById("nextCircuit").textContent = "Fin del plan";
             document.getElementById("nextTimerLabel").textContent = "Finaliza en";
             document.getElementById("nextCountdown").textContent = formatHMS(cur.endMs - nowMs);
-            document.getElementById("nextRange").textContent = "Último bloque del plan";
+            document.getElementById("nextRange").textContent = "Último bloque programado";
           }
         } else if (nowMs < first.startMs) {
           heroCard.classList.add("state-pre");
@@ -2100,7 +2039,7 @@
           document.getElementById("heroProgressEnd").textContent = formatTime12h(last.endMs);
           document.getElementById("heroProgressPct").textContent = "En espera";
 
-          document.getElementById("prevCircuit").textContent = "Sin bloque previo";
+          document.getElementById("prevCircuit").textContent = "Sin corte previo";
           document.getElementById("prevTimerLabel").textContent = "Estado";
           document.getElementById("prevCountdown").textContent = "--:--:--";
           document.getElementById("prevRange").textContent = `Inicia a las ${formatTime12h(first.startMs)}`;
@@ -2133,17 +2072,15 @@
           document.getElementById("prevRange").textContent = `${formatTime12h(last.startMs)} – ${formatTime12h(last.endMs)}`;
 
           nextDurBadge.style.display = "none";
-          document.getElementById("nextCircuit").textContent = "Fin de jornada";
+          document.getElementById("nextCircuit").textContent = "Fin del plan";
           document.getElementById("nextTimerLabel").textContent = "Estado";
           document.getElementById("nextCountdown").textContent = "Completado";
           document.getElementById("nextRange").textContent = "En espera de nuevo plan";
         }
 
-        // Gradient mesh reactivo: alerta si el circuito seleccionado está sin luz (o si no hay circuito elegido y hay corte activo)
-        const shouldAlertMesh = state.selectedSector ? selectedIsOutNow : (activeIdx >= 0);
-        document.body.classList.toggle("mesh-alert", shouldAlertMesh);
+        // Gradient mesh reactivo: tonos ámbar/rojo cuando hay corte activo, cian/esmeralda si previo o finalizado
+        document.body.classList.toggle("mesh-alert", activeIdx >= 0);
 
-        // Línea de estado para "Mi Circuito" + Alertas Web (-30m y -5m)
         updateSelectedCircuitStatus(blocks, nowMs);
         checkWebAlerts(blocks, nowMs);
 
@@ -2155,15 +2092,15 @@
 
       function updateSelectedCircuitStatus(blocks, nowMs) {
         const lineEl = document.getElementById("circuitStatusLine");
-        const alertBtn = document.getElementById("btnScheduleAlert");
+        const alertBar = document.getElementById("alertActionsBar");
 
         if (!state.selectedSector) {
           lineEl.classList.remove("visible", "is-out");
-          alertBtn.classList.remove("visible");
+          alertBar.classList.remove("visible");
           return;
         }
 
-        alertBtn.classList.add("visible");
+        alertBar.classList.add("visible");
         lineEl.classList.add("visible");
 
         const myBlocks = blocks.filter((b) => blockHasSector(b, state.selectedSector));
@@ -2183,7 +2120,7 @@
       }
 
       /* ========================================================================
-         6. ALERTAS WEB (-30m / -5m) Y GENERADOR .ICS (America/Caracas)
+         6. SISTEMA HÍBRIDO DE ALERTAS (WEB -30m/-5m + GOOGLE CALENDAR + .ICS)
          ======================================================================== */
       function playSubtleChime() {
         try {
@@ -2227,35 +2164,72 @@
         });
       }
 
-      function formatIcsDateTime(dateObj) {
-        return (
-          dateObj.getFullYear() +
-          pad2(dateObj.getMonth() + 1) +
-          pad2(dateObj.getDate()) +
-          "T" +
-          pad2(dateObj.getHours()) +
-          pad2(dateObj.getMinutes()) +
-          "00"
-        );
-      }
-
-      function handleScheduleAlertClick() {
-        if (!state.selectedSector) return;
-
-        // Solicitud opcional de permiso de notificaciones web (sin bloquear descarga .ics)
+      function requestNotificationPermissionSafely() {
         try {
           if ("Notification" in window && Notification.permission === "default") {
             Notification.requestPermission().catch(() => {});
           }
         } catch (_) {}
+      }
 
-        const blocks = getResolvedBlocks().filter((b) => blockHasSector(b, state.selectedSector));
-        if (!blocks.length) {
-          showToast("No hay bloques programados para este circuito.");
+      /**
+       * Abre Google Calendar con fechas locales YYYYMMDDTHHMMSS + ctz=America/Caracas
+       */
+      function openGoogleCalendarForBlock(block, sectorName) {
+        requestNotificationPermissionSafely();
+
+        const startLocal = formatLocalCompactDateTime(block.startDate);
+        const endLocal = formatLocalCompactDateTime(block.endDate);
+        const title = `Corte eléctrico: ${sectorName} · Luz Amazonas`;
+        const rangeText = `${formatTime12h(block.startMs)} – ${formatTime12h(block.endMs)}`;
+        const details =
+          `${state.config.title} · ${block.label}\n` +
+          `Horario: ${rangeText} (${block.durationLabel})\n` +
+          `Recuerda configurar tus avisos a 30 min y 5 min antes en el calendario.`;
+
+        const params = new URLSearchParams({
+          action: "TEMPLATE",
+          text: title,
+          dates: `${startLocal}/${endLocal}`,
+          details: details,
+          location: "Puerto Ayacucho, Amazonas, Venezuela",
+          ctz: "America/Caracas"
+        });
+
+        const url = `https://calendar.google.com/calendar/render?${params.toString()}`;
+        window.open(url, "_blank", "noopener,noreferrer");
+      }
+
+      function handleScheduleAlertClick() {
+        if (!state.selectedSector) return;
+        const nowMs = Date.now();
+        const nextBlock = getResolvedBlocks().find(
+          (b) => b.startMs > nowMs && blockHasSector(b, state.selectedSector)
+        );
+
+        if (!nextBlock) {
+          showToast(`No quedan cortes futuros para ${state.selectedSector} hoy.`);
           return;
         }
 
-        const nowStamp = formatIcsDateTime(new Date());
+        openGoogleCalendarForBlock(nextBlock, state.selectedSector);
+      }
+
+      function handleDownloadIcsClick() {
+        if (!state.selectedSector) return;
+        requestNotificationPermissionSafely();
+
+        const nowMs = Date.now();
+        const pendingBlocks = getResolvedBlocks().filter(
+          (b) => b.endMs > nowMs && blockHasSector(b, state.selectedSector)
+        );
+
+        if (!pendingBlocks.length) {
+          showToast(`No quedan cortes pendientes para ${state.selectedSector} hoy.`);
+          return;
+        }
+
+        const nowStamp = formatLocalCompactDateTime(new Date());
         const slug = normalizeText(state.selectedSector).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
         const lines = [
           "BEGIN:VCALENDAR",
@@ -2266,15 +2240,16 @@
           "X-WR-TIMEZONE:America/Caracas"
         ];
 
-        blocks.forEach((b, idx) => {
+        pendingBlocks.forEach((b, idx) => {
           lines.push(
             "BEGIN:VEVENT",
             `UID:luz-amazonas-${slug}-${b.startMs}-${idx}@puertoayacucho`,
             `DTSTAMP:${nowStamp}`,
-            `DTSTART;TZID=America/Caracas:${formatIcsDateTime(b.startDate)}`,
-            `DTEND;TZID=America/Caracas:${formatIcsDateTime(b.endDate)}`,
-            `SUMMARY:Corte eléctrico · ${state.selectedSector}`,
+            `DTSTART;TZID=America/Caracas:${formatLocalCompactDateTime(b.startDate)}`,
+            `DTEND;TZID=America/Caracas:${formatLocalCompactDateTime(b.endDate)}`,
+            `SUMMARY:Corte eléctrico: ${state.selectedSector} · Luz Amazonas`,
             `DESCRIPTION:${state.config.title} · ${b.label} (${formatTime12h(b.startMs)} a ${formatTime12h(b.endMs)})`,
+            "LOCATION:Puerto Ayacucho, Amazonas, Venezuela",
             "BEGIN:VALARM",
             "TRIGGER:-PT30M",
             "ACTION:DISPLAY",
@@ -2302,7 +2277,7 @@
           a.click();
           document.body.removeChild(a);
           setTimeout(() => URL.revokeObjectURL(url), 1000);
-          showToast("Archivo .ics descargado. Ábrelo para guardar las alertas de 30 min y 5 min en tu calendario.");
+          showToast("Archivo .ics descargado con alertas a -30m y -5m.");
         } catch (_) {
           showToast("No se pudo descargar el archivo .ics en este navegador.");
         }
@@ -2326,6 +2301,7 @@
             state.selectedSector = isActive ? "" : sec;
             if (state.selectedSector) {
               safeSetStorage(STORAGE_KEYS.selectedSector, state.selectedSector);
+              requestNotificationPermissionSafely();
             } else {
               safeRemoveStorage(STORAGE_KEYS.selectedSector);
             }
@@ -2383,15 +2359,27 @@
           const is1h = b.durationMs <= 3600000;
           let statusBadge = "";
           if (isNow) {
-            statusBadge = `<span class="block-tag now">EN CURSO</span>`;
+            statusBadge = `<span class="block-tag now">En curso</span>`;
           } else if (isDone) {
             statusBadge = `<span class="block-tag done">✓ Listo</span>`;
           } else if (isHl) {
-            statusBadge = `<span class="block-tag mine">Tu circuito</span>`;
+            statusBadge = `<span class="block-tag mine">Mi Circuito</span>`;
           }
 
           const daySub = b.isNextDay
             ? `<span class="block-sub-day">${formatDayTag(b.startDate)}</span>`
+            : "";
+
+          const showRowCal = isHl && b.startMs > nowMs;
+          const rowCalHtml = showRowCal
+            ? `<button type="button" class="row-cal-btn" title="Agendar este bloque en Google Calendar" aria-label="Agendar en Google Calendar">
+                 <svg class="icon" viewBox="0 0 24 24">
+                   <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                   <line x1="16" y1="2" x2="16" y2="6"></line>
+                   <line x1="8" y1="2" x2="8" y2="6"></line>
+                   <line x1="3" y1="10" x2="21" y2="10"></line>
+                 </svg>
+               </button>`
             : "";
 
           row.innerHTML = `
@@ -2403,8 +2391,17 @@
             <span class="block-right-meta">
               <span class="dur-chip ${is1h ? "is-1h" : ""}">${b.durationLabel}</span>
               ${statusBadge}
+              ${rowCalHtml}
             </span>
           `;
+
+          if (showRowCal) {
+            const calBtn = row.querySelector(".row-cal-btn");
+            if (calBtn) {
+              calBtn.addEventListener("click", () => openGoogleCalendarForBlock(b, state.selectedSector));
+            }
+          }
+
           listEl.appendChild(row);
         });
 
@@ -2417,13 +2414,12 @@
       }
 
       /* ========================================================================
-         8. MODAL ADMIN JSON (SOPORTA WHATSAPP TEXTO Y JSON COMPLETO)
+         8. MODAL ADMIN JSON (TEXTO WHATSAPP CON 24:00 Y CRUCE DE MEDIANOCHE)
          ======================================================================== */
       function parseBlocksInput(rawText, baseDateStr) {
         const trimmed = String(rawText || "").trim();
         if (!trimmed) return null;
 
-        // Si el usuario pegó JSON directamente
         if (trimmed.startsWith("{") || trimmed.startsWith("[")) {
           try {
             const parsed = JSON.parse(trimmed);
@@ -2434,7 +2430,6 @@
           } catch (_) {}
         }
 
-        // Si pegó texto estilo WhatsApp (*10:00-13:00:* Samariapo/Carinagua) o HH:MM-HH:MM | Sector
         const parts = String(baseDateStr || "2026-12-25").split("-").map(Number);
         const by = parts[0] || 2026;
         const bm = parts[1] || 12;
@@ -2543,7 +2538,6 @@
         canvas.width = W;
         canvas.height = H;
 
-        // Fondo Midnight Blue
         const bgGrad = ctx.createLinearGradient(0, 0, W, H);
         bgGrad.addColorStop(0, "#0b1a3a");
         bgGrad.addColorStop(0.55, "#071120");
@@ -2551,7 +2545,6 @@
         ctx.fillStyle = bgGrad;
         ctx.fillRect(0, 0, W, H);
 
-        // Mapa sutil si cargó ./fondo-mapa.png
         if (state.loadedMapImg) {
           ctx.save();
           ctx.globalAlpha = 0.22;
@@ -2563,7 +2556,6 @@
           ctx.restore();
         }
 
-        // Gradient Mesh
         const g1 = ctx.createRadialGradient(180, 180, 20, 180, 180, 480);
         g1.addColorStop(0, "rgba(56, 189, 248, 0.28)");
         g1.addColorStop(1, "rgba(56, 189, 248, 0)");
@@ -2736,13 +2728,13 @@
           btn.addEventListener("click", () => closeModal(btn.getAttribute("data-close")));
         });
 
-        document.getElementById("btnSyncNow").addEventListener("click", () => fetchRemoteConfig(true));
         document.getElementById("btnOpenPosterHeader").addEventListener("click", openPosterModal);
         document.getElementById("btnOpenPosterFooter").addEventListener("click", openPosterModal);
         document.getElementById("btnOpenConfig").addEventListener("click", openConfigModal);
         document.getElementById("btnScheduleAlert").addEventListener("click", handleScheduleAlertClick);
+        document.getElementById("btnDownloadIcs").addEventListener("click", handleDownloadIcsClick);
 
-        // Botón secreto JSON: 7 toques seguidos en "Luz Amazonas" (margen máx 2.5s entre toques)
+        // Modo secreto Admin: 7 toques seguidos en "Luz Amazonas"
         let tapCount = 0;
         let lastTapTime = 0;
         document.getElementById("brandTitleTrigger").addEventListener("click", () => {
@@ -2762,7 +2754,6 @@
           }
         });
 
-        // Actualización en vivo de la vista previa JSON en modal Admin
         ["cfgTitleInput", "cfgSubtitleInput", "cfgVersionInput", "cfgBaseDateInput", "cfgBlocksInput"].forEach((id) => {
           document.getElementById(id).addEventListener("input", refreshAdminJsonPreview);
         });
@@ -2770,7 +2761,7 @@
         document.getElementById("btnApplyLocal").addEventListener("click", () => {
           const cfg = buildConfigFromAdminModal();
           safeSetStorage(STORAGE_KEYS.localOverride, JSON.stringify(cfg));
-          applyConfig(cfg, true);
+          applyConfig(cfg);
           renderFilterPills();
           renderLive(true);
           renderSchedule();
@@ -2781,8 +2772,7 @@
         document.getElementById("btnRestoreFactory").addEventListener("click", () => {
           safeRemoveStorage(STORAGE_KEYS.localOverride);
           safeRemoveStorage(STORAGE_KEYS.configCache);
-          state.syncStatus = "offline";
-          applyConfig(DEFAULT_CONFIG, false);
+          applyConfig(DEFAULT_CONFIG);
           renderFilterPills();
           renderLive(true);
           renderSchedule();
@@ -2823,7 +2813,6 @@
           }
         });
 
-        // Modal Afiche PNG
         document.querySelectorAll(".seg-btn").forEach((btn) => {
           btn.addEventListener("click", () => {
             document.querySelectorAll(".seg-btn").forEach((b) => b.classList.remove("active"));
@@ -2882,11 +2871,11 @@
         renderLive(true);
         renderSchedule();
 
-        fetchRemoteConfig(false);
+        fetchRemoteConfigSilently();
         setInterval(() => renderLive(false), 1000);
-        setInterval(() => fetchRemoteConfig(false), 5 * 60 * 1000);
+        setInterval(() => fetchRemoteConfigSilently(), 5 * 60 * 1000);
         document.addEventListener("visibilitychange", () => {
-          if (document.visibilityState === "visible") fetchRemoteConfig(false);
+          if (document.visibilityState === "visible") fetchRemoteConfigSilently();
         });
       }
 
