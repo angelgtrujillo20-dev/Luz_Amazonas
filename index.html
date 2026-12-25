@@ -4,16 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#071120" />
-  <title>Luz Amazonas · Puerto Ayacucho</title>
+  <title>Luz Amazonas · PAC 25DIC26</title>
   <style>
     /* ==========================================================================
-       1. VARIABLES DE DISEÑO (MIDNIGHT BLUE + GLASSMORPHISM + BENTO GRID)
+       1. DESIGN TOKENS (MIDNIGHT BLUE + GLASSMORPHISM + BENTO GRID)
        ========================================================================== */
     :root {
       --bg-deep: #071120;
       --bg-midnight: #0b182e;
-      --glass-bg: rgba(11, 24, 46, 0.62);
-      --glass-bg-strong: rgba(8, 17, 34, 0.84);
+      --glass-bg: rgba(11, 24, 46, 0.64);
+      --glass-bg-strong: rgba(8, 17, 34, 0.88);
       --glass-border: rgba(148, 197, 255, 0.16);
       --glass-border-strong: rgba(148, 197, 255, 0.30);
       --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.10);
@@ -24,7 +24,7 @@
 
       --accent-now: #f43f5e;
       --accent-now-soft: rgba(244, 63, 94, 0.18);
-      --accent-now-border: rgba(244, 63, 94, 0.45);
+      --accent-now-border: rgba(244, 63, 94, 0.48);
 
       --accent-prev: #10b981;
       --accent-prev-soft: rgba(16, 185, 129, 0.16);
@@ -32,18 +32,18 @@
 
       --accent-next: #f59e0b;
       --accent-next-soft: rgba(245, 158, 11, 0.16);
-      --accent-next-border: rgba(245, 158, 11, 0.40);
+      --accent-next-border: rgba(245, 158, 11, 0.42);
 
       --accent-sky: #38bdf8;
       --accent-sky-soft: rgba(56, 189, 248, 0.16);
-      --accent-sky-border: rgba(56, 189, 248, 0.42);
+      --accent-sky-border: rgba(56, 189, 248, 0.44);
 
       --radius-xl: 22px;
       --radius-lg: 18px;
       --radius-md: 14px;
       --radius-sm: 10px;
 
-      --map-opacity: 0.34;
+      --map-opacity: 0.30;
       --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
 
@@ -86,7 +86,6 @@
       height: 100%;
       object-fit: cover;
       opacity: var(--map-opacity);
-      transition: opacity 0.3s ease;
     }
 
     .bg-map-img {
@@ -97,8 +96,8 @@
       object-fit: cover;
       object-position: center;
       opacity: 0;
-      transition: opacity 0.45s ease;
-      filter: saturate(1.06) contrast(1.04);
+      transition: opacity 0.5s ease;
+      filter: saturate(1.05) contrast(1.04);
     }
 
     .bg-map-img.loaded {
@@ -108,7 +107,7 @@
     .mesh-blob {
       position: absolute;
       border-radius: 50%;
-      filter: blur(85px);
+      filter: blur(88px);
       opacity: 0.28;
       mix-blend-mode: screen;
       transition: background 0.8s ease;
@@ -119,7 +118,7 @@
       height: 46vmax;
       top: -14vmax;
       left: -10vmax;
-      background: radial-gradient(circle, rgba(244, 63, 94, 0.72), transparent 68%);
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.72), transparent 68%);
     }
 
     .mesh-blob-2 {
@@ -127,7 +126,7 @@
       height: 42vmax;
       bottom: -14vmax;
       right: -8vmax;
-      background: radial-gradient(circle, rgba(56, 189, 248, 0.65), transparent 70%);
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.62), transparent 70%);
     }
 
     .mesh-blob-3 {
@@ -135,21 +134,22 @@
       height: 34vmax;
       top: 36%;
       left: 40%;
-      background: radial-gradient(circle, rgba(16, 185, 129, 0.36), transparent 70%);
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.34), transparent 70%);
     }
 
-    body.mesh-pre .mesh-blob-1 {
-      background: radial-gradient(circle, rgba(56, 189, 248, 0.75), transparent 68%);
+    /* Estado alerta cuando el circuito seleccionado está sin luz o hay corte activo */
+    body.mesh-alert .mesh-blob-1 {
+      background: radial-gradient(circle, rgba(244, 63, 94, 0.78), transparent 68%);
     }
 
-    body.mesh-done .mesh-blob-1 {
-      background: radial-gradient(circle, rgba(16, 185, 129, 0.72), transparent 68%);
+    body.mesh-alert .mesh-blob-2 {
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.65), transparent 70%);
     }
 
     .bg-vignette {
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(7, 17, 32, 0.46) 0%, rgba(7, 17, 32, 0.18) 45%, rgba(7, 17, 32, 0.78) 100%);
+      background: linear-gradient(180deg, rgba(7, 17, 32, 0.48) 0%, rgba(7, 17, 32, 0.20) 45%, rgba(7, 17, 32, 0.80) 100%);
     }
 
     .map-coords-tag {
@@ -157,16 +157,16 @@
       bottom: 10px;
       right: 14px;
       z-index: 1;
-      font-size: 0.64rem;
+      font-size: 0.62rem;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: rgba(148, 163, 184, 0.48);
+      color: rgba(148, 163, 184, 0.42);
       pointer-events: none;
       user-select: none;
     }
 
     /* ==========================================================================
-       3. CONTENEDOR PRINCIPAL, ENCABEZADO Y SELECTOR DUAL DE PLANES
+       3. CONTENEDOR PRINCIPAL Y ENCABEZADO COMPACTO
        ========================================================================== */
     .app-shell {
       position: relative;
@@ -183,12 +183,12 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
       padding: 12px 16px;
       border-radius: var(--radius-xl);
       background: var(--glass-bg);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--glass-border);
       box-shadow: 0 14px 34px rgba(2, 6, 18, 0.45), var(--glass-highlight);
     }
@@ -218,6 +218,10 @@
       letter-spacing: -0.02em;
       color: #ffffff;
       line-height: 1.15;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
     }
 
     .brand-sub {
@@ -327,6 +331,15 @@
       background: rgba(56, 189, 248, 0.26);
     }
 
+    /* Botón secreto JSON: oculto por defecto */
+    .admin-secret-btn {
+      display: none;
+    }
+
+    .admin-secret-btn.visible {
+      display: inline-flex;
+    }
+
     .icon {
       width: 16px;
       height: 16px;
@@ -335,72 +348,6 @@
       stroke-width: 2;
       stroke-linecap: round;
       stroke-linejoin: round;
-      flex-shrink: 0;
-    }
-
-    /* Selector segmentado (Pill Toggle) */
-    .mode-switcher-wrap {
-      display: flex;
-      justify-content: center;
-      margin-bottom: 16px;
-    }
-
-    .mode-switcher {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      padding: 5px;
-      width: 100%;
-      max-width: 460px;
-      border-radius: 999px;
-      background: var(--glass-bg-strong);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      border: 1px solid var(--glass-border-strong);
-      box-shadow: 0 12px 28px rgba(2, 6, 18, 0.45), var(--glass-highlight);
-    }
-
-    .mode-pill-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      padding: 10px 14px;
-      border-radius: 999px;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--text-secondary);
-      font-family: inherit;
-      font-size: 0.80rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    .mode-pill-btn:hover {
-      color: #ffffff;
-    }
-
-    .mode-pill-btn.active {
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.26), rgba(37, 99, 235, 0.28));
-      border-color: rgba(56, 189, 248, 0.52);
-      color: #ffffff;
-      box-shadow: 0 6px 18px rgba(56, 189, 248, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.16);
-    }
-
-    .mode-pill-btn.active.is-contingency {
-      background: linear-gradient(135deg, rgba(245, 158, 11, 0.28), rgba(244, 63, 94, 0.28));
-      border-color: rgba(245, 158, 11, 0.56);
-      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.16);
-    }
-
-    .mode-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: currentColor;
-      opacity: 0.8;
       flex-shrink: 0;
     }
 
@@ -416,7 +363,7 @@
 
     @media (min-width: 820px), (orientation: landscape) and (min-width: 720px) {
       .bento-main {
-        grid-template-columns: minmax(340px, 1fr) minmax(350px, 1.06fr);
+        grid-template-columns: minmax(340px, 0.96fr) minmax(360px, 1.08fr);
         gap: 18px;
       }
       .app-shell {
@@ -435,8 +382,8 @@
       position: relative;
       border-radius: var(--radius-xl);
       background: var(--glass-bg);
-      backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--glass-border);
       box-shadow: 0 18px 42px rgba(2, 6, 18, 0.46), var(--glass-highlight);
       padding: 18px;
@@ -447,19 +394,19 @@
        5. HERO CARD (SIN LUZ AHORA) + 2 TARJETAS INFERIORES (ANTERIOR / PRÓXIMO)
        ========================================================================== */
     .hero-card {
-      background: linear-gradient(155deg, rgba(244, 63, 94, 0.17) 0%, rgba(11, 24, 46, 0.72) 58%, rgba(8, 17, 34, 0.82) 100%);
+      background: linear-gradient(155deg, rgba(244, 63, 94, 0.18) 0%, rgba(11, 24, 46, 0.72) 58%, rgba(8, 17, 34, 0.84) 100%);
       border-color: var(--accent-now-border);
       padding: 20px;
       transition: border-color 0.35s ease, background 0.35s ease;
     }
 
     .hero-card.state-pre {
-      background: linear-gradient(155deg, rgba(56, 189, 248, 0.18) 0%, rgba(11, 24, 46, 0.72) 58%, rgba(8, 17, 34, 0.82) 100%);
+      background: linear-gradient(155deg, rgba(56, 189, 248, 0.18) 0%, rgba(11, 24, 46, 0.72) 58%, rgba(8, 17, 34, 0.84) 100%);
       border-color: var(--accent-sky-border);
     }
 
     .hero-card.state-done {
-      background: linear-gradient(155deg, rgba(16, 185, 129, 0.18) 0%, rgba(11, 24, 46, 0.72) 58%, rgba(8, 17, 34, 0.82) 100%);
+      background: linear-gradient(155deg, rgba(16, 185, 129, 0.18) 0%, rgba(11, 24, 46, 0.72) 58%, rgba(8, 17, 34, 0.84) 100%);
       border-color: var(--accent-prev-border);
     }
 
@@ -467,9 +414,16 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
       margin-bottom: 12px;
+    }
+
+    .hero-badges-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
     }
 
     .live-badge {
@@ -527,13 +481,23 @@
     }
 
     .hero-range-pill {
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 700;
       color: #e2e8f0;
       padding: 4px 10px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.07);
       border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .hero-dur-pill {
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: #fde68a;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(245, 158, 11, 0.38);
     }
 
     .hero-circuit {
@@ -566,7 +530,7 @@
       letter-spacing: -0.03em;
       line-height: 1;
       color: #ffffff;
-      text-shadow: 0 8px 26px rgba(244, 63, 94, 0.28);
+      text-shadow: 0 8px 26px rgba(244, 63, 94, 0.26);
     }
 
     .progress-track {
@@ -601,16 +565,7 @@
       font-weight: 600;
     }
 
-    .hero-quick-action {
-      display: none;
-      margin-top: 14px;
-    }
-
-    .hero-quick-action.visible {
-      display: block;
-    }
-
-    /* Grid 1fr 1fr: IZQUIERDA Anterior | DERECHA Próximo */
+    /* Grid 50% / 50%: IZQUIERDA Anterior | DERECHA Próximo */
     .sub-cards-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -621,8 +576,8 @@
       padding: 15px 14px;
       border-radius: var(--radius-lg);
       background: var(--glass-bg);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--glass-border);
       box-shadow: 0 14px 30px rgba(2, 6, 18, 0.38), var(--glass-highlight);
       display: flex;
@@ -640,6 +595,13 @@
     .mini-status-card.card-next {
       background: linear-gradient(160deg, rgba(245, 158, 11, 0.14) 0%, rgba(11, 24, 46, 0.68) 68%);
       border-color: var(--accent-next-border);
+    }
+
+    .mini-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
     }
 
     .mini-kicker {
@@ -664,13 +626,23 @@
     .card-prev .mini-dot { background: var(--accent-prev); box-shadow: 0 0 8px var(--accent-prev); }
     .card-next .mini-dot { background: var(--accent-next); box-shadow: 0 0 8px var(--accent-next); }
 
+    .mini-dur-badge {
+      font-size: 0.62rem;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(245, 158, 11, 0.18);
+      border: 1px solid rgba(245, 158, 11, 0.40);
+      color: #fde68a;
+    }
+
     .mini-circuit-name {
       font-size: 0.92rem;
       font-weight: 800;
       color: #ffffff;
       line-height: 1.25;
       overflow-wrap: break-word;
-      margin-top: 4px;
+      margin-top: 6px;
     }
 
     .mini-timer-wrap {
@@ -689,7 +661,7 @@
     }
 
     .mini-timer-value {
-      font-size: 1.12rem;
+      font-size: 1.08rem;
       font-weight: 800;
       color: #ffffff;
       margin-top: 2px;
@@ -704,7 +676,136 @@
     }
 
     /* ==========================================================================
-       6. CRONOGRAMA DEL DÍA (COLUMNA DERECHA)
+       6. TARJETA "MI CIRCUITO" + BOTÓN DISCRETO "AGENDAR ALERTA"
+       ========================================================================== */
+    .circuit-card {
+      padding: 15px 16px;
+    }
+
+    .circuit-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .circuit-card-title {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--text-secondary);
+    }
+
+    /* Botón "Agendar alerta": pequeño, discreto y OCULTO por defecto */
+    .schedule-alert-btn {
+      display: none;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(148, 197, 255, 0.22);
+      color: #cbd5e1;
+      font-family: inherit;
+      font-size: 0.69rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .schedule-alert-btn.visible {
+      display: inline-flex;
+    }
+
+    .schedule-alert-btn:hover {
+      background: rgba(255, 255, 255, 0.11);
+      border-color: rgba(148, 197, 255, 0.40);
+      color: #ffffff;
+    }
+
+    .schedule-alert-btn .icon {
+      width: 12px;
+      height: 12px;
+    }
+
+    .filter-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pill-btn {
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .pill-btn:hover {
+      background: rgba(255, 255, 255, 0.10);
+      color: #ffffff;
+    }
+
+    .pill-btn.active {
+      background: rgba(56, 189, 248, 0.22);
+      border-color: rgba(56, 189, 248, 0.56);
+      color: #ffffff;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.20);
+    }
+
+    .pill-clear-btn {
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(244, 63, 94, 0.14);
+      border: 1px solid rgba(244, 63, 94, 0.34);
+      color: #fecdd3;
+      font-family: inherit;
+      font-size: 0.68rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pill-clear-btn:hover {
+      background: rgba(244, 63, 94, 0.24);
+    }
+
+    .circuit-status-line {
+      display: none;
+      margin-top: 10px;
+      padding: 8px 11px;
+      border-radius: var(--radius-sm);
+      background: rgba(56, 189, 248, 0.10);
+      border: 1px solid rgba(56, 189, 248, 0.26);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #e0f2fe;
+      line-height: 1.35;
+    }
+
+    .circuit-status-line.visible {
+      display: block;
+    }
+
+    .circuit-status-line.is-out {
+      background: rgba(244, 63, 94, 0.14);
+      border-color: rgba(244, 63, 94, 0.42);
+      color: #ffe4e6;
+    }
+
+    /* ==========================================================================
+       7. CRONOGRAMA COMPLETO (10 BLOQUES CON CRUCE DE MEDIANOCHE)
        ========================================================================== */
     .schedule-header {
       display: flex;
@@ -726,76 +827,6 @@
       font-size: 0.74rem;
       color: var(--text-secondary);
       margin-top: 2px;
-      text-transform: capitalize;
-    }
-
-    .date-controls {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-    }
-
-    .date-nav-btn {
-      padding: 8px 10px;
-      min-width: 36px;
-    }
-
-    .date-input {
-      flex: 1;
-      min-width: 132px;
-      padding: 8px 10px;
-      border-radius: var(--radius-md);
-      background: rgba(4, 9, 22, 0.56);
-      border: 1px solid rgba(148, 197, 255, 0.20);
-      color: #ffffff;
-      font-family: inherit;
-      font-size: 0.80rem;
-      font-weight: 600;
-      color-scheme: dark;
-    }
-
-    .filter-pills {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
-
-    .filter-label {
-      font-size: 0.69rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      margin-right: 2px;
-    }
-
-    .pill-btn {
-      padding: 5px 11px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      color: var(--text-secondary);
-      font-family: inherit;
-      font-size: 0.73rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.16s ease;
-    }
-
-    .pill-btn:hover {
-      background: rgba(255, 255, 255, 0.10);
-      color: #ffffff;
-    }
-
-    .pill-btn.active {
-      background: rgba(56, 189, 248, 0.22);
-      border-color: rgba(56, 189, 248, 0.55);
-      color: #ffffff;
-      box-shadow: 0 0 12px rgba(56, 189, 248, 0.20);
     }
 
     .blocks-list {
@@ -804,31 +835,58 @@
       gap: 8px;
     }
 
+    .day-divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 6px 0 2px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #7dd3fc;
+    }
+
+    .day-divider::before,
+    .day-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.05), rgba(56, 189, 248, 0.35), rgba(56, 189, 248, 0.05));
+    }
+
     .block-row {
       display: grid;
       grid-template-columns: auto 1fr auto;
       align-items: center;
       gap: 10px;
-      padding: 11px 12px;
+      padding: 10px 12px;
       border-radius: var(--radius-md);
       background: rgba(4, 9, 22, 0.44);
       border: 1px solid rgba(148, 197, 255, 0.11);
-      transition: border-color 0.2s ease, background 0.2s ease;
+      transition: border-color 0.2s ease, background 0.2s ease, opacity 0.2s ease;
+    }
+
+    .block-row.is-completed {
+      opacity: 0.54;
     }
 
     .block-row.is-highlighted {
-      background: rgba(56, 189, 248, 0.14);
-      border-color: rgba(56, 189, 248, 0.44);
+      opacity: 1;
+      background: rgba(56, 189, 248, 0.16);
+      border-color: rgba(56, 189, 248, 0.56);
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.14);
     }
 
     .block-row.is-active-now {
-      background: linear-gradient(90deg, rgba(244, 63, 94, 0.22) 0%, rgba(11, 24, 46, 0.70) 100%);
-      border-color: rgba(244, 63, 94, 0.60);
-      box-shadow: 0 6px 18px rgba(244, 63, 94, 0.18);
+      opacity: 1;
+      background: linear-gradient(90deg, rgba(244, 63, 94, 0.24) 0%, rgba(11, 24, 46, 0.74) 100%);
+      border-color: rgba(244, 63, 94, 0.68);
+      box-shadow: 0 6px 18px rgba(244, 63, 94, 0.20);
     }
 
     .block-time {
-      font-size: 0.76rem;
+      font-size: 0.73rem;
       font-weight: 700;
       color: #e2e8f0;
       white-space: nowrap;
@@ -838,8 +896,15 @@
     }
 
     .block-row.is-active-now .block-time {
-      background: rgba(244, 63, 94, 0.25);
+      background: rgba(244, 63, 94, 0.28);
       color: #ffe4e6;
+    }
+
+    .block-main-info {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
     }
 
     .block-circuit {
@@ -847,6 +912,36 @@
       font-weight: 700;
       color: #f8fafc;
       min-width: 0;
+    }
+
+    .block-sub-day {
+      font-size: 0.63rem;
+      font-weight: 700;
+      color: #7dd3fc;
+      letter-spacing: 0.03em;
+    }
+
+    .block-right-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .dur-chip {
+      font-size: 0.64rem;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #cbd5e1;
+    }
+
+    .dur-chip.is-1h {
+      background: rgba(245, 158, 11, 0.14);
+      border-color: rgba(245, 158, 11, 0.34);
+      color: #fde68a;
     }
 
     .block-tag {
@@ -862,6 +957,12 @@
     .block-tag.now {
       background: var(--accent-now);
       color: #ffffff;
+    }
+
+    .block-tag.done {
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.34);
+      color: #6ee7b7;
     }
 
     .block-tag.mine {
@@ -885,7 +986,7 @@
     }
 
     /* ==========================================================================
-       7. MODALES GLASSMORPHISM (RECALIBRAR, IMAGEN PNG, FONDO)
+       8. MODALES GLASSMORPHISM (JSON ADMIN + GENERADOR PNG)
        ========================================================================== */
     .modal-backdrop {
       position: fixed;
@@ -895,7 +996,7 @@
       align-items: center;
       justify-content: center;
       padding: 16px;
-      background: rgba(2, 6, 18, 0.74);
+      background: rgba(2, 6, 18, 0.76);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       opacity: 0;
@@ -910,11 +1011,11 @@
 
     .modal-card {
       width: 100%;
-      max-width: 460px;
+      max-width: 490px;
       max-height: 90vh;
       overflow-y: auto;
       border-radius: var(--radius-xl);
-      background: rgba(9, 19, 38, 0.94);
+      background: rgba(9, 19, 38, 0.95);
       backdrop-filter: blur(28px);
       -webkit-backdrop-filter: blur(28px);
       border: 1px solid var(--glass-border-strong);
@@ -976,7 +1077,7 @@
       border: 1px solid rgba(148, 197, 255, 0.22);
       color: #ffffff;
       font-family: inherit;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       font-weight: 600;
       color-scheme: dark;
     }
@@ -991,6 +1092,35 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
+    }
+
+    .blocks-editor-textarea {
+      width: 100%;
+      min-height: 150px;
+      resize: vertical;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: rgba(4, 9, 22, 0.78);
+      border: 1px solid rgba(148, 197, 255, 0.24);
+      color: #f8fafc;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.75rem;
+      line-height: 1.5;
+    }
+
+    .json-textarea {
+      width: 100%;
+      min-height: 115px;
+      resize: vertical;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(2, 6, 18, 0.88);
+      border: 1px solid rgba(56, 189, 248, 0.30);
+      color: #bae6fd;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.69rem;
+      line-height: 1.45;
+      margin-bottom: 10px;
     }
 
     .check-row {
@@ -1071,21 +1201,6 @@
       margin-bottom: 8px;
     }
 
-    .json-textarea {
-      width: 100%;
-      min-height: 120px;
-      resize: vertical;
-      padding: 10px 12px;
-      border-radius: var(--radius-sm);
-      background: rgba(2, 6, 18, 0.88);
-      border: 1px solid rgba(56, 189, 248, 0.30);
-      color: #bae6fd;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.72rem;
-      line-height: 1.45;
-      margin-bottom: 10px;
-    }
-
     .action-grid-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -1130,7 +1245,7 @@
 
     #posterCanvas {
       max-width: 100%;
-      max-height: 340px;
+      max-height: 350px;
       width: auto;
       height: auto;
       border-radius: 10px;
@@ -1149,7 +1264,7 @@
       background: rgba(15, 23, 42, 0.96);
       border: 1px solid rgba(56, 189, 248, 0.45);
       color: #f8fafc;
-      font-size: 0.80rem;
+      font-size: 0.79rem;
       font-weight: 600;
       box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
       opacity: 0;
@@ -1163,11 +1278,17 @@
       opacity: 1;
       transform: translate(-50%, 0);
     }
+
+    .toast.alert-toast {
+      border-color: rgba(244, 63, 94, 0.72);
+      background: rgba(30, 12, 24, 0.96);
+      color: #ffe4e6;
+    }
   </style>
 </head>
 <body>
   <!-- ========================================================================
-       CAPA DE FONDO: MAPA VECTORIAL PUERTO AYACUCHO + IMAGEN OPCIONAL + MESH
+       CAPA DE FONDO: MAPA VECTORIAL PUERTO AYACUCHO + ./fondo-mapa.png + MESH
        ======================================================================== -->
   <div class="bg-stage" aria-hidden="true">
     <svg class="bg-map-svg" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice">
@@ -1184,7 +1305,7 @@
       </defs>
       <rect width="1200" height="900" fill="#071120" />
       <rect width="1200" height="900" fill="url(#urbanGrid)" />
-      <!-- Cauce del Río Orinoco al oeste -->
+      <!-- Cauce del Río Orinoco -->
       <path d="M 210 -40 C 180 140, 260 280, 225 460 C 195 620, 120 750, 155 940 L -40 940 L -40 -40 Z"
             fill="url(#orinocoGrad)" stroke="#38bdf8" stroke-opacity="0.28" stroke-width="2" />
       <!-- Trama vial principal -->
@@ -1215,7 +1336,7 @@
   <div class="map-coords-tag">PUERTO AYACUCHO · 5.6552° N / 67.6001° W</div>
 
   <!-- ========================================================================
-       APLICACIÓN PRINCIPAL (UNA SOLA PANTALLA)
+       APLICACIÓN PRINCIPAL (UNA SOLA PANTALLA · SOLO CONTINGENCIA PAC)
        ======================================================================== -->
   <div class="app-shell">
     <!-- ENCABEZADO COMPACTO -->
@@ -1227,14 +1348,14 @@
           </svg>
         </div>
         <div>
-          <h1 class="brand-title">Luz Amazonas</h1>
+          <h1 class="brand-title" id="brandTitleTrigger">Luz Amazonas</h1>
           <div class="brand-sub">
-            <span>Puerto Ayacucho · Atures</span>
+            <span id="headerSubtitle">PAC 25DIC26 · Puerto Ayacucho</span>
             <span>·</span>
             <span class="brand-clock tabular" id="liveClock">--:--:-- --</span>
-            <button type="button" class="sync-pill" id="btnSyncNow" title="Recargar config.json">
+            <button type="button" class="sync-pill" id="btnSyncNow" title="Sincronizar config.json">
               <span class="sync-dot"></span>
-              <span id="syncStatusText">Offline · v2</span>
+              <span id="syncStatusText">Offline · v3</span>
             </button>
           </div>
         </div>
@@ -1249,56 +1370,38 @@
           </svg>
           <span>Imagen</span>
         </button>
-        <button type="button" class="tactile-btn" id="btnOpenCalib">
+        <!-- Botón secreto: solo aparece tras 7 toques en "Luz Amazonas" -->
+        <button type="button" class="tactile-btn admin-secret-btn" id="btnOpenConfig">
           <svg class="icon" viewBox="0 0 24 24">
-            <circle cx="12" cy="12" r="3"></circle>
-            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            <polyline points="16 18 22 12 16 6"></polyline>
+            <polyline points="8 6 2 12 8 18"></polyline>
           </svg>
-          <span>Recalibrar</span>
-        </button>
-        <button type="button" class="tactile-btn" id="btnOpenBg">
-          <svg class="icon" viewBox="0 0 24 24">
-            <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon>
-            <line x1="8" y1="2" x2="8" y2="18"></line>
-            <line x1="16" y1="6" x2="16" y2="22"></line>
-          </svg>
-          <span>Fondo</span>
+          <span>JSON</span>
         </button>
       </div>
     </header>
 
-    <!-- SELECTOR DUAL DE PLANES -->
-    <div class="mode-switcher-wrap">
-      <div class="mode-switcher" role="tablist" aria-label="Seleccionar plan eléctrico">
-        <button type="button" class="mode-pill-btn is-contingency active" id="btnModeContingencia" role="tab" aria-selected="true">
-          <span class="mode-dot"></span>
-          <span id="labelModeContingencia">Contingencia 24 Dic</span>
-        </button>
-        <button type="button" class="mode-pill-btn" id="btnModeCiclico" role="tab" aria-selected="false">
-          <span class="mode-dot"></span>
-          <span>Plan Cíclico</span>
-        </button>
-      </div>
-    </div>
-
-    <!-- TABLERO BENTO GRID ADAPTABLE -->
+    <!-- BENTO GRID PRINCIPAL (1 COL VERTICAL / 2 COLS HORIZONTAL) -->
     <main class="bento-main">
-      <!-- COLUMNA IZQUIERDA: 3 CUADROS EN PRIMER PLANO -->
-      <section class="bento-col" aria-label="Estado eléctrico en vivo">
-        <!-- 1. HERO CARD: SIN LUZ AHORA -->
+      <!-- COLUMNA IZQUIERDA: 3 CUADROS EN VIVO + SELECTOR MI CIRCUITO -->
+      <section class="bento-col" aria-label="Estado en vivo y mi circuito">
+        <!-- 1. CUADRO PRINCIPAL (HERO) -->
         <article class="glass-card hero-card" id="heroCard">
           <div class="hero-top-row">
             <span class="live-badge" id="heroBadge">
               <span class="live-pulse"></span>
-              <span id="heroBadgeText">Sin luz ahora</span>
+              <span id="heroBadgeText">SIN LUZ AHORA</span>
             </span>
-            <span class="hero-range-pill tabular" id="heroRange">--:-- – --:--</span>
+            <div class="hero-badges-right">
+              <span class="hero-dur-pill" id="heroDurationPill">Bloque de 3h</span>
+              <span class="hero-range-pill tabular" id="heroRange">--:-- – --:--</span>
+            </div>
           </div>
 
           <h2 class="hero-circuit" id="heroCircuit">Cargando...</h2>
 
           <div class="hero-timer-box">
-            <span class="hero-timer-label" id="heroTimerLabel">Restante para cambio / retorno</span>
+            <span class="hero-timer-label" id="heroTimerLabel">Falta para que vuelva la luz</span>
             <div class="hero-countdown tabular" id="heroCountdown">00:00:00</div>
           </div>
 
@@ -1310,12 +1413,6 @@
             <span id="heroProgressPct">0%</span>
             <span id="heroProgressEnd">--:--</span>
           </div>
-
-          <div class="hero-quick-action" id="heroQuickAction">
-            <button type="button" class="tactile-btn accent-sky" id="btnGoCiclico" style="width:100%;">
-              Cambiar a Plan Cíclico →
-            </button>
-          </div>
         </article>
 
         <!-- 2. DOS CUADROS SECUNDARIOS LADO A LADO (IZQ: ANTERIOR | DER: PRÓXIMO) -->
@@ -1323,11 +1420,13 @@
           <!-- IZQUIERDA: ANTERIOR -->
           <article class="mini-status-card card-prev">
             <div>
-              <div class="mini-kicker">
-                <span class="mini-dot"></span>
-                <span>Anterior</span>
+              <div class="mini-header-row">
+                <div class="mini-kicker">
+                  <span class="mini-dot"></span>
+                  <span>Anterior</span>
+                </div>
               </div>
-              <h3 class="mini-circuit-name" id="prevCircuit">--</h3>
+              <h3 class="mini-circuit-name" id="prevCircuit">Sin bloque previo</h3>
             </div>
 
             <div class="mini-timer-wrap">
@@ -1341,9 +1440,12 @@
           <!-- DERECHA: PRÓXIMO -->
           <article class="mini-status-card card-next">
             <div>
-              <div class="mini-kicker">
-                <span class="mini-dot"></span>
-                <span>Próximo</span>
+              <div class="mini-header-row">
+                <div class="mini-kicker">
+                  <span class="mini-dot"></span>
+                  <span>Próximo</span>
+                </div>
+                <span class="mini-dur-badge" id="nextDurBadge" style="display:none;">3h</span>
               </div>
               <h3 class="mini-circuit-name" id="nextCircuit">--</h3>
             </div>
@@ -1356,41 +1458,47 @@
             <div class="mini-foot tabular" id="nextRange">--</div>
           </article>
         </div>
+
+        <!-- 3. SELECTOR "MI CIRCUITO" + BOTÓN DISCRETO "AGENDAR ALERTA" -->
+        <article class="glass-card circuit-card">
+          <div class="circuit-card-head">
+            <span class="circuit-card-title">Mi Circuito</span>
+            <button type="button" class="schedule-alert-btn" id="btnScheduleAlert" title="Descargar recordatorio .ics (-30 min y -5 min)">
+              <svg class="icon" viewBox="0 0 24 24">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+              </svg>
+              <span>Agendar alerta</span>
+            </button>
+          </div>
+
+          <div class="filter-pills" id="filterPillsWrap" role="group" aria-label="Seleccionar mi circuito"></div>
+
+          <div class="circuit-status-line" id="circuitStatusLine"></div>
+        </article>
       </section>
 
-      <!-- COLUMNA DERECHA: CRONOGRAMA DEL DÍA -->
-      <section class="bento-col" aria-label="Cronograma del día">
+      <!-- COLUMNA DERECHA: CRONOGRAMA COMPLETO (10 BLOQUES) -->
+      <section class="bento-col" aria-label="Cronograma completo">
         <article class="glass-card">
           <div class="schedule-header">
             <div>
-              <h2 class="section-title" id="scheduleTitle">Cronograma 24 Dic 2026</h2>
-              <p class="section-sub" id="scheduleSubtitle">Jueves, 24 de diciembre de 2026</p>
+              <h2 class="section-title" id="scheduleTitle">PAC 25DIC26</h2>
+              <p class="section-sub" id="scheduleSubtitle">Viernes 25 – Madrugada 26 Dic 2026</p>
             </div>
           </div>
 
-          <!-- Controles de fecha (visibles en Plan Cíclico) -->
-          <div class="date-controls" id="dateControlsWrap" style="display:none;">
-            <button type="button" class="tactile-btn date-nav-btn" id="btnPrevDay" aria-label="Día anterior">◀</button>
-            <input type="date" id="scheduleDateInput" class="date-input tabular" aria-label="Seleccionar fecha" />
-            <button type="button" class="tactile-btn" id="btnToday">Hoy</button>
-            <button type="button" class="tactile-btn date-nav-btn" id="btnNextDay" aria-label="Día siguiente">▶</button>
-          </div>
-
-          <!-- Píldoras discretas para resaltar sector -->
-          <div class="filter-pills" id="filterPillsWrap" role="group" aria-label="Resaltar sector"></div>
-
-          <!-- Lista de bloques -->
           <div class="blocks-list" id="blocksList"></div>
 
           <div class="schedule-footer">
-            <span id="scheduleFooterInfo">4 bloques fijos · 10:30 am a 10:30 pm</span>
+            <span id="scheduleFooterInfo">10 bloques · 10:00 am a 4:00 am</span>
             <button type="button" class="tactile-btn accent-sky" id="btnOpenPosterFooter">
               <svg class="icon" viewBox="0 0 24 24">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                 <polyline points="7 10 12 15 17 10"></polyline>
                 <line x1="12" y1="15" x2="12" y2="3"></line>
               </svg>
-              <span>Generar imagen del día</span>
+              <span>Generar imagen PNG</span>
             </button>
           </div>
         </article>
@@ -1399,69 +1507,64 @@
   </div>
 
   <!-- ========================================================================
-       MODAL 1: RECALIBRAR Y COPIAR config.json (GITHUB)
+       MODAL 1: ADMIN JSON (SECRETO · 7 TOQUES EN EL TÍTULO)
        ======================================================================== -->
-  <div class="modal-backdrop" id="modalCalib" role="dialog" aria-modal="true" aria-labelledby="modalCalibTitle">
+  <div class="modal-backdrop" id="modalConfig" role="dialog" aria-modal="true" aria-labelledby="modalConfigTitle">
     <div class="modal-card">
       <div class="modal-header">
-        <h2 class="modal-title" id="modalCalibTitle">Recalibrar Horario</h2>
-        <button type="button" class="tactile-btn modal-close" data-close="modalCalib" aria-label="Cerrar">✕</button>
+        <h2 class="modal-title" id="modalConfigTitle">Admin JSON · <span id="cfgCurrentVersion" class="tabular">v3</span></h2>
+        <button type="button" class="tactile-btn modal-close" data-close="modalConfig" aria-label="Cerrar">✕</button>
       </div>
       <p class="modal-desc">
-        Ajusta la referencia del <strong>Plan Cíclico</strong> o el modo por defecto. Puedes guardarlo solo en tu teléfono o copiar el <strong>config.json</strong> para actualizarlo a todos en GitHub.
+        Pega bloques estilo WhatsApp (ej. <strong>*10:00-13:00:* Samariapo/Carinagua</strong>) o un JSON completo. Al copiar o descargar se sugiere automáticamente <strong>v+1</strong>.
       </p>
 
-      <div class="form-group">
-        <label class="form-label" for="calibDefaultMode">Modo por defecto al abrir la app</label>
-        <select id="calibDefaultMode" class="form-control">
-          <option value="contingencia">Contingencia 24 Dic</option>
-          <option value="ciclico">Plan Cíclico</option>
-        </select>
-      </div>
-
-      <div class="form-group">
-        <label class="form-label" for="calibCircuit">Circuito de referencia (Plan Cíclico)</label>
-        <select id="calibCircuit" class="form-control">
-          <option value="0">0 · Aramare / Aeropuerto</option>
-          <option value="1">1 · Gobernación / Exprés / Cerro Perico</option>
-          <option value="2">2 · Carinagua / Samariapo / Pavoni</option>
-        </select>
+      <div class="form-row-2">
+        <div class="form-group">
+          <label class="form-label" for="cfgTitleInput">Título del plan</label>
+          <input type="text" id="cfgTitleInput" class="form-control" placeholder="PAC 25DIC26" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="cfgVersionInput">Versión sugerida</label>
+          <input type="number" id="cfgVersionInput" class="form-control tabular" min="1" step="1" />
+        </div>
       </div>
 
       <div class="form-row-2">
         <div class="form-group">
-          <label class="form-label" for="calibRefDate">Fecha inicio bloque</label>
-          <input type="date" id="calibRefDate" class="form-control tabular" />
+          <label class="form-label" for="cfgSubtitleInput">Subtítulo</label>
+          <input type="text" id="cfgSubtitleInput" class="form-control" placeholder="Viernes 25 – Madrugada 26 Dic 2026" />
         </div>
         <div class="form-group">
-          <label class="form-label" for="calibRefTime">Hora inicio (24h)</label>
-          <input type="time" id="calibRefTime" class="form-control tabular" />
+          <label class="form-label" for="cfgBaseDateInput">Fecha base (para texto)</label>
+          <input type="date" id="cfgBaseDateInput" class="form-control tabular" />
         </div>
       </div>
 
       <div class="form-group">
-        <label class="form-label" for="calibBlockHours">Duración del bloque (horas)</label>
-        <input type="number" id="calibBlockHours" class="form-control tabular" min="1" max="12" value="3" />
+        <label class="form-label" for="cfgBlocksInput">Bloques (WhatsApp / HH:MM-HH:MM | Sector / JSON)</label>
+        <textarea id="cfgBlocksInput" class="blocks-editor-textarea" spellcheck="false"></textarea>
       </div>
 
-      <button type="button" class="primary-btn" id="btnSaveLocal">Guardar localmente (pruebas)</button>
+      <button type="button" class="primary-btn" id="btnApplyLocal">Aplicar vista previa local</button>
       <button type="button" class="danger-btn" id="btnRestoreFactory">Restaurar valores de fábrica</button>
 
       <div class="publish-box">
         <div class="publish-kicker">
-          <span>Publicar para todos en GitHub</span>
-          <span id="calibNextVersion" class="tabular">v3</span>
+          <span>config.json listo para GitHub</span>
+          <span id="cfgPreviewVersionBadge" class="tabular">v4</span>
         </div>
-        <textarea id="calibJsonPreview" class="json-textarea" readonly aria-label="Vista previa de config.json"></textarea>
-        <button type="button" class="tactile-btn accent-sky" id="btnCopyConfigJson" style="width:100%;">
-          Copiar config.json (v+1)
-        </button>
+        <textarea id="cfgJsonPreview" class="json-textarea" readonly aria-label="Vista previa de config.json"></textarea>
+        <div class="action-grid-2">
+          <button type="button" class="tactile-btn accent-sky" id="btnCopyConfigJson">Copiar config.json</button>
+          <button type="button" class="tactile-btn" id="btnDownloadConfigJson">Descargar config.json</button>
+        </div>
       </div>
     </div>
   </div>
 
   <!-- ========================================================================
-       MODAL 2: GENERADOR DE IMAGEN PNG (100% OFFLINE CON CANVAS)
+       MODAL 2: GENERADOR DE IMAGEN PNG (CANVAS HTML5 100% OFFLINE)
        ======================================================================== -->
   <div class="modal-backdrop" id="modalPoster" role="dialog" aria-modal="true" aria-labelledby="modalPosterTitle">
     <div class="modal-card">
@@ -1471,12 +1574,12 @@
       </div>
 
       <div class="seg-control" role="group" aria-label="Formato de imagen">
-        <button type="button" class="seg-btn active" data-fmt="4:5">Post Clásico (4:5)</button>
+        <button type="button" class="seg-btn active" data-fmt="4:5">Clásico (4:5)</button>
         <button type="button" class="seg-btn" data-fmt="9:16">Estado WhatsApp (9:16)</button>
       </div>
 
       <label class="check-row" for="posterHighlightCheck">
-        <span id="posterHighlightLabel">Resaltar mi sector seleccionado</span>
+        <span id="posterHighlightLabel">Resaltar mi circuito seleccionado</span>
         <input type="checkbox" id="posterHighlightCheck" checked />
       </label>
 
@@ -1491,35 +1594,6 @@
     </div>
   </div>
 
-  <!-- ========================================================================
-       MODAL 3: CONFIGURACIÓN DEL FONDO MAPA
-       ======================================================================== -->
-  <div class="modal-backdrop" id="modalBg" role="dialog" aria-modal="true" aria-labelledby="modalBgTitle">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h2 class="modal-title" id="modalBgTitle">Fondo del Mapa</h2>
-        <button type="button" class="tactile-btn modal-close" data-close="modalBg" aria-label="Cerrar">✕</button>
-      </div>
-      <p class="modal-desc">
-        Carga automáticamente <strong>./fondo-mapa.png</strong> si existe en la carpeta, o usa el mapa vectorial Midnight Blue de Puerto Ayacucho. También puedes subir tu propia imagen aquí.
-      </p>
-
-      <div class="form-group">
-        <label class="form-label" for="bgFileInput">Subir imagen propia (PNG / JPG)</label>
-        <input type="file" id="bgFileInput" class="form-control" accept="image/png,image/jpeg,image/webp" />
-      </div>
-
-      <div class="form-group">
-        <label class="form-label" for="bgOpacityRange">
-          Opacidad del mapa: <span id="bgOpacityVal" class="tabular">34%</span>
-        </label>
-        <input type="range" id="bgOpacityRange" min="10" max="85" value="34" style="width:100%;accent-color:#38bdf8;" />
-      </div>
-
-      <button type="button" class="danger-btn" id="btnResetBg">Restaurar fondo por defecto</button>
-    </div>
-  </div>
-
   <!-- TOAST DE NOTIFICACIONES -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -1528,59 +1602,46 @@
       "use strict";
 
       /* ========================================================================
-         1. DATOS POR DEFECTO Y ESTADO GLOBAL
+         1. DATOS POR DEFECTO (PAC 25DIC26 · 10 BLOQUES CON CRUCE DE MEDIANOCHE)
          ======================================================================== */
-      const CYCLIC_CIRCUITS = [
-        { id: 0, short: "Aramare", full: "Aramare / Aeropuerto" },
-        { id: 1, short: "Gobernación", full: "Gobernación / Exprés / Cerro Perico" },
-        { id: 2, short: "Carinagua", full: "Carinagua / Samariapo / Pavoni" }
-      ];
-
       const DEFAULT_CONFIG = {
-        version: 2,
-        defaultMode: "contingencia",
-        contingencia: {
-          title: "Contingencia 24 Dic",
-          date: "2026-12-24",
-          blocks: [
-            { start: "10:30", end: "13:30", name: "Samariapo / Carinagua" },
-            { start: "13:30", end: "16:30", name: "Aeropuerto / Pavoni" },
-            { start: "16:30", end: "19:30", name: "Cerro Perico / Exprés" },
-            { start: "19:30", end: "22:30", name: "Aramare / Gobernación" }
-          ]
-        },
-        ciclico: {
-          refDate: "2026-12-23",
-          refTime: "03:00",
-          refIndex: 0,
-          blockHours: 3
-        }
+        version: 3,
+        mode: "contingency",
+        title: "PAC 25DIC26",
+        subtitle: "Viernes 25 – Madrugada 26 Dic 2026",
+        blocks: [
+          { start: "2026-12-25T10:00", end: "2026-12-25T13:00", label: "Samariapo / Carinagua", sectors: ["Samariapo", "Carinagua"] },
+          { start: "2026-12-25T13:00", end: "2026-12-25T16:00", label: "Aramare / Gobernación", sectors: ["Aramare", "Gobernación"] },
+          { start: "2026-12-25T16:00", end: "2026-12-25T19:00", label: "Cerro Perico / Exprés", sectors: ["Cerro Perico", "Exprés"] },
+          { start: "2026-12-25T19:00", end: "2026-12-25T22:00", label: "Aeropuerto / Pavoni", sectors: ["Aeropuerto", "Pavoni"] },
+          { start: "2026-12-25T22:00", end: "2026-12-25T23:00", label: "Carinagua", sectors: ["Carinagua"] },
+          { start: "2026-12-25T23:00", end: "2026-12-26T00:00", label: "Samariapo", sectors: ["Samariapo"] },
+          { start: "2026-12-26T00:00", end: "2026-12-26T01:00", label: "Gobernación", sectors: ["Gobernación"] },
+          { start: "2026-12-26T01:00", end: "2026-12-26T02:00", label: "Aramare", sectors: ["Aramare"] },
+          { start: "2026-12-26T02:00", end: "2026-12-26T03:00", label: "Cerro Perico", sectors: ["Cerro Perico"] },
+          { start: "2026-12-26T03:00", end: "2026-12-26T04:00", label: "Exprés", sectors: ["Exprés"] }
+        ]
       };
 
       const STORAGE_KEYS = {
-        configCache: "luz_amazonas_cfg_v2",
-        localOverride: "luz_amazonas_local_v2",
-        hlContingencia: "luz_amazonas_hl_cont",
-        hlCiclico: "luz_amazonas_hl_cyc",
-        customBg: "luz_amazonas_custom_bg",
-        bgOpacity: "luz_amazonas_bg_opacity"
+        configCache: "luz_amazonas_pac_cache_v3",
+        localOverride: "luz_amazonas_pac_local_v3",
+        selectedSector: "luz_amazonas_pac_sector_v3"
       };
 
       const state = {
         config: cloneObj(DEFAULT_CONFIG),
-        activeMode: "contingencia",
-        userSwitchedMode: false,
         syncStatus: "offline", // "online" | "offline" | "local"
-        selectedDateStr: "",
-        hlContingencia: -1,
-        hlCiclico: -1,
+        selectedSector: "",
+        adminVisible: false,
         posterFormat: "4:5",
         loadedMapImg: null,
-        lastBlockKey: ""
+        firedAlerts: {},
+        lastActiveKey: ""
       };
 
       /* ========================================================================
-         2. UTILIDADES DE FECHA LOCAL (SEGURAS PARA VENEZUELA UTC-4) Y FORMATO
+         2. UTILIDADES DE FECHA LOCAL EXPLÍCITA Y FORMATO
          ======================================================================== */
       function cloneObj(obj) {
         return JSON.parse(JSON.stringify(obj));
@@ -1590,22 +1651,40 @@
         return String(Math.floor(Math.abs(n))).padStart(2, "0");
       }
 
-      /**
-       * Construye una fecha SIEMPRE en hora local del dispositivo (sin desfase UTC).
-       */
-      function parseLocalDateTime(dateStr, timeStr) {
-        const dParts = String(dateStr || "2026-12-24").split("-").map(Number);
-        const tParts = String(timeStr || "00:00").split(":").map(Number);
-        const y = dParts[0] || 2026;
-        const m = dParts[1] || 12;
-        const d = dParts[2] || 24;
-        const hh = tParts[0] || 0;
-        const mm = tParts[1] || 0;
-        return new Date(y, m - 1, d, hh, mm, 0, 0);
+      function normalizeText(str) {
+        return String(str || "")
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .toLowerCase()
+          .trim();
       }
 
-      function toDateStr(dateObj) {
-        return `${dateObj.getFullYear()}-${pad2(dateObj.getMonth() + 1)}-${pad2(dateObj.getDate())}`;
+      /**
+       * Parsea "YYYY-MM-DDTHH:MM" o "YYYY-MM-DD HH:MM" estrictamente en hora local
+       * usando new Date(y, m - 1, d, hh, mm, 0) para evitar cualquier desfase UTC-4.
+       */
+      function parseLocalDateTime(str) {
+        const m = String(str || "").trim().match(/^(\d{4})-(\d{2})-(\d{2})[T\s](\d{2}):(\d{2})/);
+        if (!m) return new Date(2026, 11, 25, 10, 0, 0, 0);
+        return new Date(
+          Number(m[1]),
+          Number(m[2]) - 1,
+          Number(m[3]),
+          Number(m[4]),
+          Number(m[5]),
+          0,
+          0
+        );
+      }
+
+      function formatLocalISO(dateObj) {
+        return (
+          dateObj.getFullYear() + "-" +
+          pad2(dateObj.getMonth() + 1) + "-" +
+          pad2(dateObj.getDate()) + "T" +
+          pad2(dateObj.getHours()) + ":" +
+          pad2(dateObj.getMinutes())
+        );
       }
 
       function formatClock12h(dateObj) {
@@ -1636,140 +1715,182 @@
         return `${pad2(h)}:${pad2(m)}:${pad2(s)}`;
       }
 
-      function formatLongDate(dateStr) {
-        const d = parseLocalDateTime(dateStr, "12:00");
-        const days = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
-        const months = [
-          "enero", "febrero", "marzo", "abril", "mayo", "junio",
-          "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"
-        ];
-        return `${days[d.getDay()]}, ${d.getDate()} de ${months[d.getMonth()]} de ${d.getFullYear()}`;
+      function formatDurationLabel(ms) {
+        const mins = Math.round(ms / 60000);
+        if (mins % 60 === 0) return `${mins / 60}h`;
+        const h = Math.floor(mins / 60);
+        const m = mins % 60;
+        return h > 0 ? `${h}h ${m}m` : `${m}m`;
       }
 
-      function modPos(n, m) {
-        return ((n % m) + m) % m;
+      function formatDayTag(dateObj) {
+        const months = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"];
+        return `Madrugada ${dateObj.getDate()} ${months[dateObj.getMonth()]}`;
       }
 
       function safeGetStorage(key) {
-        try {
-          return window.localStorage.getItem(key);
-        } catch (_) {
-          return null;
-        }
+        try { return window.localStorage.getItem(key); } catch (_) { return null; }
       }
 
       function safeSetStorage(key, value) {
-        try {
-          window.localStorage.setItem(key, value);
-        } catch (_) {}
+        try { window.localStorage.setItem(key, value); } catch (_) {}
       }
 
       function safeRemoveStorage(key) {
-        try {
-          window.localStorage.removeItem(key);
-        } catch (_) {}
+        try { window.localStorage.removeItem(key); } catch (_) {}
       }
 
       let toastTimer = null;
-      function showToast(msg) {
+      function showToast(msg, isAlert) {
         const el = document.getElementById("toast");
         if (!el) return;
         el.textContent = msg;
+        el.classList.toggle("alert-toast", Boolean(isAlert));
         el.classList.add("show");
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+        toastTimer = setTimeout(() => el.classList.remove("show"), isAlert ? 4800 : 3000);
       }
 
       /* ========================================================================
-         3. MOTOR DE CÁLCULO (CONTINGENCIA 24 DIC + PLAN CÍCLICO)
+         3. NORMALIZACIÓN DE CONFIG (SOPORTA ESQUEMA NUEVO Y ANTERIOR)
          ======================================================================== */
-      function getContingenciaBlocks() {
-        const cont = state.config.contingencia || DEFAULT_CONFIG.contingencia;
-        const dateStr = cont.date || "2026-12-24";
-        const raw = Array.isArray(cont.blocks) && cont.blocks.length ? cont.blocks : DEFAULT_CONFIG.contingencia.blocks;
-        return raw.map((b, idx) => {
-          const startMs = parseLocalDateTime(dateStr, b.start).getTime();
-          const endMs = parseLocalDateTime(dateStr, b.end).getTime();
+      function splitSectorsFromLabel(label) {
+        return String(label || "")
+          .split("/")
+          .map((s) => s.trim())
+          .filter(Boolean);
+      }
+
+      function normalizeConfig(raw) {
+        if (!raw || typeof raw !== "object") return cloneObj(DEFAULT_CONFIG);
+
+        // Esquema principal: { version, title, subtitle, blocks: [{ start, end, label/sectors }] }
+        if (Array.isArray(raw.blocks) && raw.blocks.length) {
+          return {
+            version: Math.max(1, Number(raw.version) || 3),
+            mode: "contingency",
+            title: String(raw.title || DEFAULT_CONFIG.title),
+            subtitle: String(raw.subtitle || DEFAULT_CONFIG.subtitle),
+            blocks: raw.blocks.map((b) => {
+              const labelStr = typeof b.label === "string" && b.label.trim()
+                ? b.label.trim()
+                : (typeof b.sectors === "string"
+                  ? b.sectors.trim()
+                  : (Array.isArray(b.sectors) ? b.sectors.join(" / ") : "Sector"));
+              const sectorsArr = Array.isArray(b.sectors) && b.sectors.length
+                ? b.sectors.map((s) => String(s).trim()).filter(Boolean)
+                : splitSectorsFromLabel(labelStr);
+              return {
+                start: String(b.start || "2026-12-25T10:00"),
+                end: String(b.end || "2026-12-25T13:00"),
+                label: labelStr,
+                sectors: sectorsArr
+              };
+            })
+          };
+        }
+
+        // Compatibilidad con esquema alterno: { bloques: [{ inicio, fin, sector }], fechaBase }
+        if (Array.isArray(raw.bloques) && raw.bloques.length) {
+          const baseParts = String(raw.fechaBase || "2026-12-25").split("-").map(Number);
+          const by = baseParts[0] || 2026;
+          const bm = baseParts[1] || 12;
+          const bd = baseParts[2] || 25;
+          let dayOff = 0;
+          let prevMin = -1;
+
+          const converted = raw.bloques.map((b) => {
+            const st = String(b.inicio || "10:00").split(":").map(Number);
+            const en = String(b.fin || "13:00").split(":").map(Number);
+            let sh = st[0] || 0, sm = st[1] || 0;
+            let eh = en[0] || 0, em = en[1] || 0;
+
+            if (sh === 24 && sm === 0) { dayOff += 1; sh = 0; sm = 0; }
+            else if (prevMin >= 0 && (sh * 60 + sm) < prevMin) { dayOff += 1; }
+
+            let endOff = dayOff;
+            if (eh === 24 && em === 0) { eh = 0; em = 0; endOff = dayOff + 1; }
+            else if ((eh * 60 + em) <= (sh * 60 + sm)) { endOff = dayOff + 1; }
+
+            prevMin = sh * 60 + sm;
+            const dStart = new Date(by, bm - 1, bd + dayOff, sh, sm, 0, 0);
+            const dEnd = new Date(by, bm - 1, bd + endOff, eh, em, 0, 0);
+            const lbl = String(b.sector || "Sector").trim();
+            return {
+              start: formatLocalISO(dStart),
+              end: formatLocalISO(dEnd),
+              label: lbl,
+              sectors: splitSectorsFromLabel(lbl)
+            };
+          });
+
+          return {
+            version: Math.max(1, Number(raw.version) || 3),
+            mode: "contingency",
+            title: String(raw.titulo || DEFAULT_CONFIG.title),
+            subtitle: String(raw.subtitulo || DEFAULT_CONFIG.subtitle),
+            blocks: converted
+          };
+        }
+
+        return cloneObj(DEFAULT_CONFIG);
+      }
+
+      function getResolvedBlocks() {
+        const blocks = state.config.blocks || DEFAULT_CONFIG.blocks;
+        const firstStart = blocks.length ? parseLocalDateTime(blocks[0].start) : new Date(2026, 11, 25, 10, 0, 0, 0);
+        const baseDayKey = `${firstStart.getFullYear()}-${pad2(firstStart.getMonth() + 1)}-${pad2(firstStart.getDate())}`;
+
+        return blocks.map((b, idx) => {
+          const dStart = parseLocalDateTime(b.start);
+          const dEnd = parseLocalDateTime(b.end);
+          const startMs = dStart.getTime();
+          const endMs = Math.max(startMs + 60000, dEnd.getTime());
+          const durationMs = endMs - startMs;
+          const curDayKey = `${dStart.getFullYear()}-${pad2(dStart.getMonth() + 1)}-${pad2(dStart.getDate())}`;
+
           return {
             index: idx,
-            start: b.start,
-            end: b.end,
-            name: b.name || b.sectors || "Sin nombre",
+            startDate: dStart,
+            endDate: dEnd,
             startMs,
-            endMs
+            endMs,
+            durationMs,
+            durationLabel: formatDurationLabel(durationMs),
+            label: b.label,
+            sectors: Array.isArray(b.sectors) && b.sectors.length ? b.sectors : splitSectorsFromLabel(b.label),
+            isNextDay: curDayKey !== baseDayKey
           };
         });
       }
 
-      function getCyclicDurationMs() {
-        const h = Math.min(12, Math.max(1, Number(state.config.ciclico.blockHours) || 3));
-        return h * 3600 * 1000;
+      function getUniqueSectors() {
+        const seen = new Set();
+        const result = [];
+        const blocks = state.config.blocks || [];
+        blocks.forEach((b) => {
+          const arr = Array.isArray(b.sectors) && b.sectors.length ? b.sectors : splitSectorsFromLabel(b.label);
+          arr.forEach((sec) => {
+            const norm = normalizeText(sec);
+            if (norm && !seen.has(norm)) {
+              seen.add(norm);
+              result.push(sec);
+            }
+          });
+        });
+        return result;
       }
 
-      function getCyclicRefMs() {
-        const cyc = state.config.ciclico || DEFAULT_CONFIG.ciclico;
-        return parseLocalDateTime(cyc.refDate || "2026-12-23", cyc.refTime || "03:00").getTime();
-      }
-
-      function getCyclicBlockAt(ts) {
-        const durMs = getCyclicDurationMs();
-        const refMs = getCyclicRefMs();
-        const refIdx = Number(state.config.ciclico.refIndex) || 0;
-        const blockIndex = Math.floor((ts - refMs) / durMs);
-        const startMs = refMs + blockIndex * durMs;
-        const endMs = startMs + durMs;
-        const circuit = modPos(refIdx + blockIndex, 3);
-        return { blockIndex, startMs, endMs, circuit };
-      }
-
-      function getCyclicDayBlocks(dateStr) {
-        const dayStartMs = parseLocalDateTime(dateStr, "00:00").getTime();
-        const durH = Math.min(12, Math.max(1, Number(state.config.ciclico.blockHours) || 3));
-        const count = Math.max(1, Math.round(24 / durH));
-        const list = [];
-        let cursor = getCyclicBlockAt(dayStartMs + 1000);
-        for (let i = 0; i < count; i++) {
-          list.push(cursor);
-          cursor = getCyclicBlockAt(cursor.endMs + 1000);
-        }
-        return list;
+      function blockHasSector(block, sectorName) {
+        if (!sectorName) return false;
+        const target = normalizeText(sectorName);
+        return block.sectors.some((s) => normalizeText(s) === target) ||
+               normalizeText(block.label).includes(target);
       }
 
       /* ========================================================================
-         4. VALIDACIÓN Y SINCRONIZACIÓN CON ./config.json
+         4. SINCRONIZACIÓN CON ./config.json + CACHÉ OFFLINE
          ======================================================================== */
-      function normalizeConfig(raw) {
-        if (!raw || typeof raw !== "object") return cloneObj(DEFAULT_CONFIG);
-        const contSrc = raw.contingencia && typeof raw.contingencia === "object"
-          ? raw.contingencia
-          : DEFAULT_CONFIG.contingencia;
-        const cycSrc = raw.ciclico && typeof raw.ciclico === "object"
-          ? raw.ciclico
-          : DEFAULT_CONFIG.ciclico;
-
-        return {
-          version: Math.max(1, Number(raw.version) || 2),
-          defaultMode: raw.defaultMode === "ciclico" ? "ciclico" : "contingencia",
-          contingencia: {
-            title: String(contSrc.title || DEFAULT_CONFIG.contingencia.title),
-            date: String(contSrc.date || DEFAULT_CONFIG.contingencia.date),
-            blocks: Array.isArray(contSrc.blocks) && contSrc.blocks.length
-              ? contSrc.blocks.map((b) => ({
-                  start: String(b.start || "10:30"),
-                  end: String(b.end || "13:30"),
-                  name: String(b.name || b.sectors || "Sector")
-                }))
-              : cloneObj(DEFAULT_CONFIG.contingencia.blocks)
-          },
-          ciclico: {
-            refDate: String(cycSrc.refDate || DEFAULT_CONFIG.ciclico.refDate),
-            refTime: String(cycSrc.refTime || DEFAULT_CONFIG.ciclico.refTime),
-            refIndex: modPos(Number(cycSrc.refIndex) || 0, 3),
-            blockHours: Math.min(12, Math.max(1, Number(cycSrc.blockHours) || 3))
-          }
-        };
-      }
-
       function updateSyncBadge(status) {
         state.syncStatus = status;
         const pill = document.getElementById("btnSyncNow");
@@ -1778,7 +1899,7 @@
         const vTag = `v${state.config.version}`;
         if (status === "online") {
           pill.classList.add("online");
-          label.textContent = `Online · ${vTag}`;
+          label.textContent = `config.json ${vTag}`;
         } else if (status === "local") {
           pill.classList.add("local");
           label.textContent = `Local · ${vTag}`;
@@ -1789,35 +1910,26 @@
 
       function applyConfig(cfg, isLocal) {
         state.config = normalizeConfig(cfg);
-        document.getElementById("labelModeContingencia").textContent =
-          state.config.contingencia.title || "Contingencia 24 Dic";
-        if (!state.userSwitchedMode) {
-          state.activeMode = state.config.defaultMode;
-        }
-        updateModeButtons();
+        document.getElementById("headerSubtitle").textContent = `${state.config.title} · Puerto Ayacucho`;
+        document.getElementById("scheduleTitle").textContent = state.config.title;
+        document.getElementById("scheduleSubtitle").textContent = state.config.subtitle;
         updateSyncBadge(isLocal ? "local" : state.syncStatus);
       }
 
       function loadInitialLocalState() {
-        const hlCont = safeGetStorage(STORAGE_KEYS.hlContingencia);
-        if (hlCont !== null && !Number.isNaN(Number(hlCont))) state.hlContingencia = Number(hlCont);
-
-        const hlCyc = safeGetStorage(STORAGE_KEYS.hlCiclico);
-        if (hlCyc !== null && [-1, 0, 1, 2].includes(Number(hlCyc))) state.hlCiclico = Number(hlCyc);
-
         let baseCfg = cloneObj(DEFAULT_CONFIG);
         const cachedRaw = safeGetStorage(STORAGE_KEYS.configCache);
         if (cachedRaw) {
           try {
-            baseCfg = normalizeConfig(JSON.parse(cachedRaw));
+            const parsed = normalizeConfig(JSON.parse(cachedRaw));
+            if (parsed.version >= DEFAULT_CONFIG.version) baseCfg = parsed;
           } catch (_) {}
         }
 
         const localRaw = safeGetStorage(STORAGE_KEYS.localOverride);
         if (localRaw) {
           try {
-            const parsedLocal = normalizeConfig(JSON.parse(localRaw));
-            applyConfig(parsedLocal, true);
+            applyConfig(JSON.parse(localRaw), true);
           } catch (_) {
             applyConfig(baseCfg, false);
           }
@@ -1825,16 +1937,13 @@
           applyConfig(baseCfg, false);
         }
 
-        // Fondo y opacidad
-        const savedOp = safeGetStorage(STORAGE_KEYS.bgOpacity);
-        if (savedOp !== null) {
-          document.documentElement.style.setProperty("--map-opacity", savedOp);
-          const pct = Math.round(Number(savedOp) * 100);
-          document.getElementById("bgOpacityRange").value = String(pct);
-          document.getElementById("bgOpacityVal").textContent = `${pct}%`;
+        const savedSec = safeGetStorage(STORAGE_KEYS.selectedSector);
+        const validSectors = getUniqueSectors();
+        if (savedSec && validSectors.some((s) => normalizeText(s) === normalizeText(savedSec))) {
+          state.selectedSector = validSectors.find((s) => normalizeText(s) === normalizeText(savedSec));
         }
-        const savedBg = safeGetStorage(STORAGE_KEYS.customBg);
-        loadMapBackground(savedBg || "./fondo-mapa.png");
+
+        loadMapBackground("./fondo-mapa.png");
       }
 
       async function fetchRemoteConfig(manual) {
@@ -1847,340 +1956,39 @@
           const cachedRaw = safeGetStorage(STORAGE_KEYS.configCache);
           let cachedVersion = DEFAULT_CONFIG.version;
           if (cachedRaw) {
-            try {
-              cachedVersion = Number(JSON.parse(cachedRaw).version) || 1;
-            } catch (_) {}
+            try { cachedVersion = Number(JSON.parse(cachedRaw).version) || 1; } catch (_) {}
           }
 
-          safeSetStorage(STORAGE_KEYS.configCache, JSON.stringify(remoteCfg));
+          if (remoteCfg.version >= cachedVersion) {
+            safeSetStorage(STORAGE_KEYS.configCache, JSON.stringify(remoteCfg));
+          }
 
           const hasLocal = Boolean(safeGetStorage(STORAGE_KEYS.localOverride));
-          if (!hasLocal || remoteCfg.version > cachedVersion) {
-            safeRemoveStorage(STORAGE_KEYS.localOverride);
+          if (!hasLocal && remoteCfg.version >= state.config.version) {
             state.syncStatus = "online";
             applyConfig(remoteCfg, false);
             renderFilterPills();
             renderLive(true);
             renderSchedule();
             if (manual) showToast(`Sincronizado con config.json (v${remoteCfg.version})`);
+          } else if (hasLocal && remoteCfg.version > state.config.version) {
+            safeRemoveStorage(STORAGE_KEYS.localOverride);
+            state.syncStatus = "online";
+            applyConfig(remoteCfg, false);
+            renderFilterPills();
+            renderLive(true);
+            renderSchedule();
+            if (manual) showToast(`Nueva versión v${remoteCfg.version} aplicada`);
           } else {
-            updateSyncBadge("local");
-            if (manual) showToast("Usando ajuste local (remoto v" + remoteCfg.version + ")");
+            updateSyncBadge(hasLocal ? "local" : "online");
+            if (manual) showToast(`Al día (v${state.config.version})`);
           }
         } catch (_) {
           updateSyncBadge(safeGetStorage(STORAGE_KEYS.localOverride) ? "local" : "offline");
-          if (manual) showToast("Modo offline · Usando configuración guardada");
+          if (manual) showToast("Offline · Usando caché local");
         }
       }
 
-      /* ========================================================================
-         5. RENDERIZADO EN VIVO (HERO + ANTERIOR + PRÓXIMO) Y CRONOGRAMA
-         ======================================================================== */
-      function updateModeButtons() {
-        const isCont = state.activeMode === "contingencia";
-        const btnCont = document.getElementById("btnModeContingencia");
-        const btnCyc = document.getElementById("btnModeCiclico");
-        btnCont.classList.toggle("active", isCont);
-        btnCont.setAttribute("aria-selected", String(isCont));
-        btnCyc.classList.toggle("active", !isCont);
-        btnCyc.setAttribute("aria-selected", String(!isCont));
-      }
-
-      function switchMode(mode) {
-        state.userSwitchedMode = true;
-        state.activeMode = mode === "ciclico" ? "ciclico" : "contingencia";
-        updateModeButtons();
-        renderFilterPills();
-        renderLive(true);
-        renderSchedule();
-      }
-
-      function renderLive(forceSchedule) {
-        const now = new Date();
-        const nowMs = now.getTime();
-        document.getElementById("liveClock").textContent = formatClock12h(now);
-
-        const heroCard = document.getElementById("heroCard");
-        const heroBadge = document.getElementById("heroBadge");
-        const heroBadgeText = document.getElementById("heroBadgeText");
-        const heroQuickAction = document.getElementById("heroQuickAction");
-
-        document.body.classList.remove("mesh-pre", "mesh-done");
-        heroCard.classList.remove("state-pre", "state-done");
-        heroBadge.classList.remove("state-pre", "state-done");
-        heroQuickAction.classList.remove("visible");
-
-        if (state.activeMode === "contingencia") {
-          const blocks = getContingenciaBlocks();
-          const first = blocks[0];
-          const last = blocks[blocks.length - 1];
-          const activeIdx = blocks.findIndex((b) => nowMs >= b.startMs && nowMs < b.endMs);
-          const key = `cont-${activeIdx}`;
-
-          if (activeIdx >= 0) {
-            const cur = blocks[activeIdx];
-            const prev = activeIdx > 0 ? blocks[activeIdx - 1] : null;
-            const next = activeIdx < blocks.length - 1 ? blocks[activeIdx + 1] : null;
-
-            heroBadgeText.textContent = "SIN LUZ AHORA";
-            document.getElementById("heroCircuit").textContent = cur.name;
-            document.getElementById("heroRange").textContent = `${formatTime12h(cur.startMs)} – ${formatTime12h(cur.endMs)}`;
-            document.getElementById("heroTimerLabel").textContent = "Restante para cambio / retorno";
-            document.getElementById("heroCountdown").textContent = formatHMS(cur.endMs - nowMs);
-
-            const pct = Math.min(100, Math.max(0, ((nowMs - cur.startMs) / (cur.endMs - cur.startMs)) * 100));
-            document.getElementById("heroProgressFill").style.width = `${pct.toFixed(1)}%`;
-            document.getElementById("heroProgressRole").setAttribute("aria-valuenow", String(Math.round(pct)));
-            document.getElementById("heroProgressStart").textContent = formatTime12h(cur.startMs);
-            document.getElementById("heroProgressEnd").textContent = formatTime12h(cur.endMs);
-            document.getElementById("heroProgressPct").textContent = `${Math.round(pct)}%`;
-
-            // IZQUIERDA: ANTERIOR
-            if (prev) {
-              document.getElementById("prevCircuit").textContent = prev.name;
-              document.getElementById("prevTimerLabel").textContent = "Volvió hace";
-              document.getElementById("prevCountdown").textContent = formatHMS(nowMs - prev.endMs);
-              document.getElementById("prevRange").textContent = `${formatTime12h(prev.startMs)} – ${formatTime12h(prev.endMs)}`;
-            } else {
-              document.getElementById("prevCircuit").textContent = "Sin corte previo";
-              document.getElementById("prevTimerLabel").textContent = "Estado";
-              document.getElementById("prevCountdown").textContent = "--:--:--";
-              document.getElementById("prevRange").textContent = "Primer bloque del día";
-            }
-
-            // DERECHA: PRÓXIMO
-            if (next) {
-              document.getElementById("nextCircuit").textContent = next.name;
-              document.getElementById("nextTimerLabel").textContent = "Inicia en";
-              document.getElementById("nextCountdown").textContent = formatHMS(next.startMs - nowMs);
-              document.getElementById("nextRange").textContent = `${formatTime12h(next.startMs)} – ${formatTime12h(next.endMs)}`;
-            } else {
-              document.getElementById("nextCircuit").textContent = "Fin de jornada";
-              document.getElementById("nextTimerLabel").textContent = "Finaliza en";
-              document.getElementById("nextCountdown").textContent = formatHMS(cur.endMs - nowMs);
-              document.getElementById("nextRange").textContent = "Último bloque del plan";
-            }
-          } else if (nowMs < first.startMs) {
-            document.body.classList.add("mesh-pre");
-            heroCard.classList.add("state-pre");
-            heroBadge.classList.add("state-pre");
-            heroBadgeText.textContent = "PREVIO A CONTINGENCIA";
-            document.getElementById("heroCircuit").textContent = `Inicia 10:30 am · ${first.name}`;
-            document.getElementById("heroRange").textContent = `${formatTime12h(first.startMs)} – ${formatTime12h(first.endMs)}`;
-            document.getElementById("heroTimerLabel").textContent = "Inicia el primer corte en";
-            document.getElementById("heroCountdown").textContent = formatHMS(first.startMs - nowMs);
-
-            document.getElementById("heroProgressFill").style.width = "0%";
-            document.getElementById("heroProgressRole").setAttribute("aria-valuenow", "0");
-            document.getElementById("heroProgressStart").textContent = formatTime12h(first.startMs);
-            document.getElementById("heroProgressEnd").textContent = formatTime12h(last.endMs);
-            document.getElementById("heroProgressPct").textContent = "En espera";
-
-            document.getElementById("prevCircuit").textContent = "Sin corte previo";
-            document.getElementById("prevTimerLabel").textContent = "Estado";
-            document.getElementById("prevCountdown").textContent = "--:--:--";
-            document.getElementById("prevRange").textContent = "Plan inicia 10:30 am";
-
-            document.getElementById("nextCircuit").textContent = first.name;
-            document.getElementById("nextTimerLabel").textContent = "Inicia en";
-            document.getElementById("nextCountdown").textContent = formatHMS(first.startMs - nowMs);
-            document.getElementById("nextRange").textContent = `${formatTime12h(first.startMs)} – ${formatTime12h(first.endMs)}`;
-          } else {
-            document.body.classList.add("mesh-done");
-            heroCard.classList.add("state-done");
-            heroBadge.classList.add("state-done");
-            heroBadgeText.textContent = "CONTINGENCIA FINALIZADA";
-            document.getElementById("heroCircuit").textContent = "Jornada especial completada";
-            document.getElementById("heroRange").textContent = `${formatTime12h(first.startMs)} – ${formatTime12h(last.endMs)}`;
-            document.getElementById("heroTimerLabel").textContent = "Finalizó hace";
-            document.getElementById("heroCountdown").textContent = formatHMS(nowMs - last.endMs);
-
-            document.getElementById("heroProgressFill").style.width = "100%";
-            document.getElementById("heroProgressRole").setAttribute("aria-valuenow", "100");
-            document.getElementById("heroProgressStart").textContent = formatTime12h(first.startMs);
-            document.getElementById("heroProgressEnd").textContent = formatTime12h(last.endMs);
-            document.getElementById("heroProgressPct").textContent = "100%";
-            heroQuickAction.classList.add("visible");
-
-            document.getElementById("prevCircuit").textContent = last.name;
-            document.getElementById("prevTimerLabel").textContent = "Volvió hace";
-            document.getElementById("prevCountdown").textContent = formatHMS(nowMs - last.endMs);
-            document.getElementById("prevRange").textContent = `${formatTime12h(last.startMs)} – ${formatTime12h(last.endMs)}`;
-
-            document.getElementById("nextCircuit").textContent = "Fin de jornada";
-            document.getElementById("nextTimerLabel").textContent = "Estado";
-            document.getElementById("nextCountdown").textContent = "Completado";
-            document.getElementById("nextRange").textContent = "Usa Plan Cíclico";
-          }
-
-          if (forceSchedule || state.lastBlockKey !== key) {
-            state.lastBlockKey = key;
-            renderSchedule();
-          }
-          return;
-        }
-
-        // MODO PLAN CÍCLICO CONTINUO
-        const durMs = getCyclicDurationMs();
-        const cur = getCyclicBlockAt(nowMs);
-        const prev = getCyclicBlockAt(cur.startMs - 1000);
-        const next = getCyclicBlockAt(cur.endMs + 1000);
-        const key = `cyc-${cur.blockIndex}`;
-
-        heroBadgeText.textContent = "SIN LUZ AHORA";
-        document.getElementById("heroCircuit").textContent = CYCLIC_CIRCUITS[cur.circuit].full;
-        document.getElementById("heroRange").textContent = `${formatTime12h(cur.startMs)} – ${formatTime12h(cur.endMs)}`;
-        document.getElementById("heroTimerLabel").textContent = "Restante para cambio / retorno";
-        document.getElementById("heroCountdown").textContent = formatHMS(cur.endMs - nowMs);
-
-        const pct = Math.min(100, Math.max(0, ((nowMs - cur.startMs) / durMs) * 100));
-        document.getElementById("heroProgressFill").style.width = `${pct.toFixed(1)}%`;
-        document.getElementById("heroProgressRole").setAttribute("aria-valuenow", String(Math.round(pct)));
-        document.getElementById("heroProgressStart").textContent = formatTime12h(cur.startMs);
-        document.getElementById("heroProgressEnd").textContent = formatTime12h(cur.endMs);
-        document.getElementById("heroProgressPct").textContent = `${Math.round(pct)}%`;
-
-        // IZQUIERDA: ANTERIOR
-        document.getElementById("prevCircuit").textContent = CYCLIC_CIRCUITS[prev.circuit].full;
-        document.getElementById("prevTimerLabel").textContent = "Volvió hace";
-        document.getElementById("prevCountdown").textContent = formatHMS(nowMs - prev.endMs);
-        document.getElementById("prevRange").textContent = `${formatTime12h(prev.startMs)} – ${formatTime12h(prev.endMs)}`;
-
-        // DERECHA: PRÓXIMO
-        document.getElementById("nextCircuit").textContent = CYCLIC_CIRCUITS[next.circuit].full;
-        document.getElementById("nextTimerLabel").textContent = "Inicia en";
-        document.getElementById("nextCountdown").textContent = formatHMS(next.startMs - nowMs);
-        document.getElementById("nextRange").textContent = `${formatTime12h(next.startMs)} – ${formatTime12h(next.endMs)}`;
-
-        if (forceSchedule || state.lastBlockKey !== key) {
-          state.lastBlockKey = key;
-          renderSchedule();
-        }
-      }
-
-      function renderFilterPills() {
-        const wrap = document.getElementById("filterPillsWrap");
-        wrap.innerHTML = `<span class="filter-label">Resaltar sector:</span>`;
-
-        if (state.activeMode === "contingencia") {
-          const blocks = getContingenciaBlocks();
-          const items = [{ id: -1, label: "Ninguno" }].concat(
-            blocks.map((b) => ({ id: b.index, label: b.name.split("/")[0].trim() }))
-          );
-          items.forEach((it) => {
-            const btn = document.createElement("button");
-            btn.type = "button";
-            btn.className = "pill-btn" + (state.hlContingencia === it.id ? " active" : "");
-            btn.textContent = it.label;
-            btn.addEventListener("click", () => {
-              state.hlContingencia = it.id;
-              safeSetStorage(STORAGE_KEYS.hlContingencia, String(it.id));
-              renderFilterPills();
-              renderSchedule();
-            });
-            wrap.appendChild(btn);
-          });
-        } else {
-          const items = [{ id: -1, label: "Ninguno" }].concat(
-            CYCLIC_CIRCUITS.map((c) => ({ id: c.id, label: c.short }))
-          );
-          items.forEach((it) => {
-            const btn = document.createElement("button");
-            btn.type = "button";
-            btn.className = "pill-btn" + (state.hlCiclico === it.id ? " active" : "");
-            btn.textContent = it.label;
-            btn.addEventListener("click", () => {
-              state.hlCiclico = it.id;
-              safeSetStorage(STORAGE_KEYS.hlCiclico, String(it.id));
-              renderFilterPills();
-              renderSchedule();
-            });
-            wrap.appendChild(btn);
-          });
-        }
-      }
-
-      function renderSchedule() {
-        const listEl = document.getElementById("blocksList");
-        const dateControls = document.getElementById("dateControlsWrap");
-        const nowMs = Date.now();
-        listEl.innerHTML = "";
-
-        if (state.activeMode === "contingencia") {
-          const cont = state.config.contingencia;
-          const blocks = getContingenciaBlocks();
-          dateControls.style.display = "none";
-          document.getElementById("scheduleTitle").textContent = "Cronograma 24 Dic 2026";
-          document.getElementById("scheduleSubtitle").textContent = formatLongDate(cont.date);
-
-          blocks.forEach((b) => {
-            const isNow = nowMs >= b.startMs && nowMs < b.endMs;
-            const isHl = state.hlContingencia === b.index;
-            const row = document.createElement("div");
-            row.className = "block-row";
-            if (isHl) row.classList.add("is-highlighted");
-            if (isNow) row.classList.add("is-active-now");
-
-            let badge = "";
-            if (isNow) badge = `<span class="block-tag now">EN CURSO</span>`;
-            else if (isHl) badge = `<span class="block-tag mine">Tu sector</span>`;
-
-            row.innerHTML = `
-              <span class="block-time tabular">${formatTime12h(b.startMs)} – ${formatTime12h(b.endMs)}</span>
-              <span class="block-circuit">${b.name}</span>
-              ${badge}
-            `;
-            listEl.appendChild(row);
-          });
-
-          document.getElementById("scheduleFooterInfo").textContent =
-            `${blocks.length} bloques fijos · 10:30 am a 10:30 pm`;
-          return;
-        }
-
-        // MODO PLAN CÍCLICO
-        dateControls.style.display = "flex";
-        document.getElementById("scheduleTitle").textContent = "Cronograma del Día";
-        document.getElementById("scheduleDateInput").value = state.selectedDateStr;
-        document.getElementById("scheduleSubtitle").textContent = formatLongDate(state.selectedDateStr);
-
-        const blocks = getCyclicDayBlocks(state.selectedDateStr);
-        const isToday = state.selectedDateStr === toDateStr(new Date());
-
-        blocks.forEach((b) => {
-          const isNow = isToday && nowMs >= b.startMs && nowMs < b.endMs;
-          const isHl = state.hlCiclico === b.circuit;
-          const row = document.createElement("div");
-          row.className = "block-row";
-          if (isHl) row.classList.add("is-highlighted");
-          if (isNow) row.classList.add("is-active-now");
-
-          let badge = "";
-          if (isNow) badge = `<span class="block-tag now">EN CURSO</span>`;
-          else if (isHl) badge = `<span class="block-tag mine">Tu sector</span>`;
-
-          row.innerHTML = `
-            <span class="block-time tabular">${formatTime12h(b.startMs)} – ${formatTime12h(b.endMs)}</span>
-            <span class="block-circuit">${CYCLIC_CIRCUITS[b.circuit].full}</span>
-            ${badge}
-          `;
-          listEl.appendChild(row);
-        });
-
-        const durH = Math.min(12, Math.max(1, Number(state.config.ciclico.blockHours) || 3));
-        if (state.hlCiclico >= 0) {
-          const count = blocks.filter((b) => b.circuit === state.hlCiclico).length;
-          document.getElementById("scheduleFooterInfo").textContent =
-            `${CYCLIC_CIRCUITS[state.hlCiclico].short}: ${count * durH}h sin luz este día`;
-        } else {
-          document.getElementById("scheduleFooterInfo").textContent =
-            `${blocks.length} bloques de ${durH}h · Ciclo continuo`;
-        }
-      }
-
-      /* ========================================================================
-         6. FONDO DEL MAPA (./fondo-mapa.png O IMAGEN SUBIDA)
-         ======================================================================== */
       function loadMapBackground(src) {
         const imgEl = document.getElementById("customMapImg");
         const probe = new Image();
@@ -2192,49 +2000,529 @@
         probe.onerror = function () {
           state.loadedMapImg = null;
           imgEl.classList.remove("loaded");
-          imgEl.removeAttribute("src");
         };
         probe.src = src;
       }
 
       /* ========================================================================
-         7. MODAL RECALIBRAR Y GENERADOR DE config.json
+         5. RENDERIZADO EN VIVO (HERO + ANTERIOR + PRÓXIMO + MI CIRCUITO)
          ======================================================================== */
-      function buildConfigFromForm(bumpVersion) {
-        const nextVer = bumpVersion ? state.config.version + 1 : state.config.version;
-        return {
-          version: nextVer,
-          defaultMode: document.getElementById("calibDefaultMode").value === "ciclico" ? "ciclico" : "contingencia",
-          contingencia: cloneObj(state.config.contingencia),
-          ciclico: {
-            refDate: document.getElementById("calibRefDate").value || "2026-12-23",
-            refTime: document.getElementById("calibRefTime").value || "03:00",
-            refIndex: modPos(Number(document.getElementById("calibCircuit").value) || 0, 3),
-            blockHours: Math.min(12, Math.max(1, Number(document.getElementById("calibBlockHours").value) || 3))
+      function renderLive(forceSchedule) {
+        const now = new Date();
+        const nowMs = now.getTime();
+        document.getElementById("liveClock").textContent = formatClock12h(now);
+
+        const blocks = getResolvedBlocks();
+        if (!blocks.length) return;
+
+        const first = blocks[0];
+        const last = blocks[blocks.length - 1];
+        const activeIdx = blocks.findIndex((b) => nowMs >= b.startMs && nowMs < b.endMs);
+        const activeKey = `idx-${activeIdx}`;
+
+        const heroCard = document.getElementById("heroCard");
+        const heroBadge = document.getElementById("heroBadge");
+        const heroBadgeText = document.getElementById("heroBadgeText");
+        const heroDurPill = document.getElementById("heroDurationPill");
+        const nextDurBadge = document.getElementById("nextDurBadge");
+
+        heroCard.classList.remove("state-pre", "state-done");
+        heroBadge.classList.remove("state-pre", "state-done");
+
+        let selectedIsOutNow = false;
+
+        if (activeIdx >= 0) {
+          const cur = blocks[activeIdx];
+          const prev = activeIdx > 0 ? blocks[activeIdx - 1] : null;
+          const next = activeIdx < blocks.length - 1 ? blocks[activeIdx + 1] : null;
+
+          if (state.selectedSector && blockHasSector(cur, state.selectedSector)) {
+            selectedIsOutNow = true;
           }
-        };
+
+          heroBadgeText.textContent = "SIN LUZ AHORA";
+          heroDurPill.style.display = "inline-block";
+          heroDurPill.textContent = `Bloque de ${cur.durationLabel}`;
+          document.getElementById("heroCircuit").textContent = cur.label;
+          document.getElementById("heroRange").textContent = `${formatTime12h(cur.startMs)} – ${formatTime12h(cur.endMs)}`;
+          document.getElementById("heroTimerLabel").textContent = "Falta para que vuelva la luz";
+          document.getElementById("heroCountdown").textContent = formatHMS(cur.endMs - nowMs);
+
+          const pct = Math.min(100, Math.max(0, ((nowMs - cur.startMs) / cur.durationMs) * 100));
+          document.getElementById("heroProgressFill").style.width = `${pct.toFixed(1)}%`;
+          document.getElementById("heroProgressRole").setAttribute("aria-valuenow", String(Math.round(pct)));
+          document.getElementById("heroProgressStart").textContent = formatTime12h(cur.startMs);
+          document.getElementById("heroProgressEnd").textContent = formatTime12h(cur.endMs);
+          document.getElementById("heroProgressPct").textContent = `${Math.round(pct)}%`;
+
+          // IZQUIERDA: ANTERIOR
+          if (prev) {
+            document.getElementById("prevCircuit").textContent = prev.label;
+            document.getElementById("prevTimerLabel").textContent = "Volvió hace";
+            document.getElementById("prevCountdown").textContent = formatHMS(nowMs - prev.endMs);
+            document.getElementById("prevRange").textContent = `${formatTime12h(prev.startMs)} – ${formatTime12h(prev.endMs)}`;
+          } else {
+            document.getElementById("prevCircuit").textContent = "Sin bloque previo";
+            document.getElementById("prevTimerLabel").textContent = "Estado";
+            document.getElementById("prevCountdown").textContent = "--:--:--";
+            document.getElementById("prevRange").textContent = "Primer bloque de la jornada";
+          }
+
+          // DERECHA: PRÓXIMO
+          if (next) {
+            nextDurBadge.style.display = "inline-block";
+            nextDurBadge.textContent = next.durationLabel;
+            document.getElementById("nextCircuit").textContent = next.label;
+            document.getElementById("nextTimerLabel").textContent = "Inicia en";
+            document.getElementById("nextCountdown").textContent = formatHMS(next.startMs - nowMs);
+            document.getElementById("nextRange").textContent = `${formatTime12h(next.startMs)} – ${formatTime12h(next.endMs)}`;
+          } else {
+            nextDurBadge.style.display = "none";
+            document.getElementById("nextCircuit").textContent = "Fin de jornada";
+            document.getElementById("nextTimerLabel").textContent = "Finaliza en";
+            document.getElementById("nextCountdown").textContent = formatHMS(cur.endMs - nowMs);
+            document.getElementById("nextRange").textContent = "Último bloque del plan";
+          }
+        } else if (nowMs < first.startMs) {
+          heroCard.classList.add("state-pre");
+          heroBadge.classList.add("state-pre");
+          heroBadgeText.textContent = "PREVIO A CONTINGENCIA";
+          heroDurPill.style.display = "inline-block";
+          heroDurPill.textContent = `1er bloque: ${first.durationLabel}`;
+          document.getElementById("heroCircuit").textContent = first.label;
+          document.getElementById("heroRange").textContent = `${formatTime12h(first.startMs)} – ${formatTime12h(first.endMs)}`;
+          document.getElementById("heroTimerLabel").textContent = "Inicia el primer corte en";
+          document.getElementById("heroCountdown").textContent = formatHMS(first.startMs - nowMs);
+
+          document.getElementById("heroProgressFill").style.width = "0%";
+          document.getElementById("heroProgressRole").setAttribute("aria-valuenow", "0");
+          document.getElementById("heroProgressStart").textContent = formatTime12h(first.startMs);
+          document.getElementById("heroProgressEnd").textContent = formatTime12h(last.endMs);
+          document.getElementById("heroProgressPct").textContent = "En espera";
+
+          document.getElementById("prevCircuit").textContent = "Sin bloque previo";
+          document.getElementById("prevTimerLabel").textContent = "Estado";
+          document.getElementById("prevCountdown").textContent = "--:--:--";
+          document.getElementById("prevRange").textContent = `Inicia a las ${formatTime12h(first.startMs)}`;
+
+          nextDurBadge.style.display = "inline-block";
+          nextDurBadge.textContent = first.durationLabel;
+          document.getElementById("nextCircuit").textContent = first.label;
+          document.getElementById("nextTimerLabel").textContent = "Inicia en";
+          document.getElementById("nextCountdown").textContent = formatHMS(first.startMs - nowMs);
+          document.getElementById("nextRange").textContent = `${formatTime12h(first.startMs)} – ${formatTime12h(first.endMs)}`;
+        } else {
+          heroCard.classList.add("state-done");
+          heroBadge.classList.add("state-done");
+          heroBadgeText.textContent = "CONTINGENCIA FINALIZADA";
+          heroDurPill.style.display = "none";
+          document.getElementById("heroCircuit").textContent = "Jornada completada";
+          document.getElementById("heroRange").textContent = `${formatTime12h(first.startMs)} – ${formatTime12h(last.endMs)}`;
+          document.getElementById("heroTimerLabel").textContent = "Finalizó hace";
+          document.getElementById("heroCountdown").textContent = formatHMS(nowMs - last.endMs);
+
+          document.getElementById("heroProgressFill").style.width = "100%";
+          document.getElementById("heroProgressRole").setAttribute("aria-valuenow", "100");
+          document.getElementById("heroProgressStart").textContent = formatTime12h(first.startMs);
+          document.getElementById("heroProgressEnd").textContent = formatTime12h(last.endMs);
+          document.getElementById("heroProgressPct").textContent = "100%";
+
+          document.getElementById("prevCircuit").textContent = last.label;
+          document.getElementById("prevTimerLabel").textContent = "Volvió hace";
+          document.getElementById("prevCountdown").textContent = formatHMS(nowMs - last.endMs);
+          document.getElementById("prevRange").textContent = `${formatTime12h(last.startMs)} – ${formatTime12h(last.endMs)}`;
+
+          nextDurBadge.style.display = "none";
+          document.getElementById("nextCircuit").textContent = "Fin de jornada";
+          document.getElementById("nextTimerLabel").textContent = "Estado";
+          document.getElementById("nextCountdown").textContent = "Completado";
+          document.getElementById("nextRange").textContent = "En espera de nuevo plan";
+        }
+
+        // Gradient mesh reactivo: alerta si el circuito seleccionado está sin luz (o si no hay circuito elegido y hay corte activo)
+        const shouldAlertMesh = state.selectedSector ? selectedIsOutNow : (activeIdx >= 0);
+        document.body.classList.toggle("mesh-alert", shouldAlertMesh);
+
+        // Línea de estado para "Mi Circuito" + Alertas Web (-30m y -5m)
+        updateSelectedCircuitStatus(blocks, nowMs);
+        checkWebAlerts(blocks, nowMs);
+
+        if (forceSchedule || state.lastActiveKey !== activeKey) {
+          state.lastActiveKey = activeKey;
+          renderSchedule();
+        }
       }
 
-      function refreshCalibJsonPreview() {
-        const obj = buildConfigFromForm(true);
-        document.getElementById("calibNextVersion").textContent = `v${obj.version}`;
-        document.getElementById("calibJsonPreview").value = JSON.stringify(obj, null, 2);
-      }
+      function updateSelectedCircuitStatus(blocks, nowMs) {
+        const lineEl = document.getElementById("circuitStatusLine");
+        const alertBtn = document.getElementById("btnScheduleAlert");
 
-      function openCalibModal() {
-        const cur = getCyclicBlockAt(Date.now());
-        const startDt = new Date(cur.startMs);
-        document.getElementById("calibDefaultMode").value = state.config.defaultMode;
-        document.getElementById("calibCircuit").value = String(cur.circuit);
-        document.getElementById("calibRefDate").value = toDateStr(startDt);
-        document.getElementById("calibRefTime").value = `${pad2(startDt.getHours())}:${pad2(startDt.getMinutes())}`;
-        document.getElementById("calibBlockHours").value = String(state.config.ciclico.blockHours || 3);
-        refreshCalibJsonPreview();
-        openModal("modalCalib");
+        if (!state.selectedSector) {
+          lineEl.classList.remove("visible", "is-out");
+          alertBtn.classList.remove("visible");
+          return;
+        }
+
+        alertBtn.classList.add("visible");
+        lineEl.classList.add("visible");
+
+        const myBlocks = blocks.filter((b) => blockHasSector(b, state.selectedSector));
+        const activeMine = myBlocks.find((b) => nowMs >= b.startMs && nowMs < b.endMs);
+        const nextMine = myBlocks.find((b) => b.startMs > nowMs);
+
+        if (activeMine) {
+          lineEl.classList.add("is-out");
+          lineEl.textContent = `${state.selectedSector}: SIN LUZ ahora · Vuelve en ${formatHMS(activeMine.endMs - nowMs)} (${formatTime12h(activeMine.endMs)})`;
+        } else if (nextMine) {
+          lineEl.classList.remove("is-out");
+          lineEl.textContent = `${state.selectedSector}: Próximo corte en ${formatHMS(nextMine.startMs - nowMs)} (${formatTime12h(nextMine.startMs)} – ${formatTime12h(nextMine.endMs)})`;
+        } else {
+          lineEl.classList.remove("is-out");
+          lineEl.textContent = `${state.selectedSector}: Sin más cortes programados en este plan.`;
+        }
       }
 
       /* ========================================================================
-         8. GENERADOR DE AFICHE PNG (HTML5 CANVAS 100% OFFLINE)
+         6. ALERTAS WEB (-30m / -5m) Y GENERADOR .ICS (America/Caracas)
+         ======================================================================== */
+      function playSubtleChime() {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          const ctx = new AudioCtx();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(660, ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.16);
+          gain.gain.setValueAtTime(0.08, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.45);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.48);
+        } catch (_) {}
+      }
+
+      function checkWebAlerts(blocks, nowMs) {
+        if (!state.selectedSector) return;
+        const upcoming = blocks.find((b) => b.startMs > nowMs && blockHasSector(b, state.selectedSector));
+        if (!upcoming) return;
+
+        const minsLeft = (upcoming.startMs - nowMs) / 60000;
+        [30, 5].forEach((th) => {
+          const key = `${state.selectedSector}_${upcoming.startMs}_${th}`;
+          if (!state.firedAlerts[key] && minsLeft <= th && minsLeft > th - 1) {
+            state.firedAlerts[key] = true;
+            const title = `Corte en ${th} min · ${state.selectedSector}`;
+            const body = `${formatTime12h(upcoming.startMs)} – ${formatTime12h(upcoming.endMs)} (${state.config.title})`;
+            showToast(`${title} (${formatTime12h(upcoming.startMs)})`, true);
+            playSubtleChime();
+            try {
+              if ("Notification" in window && Notification.permission === "granted") {
+                new Notification(title, { body });
+              }
+            } catch (_) {}
+          }
+        });
+      }
+
+      function formatIcsDateTime(dateObj) {
+        return (
+          dateObj.getFullYear() +
+          pad2(dateObj.getMonth() + 1) +
+          pad2(dateObj.getDate()) +
+          "T" +
+          pad2(dateObj.getHours()) +
+          pad2(dateObj.getMinutes()) +
+          "00"
+        );
+      }
+
+      function handleScheduleAlertClick() {
+        if (!state.selectedSector) return;
+
+        // Solicitud opcional de permiso de notificaciones web (sin bloquear descarga .ics)
+        try {
+          if ("Notification" in window && Notification.permission === "default") {
+            Notification.requestPermission().catch(() => {});
+          }
+        } catch (_) {}
+
+        const blocks = getResolvedBlocks().filter((b) => blockHasSector(b, state.selectedSector));
+        if (!blocks.length) {
+          showToast("No hay bloques programados para este circuito.");
+          return;
+        }
+
+        const nowStamp = formatIcsDateTime(new Date());
+        const slug = normalizeText(state.selectedSector).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+        const lines = [
+          "BEGIN:VCALENDAR",
+          "VERSION:2.0",
+          "PRODID:-//Luz Amazonas//PAC Puerto Ayacucho//ES",
+          "CALSCALE:GREGORIAN",
+          "METHOD:PUBLISH",
+          "X-WR-TIMEZONE:America/Caracas"
+        ];
+
+        blocks.forEach((b, idx) => {
+          lines.push(
+            "BEGIN:VEVENT",
+            `UID:luz-amazonas-${slug}-${b.startMs}-${idx}@puertoayacucho`,
+            `DTSTAMP:${nowStamp}`,
+            `DTSTART;TZID=America/Caracas:${formatIcsDateTime(b.startDate)}`,
+            `DTEND;TZID=America/Caracas:${formatIcsDateTime(b.endDate)}`,
+            `SUMMARY:Corte eléctrico · ${state.selectedSector}`,
+            `DESCRIPTION:${state.config.title} · ${b.label} (${formatTime12h(b.startMs)} a ${formatTime12h(b.endMs)})`,
+            "BEGIN:VALARM",
+            "TRIGGER:-PT30M",
+            "ACTION:DISPLAY",
+            `DESCRIPTION:Faltan 30 minutos para el corte eléctrico en ${state.selectedSector}`,
+            "END:VALARM",
+            "BEGIN:VALARM",
+            "TRIGGER:-PT5M",
+            "ACTION:DISPLAY",
+            `DESCRIPTION:Faltan 5 minutos para el corte eléctrico en ${state.selectedSector}`,
+            "END:VALARM",
+            "END:VEVENT"
+          );
+        });
+
+        lines.push("END:VCALENDAR");
+        const icsData = lines.join("\r\n");
+
+        try {
+          const blob = new Blob([icsData], { type: "text/calendar;charset=utf-8" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = `luz-amazonas-${slug}.ics`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          showToast("Archivo .ics descargado. Ábrelo para guardar las alertas de 30 min y 5 min en tu calendario.");
+        } catch (_) {
+          showToast("No se pudo descargar el archivo .ics en este navegador.");
+        }
+      }
+
+      /* ========================================================================
+         7. SELECTOR DE PÍLDORAS Y LISTA DEL CRONOGRAMA
+         ======================================================================== */
+      function renderFilterPills() {
+        const wrap = document.getElementById("filterPillsWrap");
+        wrap.innerHTML = "";
+        const sectors = getUniqueSectors();
+
+        sectors.forEach((sec) => {
+          const isActive = normalizeText(state.selectedSector) === normalizeText(sec);
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "pill-btn" + (isActive ? " active" : "");
+          btn.textContent = sec;
+          btn.addEventListener("click", () => {
+            state.selectedSector = isActive ? "" : sec;
+            if (state.selectedSector) {
+              safeSetStorage(STORAGE_KEYS.selectedSector, state.selectedSector);
+            } else {
+              safeRemoveStorage(STORAGE_KEYS.selectedSector);
+            }
+            renderFilterPills();
+            renderLive(true);
+            renderSchedule();
+          });
+          wrap.appendChild(btn);
+        });
+
+        if (state.selectedSector) {
+          const clearBtn = document.createElement("button");
+          clearBtn.type = "button";
+          clearBtn.className = "pill-clear-btn";
+          clearBtn.title = "Limpiar selección";
+          clearBtn.textContent = "Limpiar ✕";
+          clearBtn.addEventListener("click", () => {
+            state.selectedSector = "";
+            safeRemoveStorage(STORAGE_KEYS.selectedSector);
+            renderFilterPills();
+            renderLive(true);
+            renderSchedule();
+          });
+          wrap.appendChild(clearBtn);
+        }
+      }
+
+      function renderSchedule() {
+        const listEl = document.getElementById("blocksList");
+        const blocks = getResolvedBlocks();
+        const nowMs = Date.now();
+        listEl.innerHTML = "";
+
+        let insertedDivider = false;
+
+        blocks.forEach((b) => {
+          if (b.isNextDay && !insertedDivider) {
+            insertedDivider = true;
+            const div = document.createElement("div");
+            div.className = "day-divider";
+            div.textContent = formatDayTag(b.startDate);
+            listEl.appendChild(div);
+          }
+
+          const isNow = nowMs >= b.startMs && nowMs < b.endMs;
+          const isDone = nowMs >= b.endMs;
+          const isHl = blockHasSector(b, state.selectedSector);
+
+          const row = document.createElement("div");
+          row.className = "block-row";
+          if (isDone) row.classList.add("is-completed");
+          if (isHl) row.classList.add("is-highlighted");
+          if (isNow) row.classList.add("is-active-now");
+
+          const is1h = b.durationMs <= 3600000;
+          let statusBadge = "";
+          if (isNow) {
+            statusBadge = `<span class="block-tag now">EN CURSO</span>`;
+          } else if (isDone) {
+            statusBadge = `<span class="block-tag done">✓ Listo</span>`;
+          } else if (isHl) {
+            statusBadge = `<span class="block-tag mine">Tu circuito</span>`;
+          }
+
+          const daySub = b.isNextDay
+            ? `<span class="block-sub-day">${formatDayTag(b.startDate)}</span>`
+            : "";
+
+          row.innerHTML = `
+            <span class="block-time tabular">${formatTime12h(b.startMs)} – ${formatTime12h(b.endMs)}</span>
+            <div class="block-main-info">
+              <span class="block-circuit">${b.label}</span>
+              ${daySub}
+            </div>
+            <span class="block-right-meta">
+              <span class="dur-chip ${is1h ? "is-1h" : ""}">${b.durationLabel}</span>
+              ${statusBadge}
+            </span>
+          `;
+          listEl.appendChild(row);
+        });
+
+        if (blocks.length) {
+          const first = blocks[0];
+          const last = blocks[blocks.length - 1];
+          document.getElementById("scheduleFooterInfo").textContent =
+            `${blocks.length} bloques · ${formatTime12h(first.startMs)} a ${formatTime12h(last.endMs)}`;
+        }
+      }
+
+      /* ========================================================================
+         8. MODAL ADMIN JSON (SOPORTA WHATSAPP TEXTO Y JSON COMPLETO)
+         ======================================================================== */
+      function parseBlocksInput(rawText, baseDateStr) {
+        const trimmed = String(rawText || "").trim();
+        if (!trimmed) return null;
+
+        // Si el usuario pegó JSON directamente
+        if (trimmed.startsWith("{") || trimmed.startsWith("[")) {
+          try {
+            const parsed = JSON.parse(trimmed);
+            if (Array.isArray(parsed)) {
+              return normalizeConfig({ ...state.config, blocks: parsed }).blocks;
+            }
+            return normalizeConfig(parsed).blocks;
+          } catch (_) {}
+        }
+
+        // Si pegó texto estilo WhatsApp (*10:00-13:00:* Samariapo/Carinagua) o HH:MM-HH:MM | Sector
+        const parts = String(baseDateStr || "2026-12-25").split("-").map(Number);
+        const by = parts[0] || 2026;
+        const bm = parts[1] || 12;
+        const bd = parts[2] || 25;
+
+        const lines = trimmed.split(/\r?\n/);
+        const blocks = [];
+        let dayOff = 0;
+        let prevMin = -1;
+
+        lines.forEach((line) => {
+          const clean = line.replace(/\*/g, "").trim();
+          if (!clean) return;
+          const m = clean.match(/^(\d{1,2}:\d{2})\s*[-–]\s*(\d{1,2}:\d{2})\s*[|:]\s*(.+)$/);
+          if (!m) return;
+
+          const st = m[1].split(":").map(Number);
+          const en = m[2].split(":").map(Number);
+          let sh = st[0] || 0, sm = st[1] || 0;
+          let eh = en[0] || 0, em = en[1] || 0;
+
+          if (sh === 24 && sm === 0) { dayOff += 1; sh = 0; sm = 0; }
+          else if (prevMin >= 0 && (sh * 60 + sm) < prevMin) { dayOff += 1; }
+
+          let endOff = dayOff;
+          if (eh === 24 && em === 0) { eh = 0; em = 0; endOff = dayOff + 1; }
+          else if ((eh * 60 + em) <= (sh * 60 + sm)) { endOff = dayOff + 1; }
+
+          prevMin = sh * 60 + sm;
+          const dStart = new Date(by, bm - 1, bd + dayOff, sh, sm, 0, 0);
+          const dEnd = new Date(by, bm - 1, bd + endOff, eh, em, 0, 0);
+          const lbl = m[3].trim().replace(/\s*\/\s*/g, " / ");
+
+          blocks.push({
+            start: formatLocalISO(dStart),
+            end: formatLocalISO(dEnd),
+            label: lbl,
+            sectors: splitSectorsFromLabel(lbl)
+          });
+        });
+
+        return blocks.length ? blocks : null;
+      }
+
+      function buildConfigFromAdminModal() {
+        const baseDate = document.getElementById("cfgBaseDateInput").value || "2026-12-25";
+        const parsedBlocks = parseBlocksInput(document.getElementById("cfgBlocksInput").value, baseDate);
+        const ver = Math.max(1, Number(document.getElementById("cfgVersionInput").value) || (state.config.version + 1));
+
+        return {
+          version: ver,
+          mode: "contingency",
+          title: document.getElementById("cfgTitleInput").value.trim() || state.config.title,
+          subtitle: document.getElementById("cfgSubtitleInput").value.trim() || state.config.subtitle,
+          blocks: parsedBlocks || cloneObj(state.config.blocks)
+        };
+      }
+
+      function refreshAdminJsonPreview() {
+        const obj = buildConfigFromAdminModal();
+        document.getElementById("cfgPreviewVersionBadge").textContent = `v${obj.version}`;
+        document.getElementById("cfgJsonPreview").value = JSON.stringify(obj, null, 2);
+      }
+
+      function openConfigModal() {
+        document.getElementById("cfgCurrentVersion").textContent = `v${state.config.version}`;
+        document.getElementById("cfgTitleInput").value = state.config.title;
+        document.getElementById("cfgSubtitleInput").value = state.config.subtitle;
+        document.getElementById("cfgVersionInput").value = String(state.config.version + 1);
+
+        const firstBlock = state.config.blocks[0];
+        const baseDate = firstBlock ? String(firstBlock.start).slice(0, 10) : "2026-12-25";
+        document.getElementById("cfgBaseDateInput").value = baseDate;
+
+        document.getElementById("cfgBlocksInput").value = state.config.blocks
+          .map((b) => {
+            const st = String(b.start).slice(11, 16);
+            const en = String(b.end).slice(11, 16);
+            return `${st}-${en} | ${b.label}`;
+          })
+          .join("\n");
+
+        refreshAdminJsonPreview();
+        openModal("modalConfig");
+      }
+
+      /* ========================================================================
+         9. GENERADOR DE AFICHE PNG (CANVAS HTML5 100% OFFLINE)
          ======================================================================== */
       function roundRectPath(ctx, x, y, w, h, r) {
         ctx.beginPath();
@@ -2263,10 +2551,10 @@
         ctx.fillStyle = bgGrad;
         ctx.fillRect(0, 0, W, H);
 
-        // Mapa si está disponible
+        // Mapa sutil si cargó ./fondo-mapa.png
         if (state.loadedMapImg) {
           ctx.save();
-          ctx.globalAlpha = 0.24;
+          ctx.globalAlpha = 0.22;
           const img = state.loadedMapImg;
           const scale = Math.max(W / img.width, H / img.height);
           const dw = img.width * scale;
@@ -2288,97 +2576,144 @@
         ctx.fillStyle = g2;
         ctx.fillRect(0, 0, W, H);
 
-        const isCont = state.activeMode === "contingencia";
         const highlightEnabled = document.getElementById("posterHighlightCheck").checked;
-        const padX = 64;
-        const topY = isStory ? 120 : 74;
+        const padX = 56;
+        const topY = isStory ? 108 : 64;
 
-        ctx.fillStyle = isCont ? "#f59e0b" : "#38bdf8";
-        ctx.font = "800 28px Inter, system-ui, sans-serif";
+        ctx.fillStyle = "#f59e0b";
+        ctx.font = "800 26px Inter, system-ui, sans-serif";
         ctx.textAlign = "center";
-        ctx.fillText("PUERTO AYACUCHO · MUNICIPIO ATURES", W / 2, topY);
+        ctx.fillText("PUERTO AYACUCHO · ESTADO AMAZONAS", W / 2, topY);
 
         ctx.fillStyle = "#ffffff";
-        ctx.font = "900 60px Inter, system-ui, sans-serif";
-        ctx.fillText(
-          isCont ? "CONTINGENCIA 24 DIC" : "CRONOGRAMA ELÉCTRICO",
-          W / 2,
-          topY + 74
-        );
+        ctx.font = "900 54px Inter, system-ui, sans-serif";
+        ctx.fillText(`LUZ AMAZONAS · ${state.config.title}`, W / 2, topY + 66);
 
-        const dateStr = isCont ? state.config.contingencia.date : state.selectedDateStr;
         ctx.fillStyle = "#cbd5e1";
-        ctx.font = "700 32px Inter, system-ui, sans-serif";
-        ctx.fillText(formatLongDate(dateStr).toUpperCase(), W / 2, topY + 130);
+        ctx.font = "700 25px Inter, system-ui, sans-serif";
+        ctx.fillText(state.config.subtitle.toUpperCase(), W / 2, topY + 112);
 
-        const blocks = isCont ? getContingenciaBlocks() : getCyclicDayBlocks(state.selectedDateStr);
-        const listTop = topY + (isStory ? 225 : 192);
-        const listBottom = H - (isStory ? 190 : 125);
+        const rawBlocks = getResolvedBlocks();
+        const rows = [];
+        let addedDivider = false;
+
+        rawBlocks.forEach((b) => {
+          if (b.isNextDay && !addedDivider) {
+            addedDivider = true;
+            rows.push({
+              type: "divider",
+              text: formatDayTag(b.startDate).toUpperCase()
+            });
+          }
+          rows.push({
+            type: "block",
+            timeText: `${formatTime12h(b.startMs)} – ${formatTime12h(b.endMs)}`,
+            sectorText: b.label,
+            durText: b.durationLabel,
+            is1h: b.durationMs <= 3600000,
+            isHl: highlightEnabled && blockHasSector(b, state.selectedSector)
+          });
+        });
+
+        const listTop = topY + (isStory ? 166 : 148);
+        const listBottom = H - (isStory ? 128 : 88);
         const availH = listBottom - listTop;
-        const gap = isCont ? (isStory ? 34 : 26) : (isStory ? 20 : 14);
-        const maxRowH = isCont ? (isStory ? 205 : 168) : (isStory ? 148 : 108);
-        const rowH = Math.min(maxRowH, (availH - gap * (blocks.length - 1)) / blocks.length);
 
-        blocks.forEach((b, idx) => {
-          const y = listTop + idx * (rowH + gap);
-          const isHl = highlightEnabled && (isCont
-            ? state.hlContingencia === b.index
-            : state.hlCiclico === b.circuit);
+        const dividerCount = rows.filter((r) => r.type === "divider").length;
+        const blockCount = rows.filter((r) => r.type === "block").length;
+        const dividerH = isStory ? 44 : 34;
+        const gap = isStory ? 16 : 10;
+        const totalGaps = Math.max(0, rows.length - 1) * gap;
+        const rawRowH = (availH - dividerCount * dividerH - totalGaps) / Math.max(1, blockCount);
+        const rowH = Math.min(isStory ? 132 : 96, Math.max(66, rawRowH));
 
-          roundRectPath(ctx, padX, y, W - padX * 2, rowH, 24);
-          ctx.fillStyle = isHl ? "rgba(56, 189, 248, 0.24)" : "rgba(11, 24, 46, 0.78)";
+        const timeFontPx = rowH < 82 ? 23 : 26;
+        const sectorFontPx = rowH < 82 ? 27 : 31;
+        const durFontPx = 20;
+        const timeBoxW = rowH < 82 ? 314 : 338;
+        const durBoxW = 74;
+
+        let curY = listTop;
+        rows.forEach((item) => {
+          if (item.type === "divider") {
+            const midY = curY + dividerH / 2;
+            ctx.strokeStyle = "rgba(56, 189, 248, 0.35)";
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(padX, midY);
+            ctx.lineTo(W / 2 - 190, midY);
+            ctx.moveTo(W / 2 + 190, midY);
+            ctx.lineTo(W - padX, midY);
+            ctx.stroke();
+
+            ctx.fillStyle = "#7dd3fc";
+            ctx.font = "800 21px Inter, system-ui, sans-serif";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText(item.text, W / 2, midY);
+            curY += dividerH + gap;
+            return;
+          }
+
+          roundRectPath(ctx, padX, curY, W - padX * 2, rowH, 18);
+          ctx.fillStyle = item.isHl ? "rgba(56, 189, 248, 0.25)" : "rgba(11, 24, 46, 0.82)";
           ctx.fill();
-          ctx.lineWidth = isHl ? 3 : 1.5;
-          ctx.strokeStyle = isHl ? "rgba(56, 189, 248, 0.85)" : "rgba(148, 197, 255, 0.22)";
+          ctx.lineWidth = item.isHl ? 3 : 1.5;
+          ctx.strokeStyle = item.isHl ? "rgba(56, 189, 248, 0.88)" : "rgba(148, 197, 255, 0.22)";
           ctx.stroke();
 
-          const timeW = 350;
-          roundRectPath(ctx, padX + 18, y + 18, timeW, rowH - 36, 16);
-          ctx.fillStyle = isHl ? "rgba(56, 189, 248, 0.30)" : "rgba(255, 255, 255, 0.08)";
+          const innerPad = Math.max(10, Math.round(rowH * 0.14));
+          roundRectPath(ctx, padX + 14, curY + innerPad, timeBoxW, rowH - innerPad * 2, 12);
+          ctx.fillStyle = item.isHl ? "rgba(56, 189, 248, 0.30)" : "rgba(255, 255, 255, 0.08)";
           ctx.fill();
 
           ctx.fillStyle = "#ffffff";
-          ctx.font = "800 30px Inter, system-ui, sans-serif";
+          ctx.font = `800 ${timeFontPx}px Inter, system-ui, sans-serif`;
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
-          ctx.fillText(
-            `${formatTime12h(b.startMs)} – ${formatTime12h(b.endMs)}`,
-            padX + 18 + timeW / 2,
-            y + rowH / 2
-          );
+          ctx.fillText(item.timeText, padX + 14 + timeBoxW / 2, curY + rowH / 2);
 
-          ctx.fillStyle = isHl ? "#ffffff" : "#e2e8f0";
-          ctx.font = isCont ? "800 36px Inter, system-ui, sans-serif" : "800 31px Inter, system-ui, sans-serif";
+          ctx.fillStyle = item.isHl ? "#ffffff" : "#e2e8f0";
+          ctx.font = `800 ${sectorFontPx}px Inter, system-ui, sans-serif`;
           ctx.textAlign = "left";
-          const labelTxt = isCont ? b.name : CYCLIC_CIRCUITS[b.circuit].full;
-          ctx.fillText(labelTxt, padX + timeW + 44, y + rowH / 2);
+          ctx.fillText(item.sectorText, padX + timeBoxW + 34, curY + rowH / 2);
+
+          const durX = W - padX - durBoxW - 16;
+          const durH = Math.min(42, rowH - innerPad * 2);
+          const durY = curY + (rowH - durH) / 2;
+          roundRectPath(ctx, durX, durY, durBoxW, durH, 10);
+          ctx.fillStyle = item.is1h ? "rgba(245, 158, 11, 0.22)" : "rgba(255, 255, 255, 0.08)";
+          ctx.fill();
+          ctx.strokeStyle = item.is1h ? "rgba(245, 158, 11, 0.55)" : "rgba(255, 255, 255, 0.16)";
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+
+          ctx.fillStyle = item.is1h ? "#fde68a" : "#cbd5e1";
+          ctx.font = `800 ${durFontPx}px Inter, system-ui, sans-serif`;
+          ctx.textAlign = "center";
+          ctx.fillText(item.durText, durX + durBoxW / 2, curY + rowH / 2);
+
+          curY += rowH + gap;
         });
 
         ctx.textBaseline = "alphabetic";
         ctx.textAlign = "center";
         ctx.fillStyle = "rgba(148, 163, 184, 0.85)";
-        ctx.font = "600 24px Inter, system-ui, sans-serif";
-        ctx.fillText("Luz Amazonas · Puerto Ayacucho · 5.6552° N / 67.6001° W", W / 2, H - (isStory ? 82 : 48));
+        ctx.font = "600 22px Inter, system-ui, sans-serif";
+        ctx.fillText("Luz Amazonas · Puerto Ayacucho · 5.6552° N / 67.6001° W", W / 2, H - (isStory ? 56 : 34));
       }
 
       function openPosterModal() {
-        const isCont = state.activeMode === "contingencia";
-        const hasSel = isCont ? state.hlContingencia >= 0 : state.hlCiclico >= 0;
         const lbl = document.getElementById("posterHighlightLabel");
-        if (hasSel) {
-          const name = isCont
-            ? (getContingenciaBlocks()[state.hlContingencia]?.name || "mi sector")
-            : CYCLIC_CIRCUITS[state.hlCiclico].short;
-          lbl.textContent = `Resaltar sector: ${name}`;
-        } else {
-          lbl.textContent = "Resaltar sector (ninguno seleccionado)";
-        }
+        lbl.textContent = state.selectedSector
+          ? `Resaltar mi circuito: ${state.selectedSector}`
+          : "Resaltar mi circuito (ninguno seleccionado)";
         renderPosterCanvas();
         openModal("modalPoster");
       }
 
       /* ========================================================================
-         9. CONTROL DE MODALES Y EVENTOS
+         10. MODALES Y EVENTOS
          ======================================================================== */
       function openModal(id) {
         const el = document.getElementById(id);
@@ -2401,87 +2736,90 @@
           btn.addEventListener("click", () => closeModal(btn.getAttribute("data-close")));
         });
 
-        // Encabezado y selector de modo
         document.getElementById("btnSyncNow").addEventListener("click", () => fetchRemoteConfig(true));
         document.getElementById("btnOpenPosterHeader").addEventListener("click", openPosterModal);
         document.getElementById("btnOpenPosterFooter").addEventListener("click", openPosterModal);
-        document.getElementById("btnOpenCalib").addEventListener("click", openCalibModal);
-        document.getElementById("btnOpenBg").addEventListener("click", () => openModal("modalBg"));
+        document.getElementById("btnOpenConfig").addEventListener("click", openConfigModal);
+        document.getElementById("btnScheduleAlert").addEventListener("click", handleScheduleAlertClick);
 
-        document.getElementById("btnModeContingencia").addEventListener("click", () => switchMode("contingencia"));
-        document.getElementById("btnModeCiclico").addEventListener("click", () => switchMode("ciclico"));
-        document.getElementById("btnGoCiclico").addEventListener("click", () => switchMode("ciclico"));
+        // Botón secreto JSON: 7 toques seguidos en "Luz Amazonas" (margen máx 2.5s entre toques)
+        let tapCount = 0;
+        let lastTapTime = 0;
+        document.getElementById("brandTitleTrigger").addEventListener("click", () => {
+          const now = Date.now();
+          if (now - lastTapTime > 2500) {
+            tapCount = 1;
+          } else {
+            tapCount += 1;
+          }
+          lastTapTime = now;
 
-        // Controles de fecha (Plan Cíclico)
-        document.getElementById("scheduleDateInput").addEventListener("change", (e) => {
-          if (e.target.value) {
-            state.selectedDateStr = e.target.value;
-            renderSchedule();
+          if (tapCount >= 7) {
+            tapCount = 0;
+            state.adminVisible = !state.adminVisible;
+            document.getElementById("btnOpenConfig").classList.toggle("visible", state.adminVisible);
+            showToast(state.adminVisible ? "Modo Admin activado" : "Modo Admin oculto");
           }
         });
 
-        document.getElementById("btnPrevDay").addEventListener("click", () => {
-          const d = parseLocalDateTime(state.selectedDateStr, "12:00");
-          d.setDate(d.getDate() - 1);
-          state.selectedDateStr = toDateStr(d);
-          renderSchedule();
+        // Actualización en vivo de la vista previa JSON en modal Admin
+        ["cfgTitleInput", "cfgSubtitleInput", "cfgVersionInput", "cfgBaseDateInput", "cfgBlocksInput"].forEach((id) => {
+          document.getElementById(id).addEventListener("input", refreshAdminJsonPreview);
         });
 
-        document.getElementById("btnNextDay").addEventListener("click", () => {
-          const d = parseLocalDateTime(state.selectedDateStr, "12:00");
-          d.setDate(d.getDate() + 1);
-          state.selectedDateStr = toDateStr(d);
-          renderSchedule();
-        });
-
-        document.getElementById("btnToday").addEventListener("click", () => {
-          state.selectedDateStr = toDateStr(new Date());
-          renderSchedule();
-        });
-
-        // Modal Recalibrar
-        ["calibDefaultMode", "calibCircuit", "calibRefDate", "calibRefTime", "calibBlockHours"].forEach((id) => {
-          const el = document.getElementById(id);
-          el.addEventListener("input", refreshCalibJsonPreview);
-          el.addEventListener("change", refreshCalibJsonPreview);
-        });
-
-        document.getElementById("btnSaveLocal").addEventListener("click", () => {
-          const cfg = buildConfigFromForm(false);
+        document.getElementById("btnApplyLocal").addEventListener("click", () => {
+          const cfg = buildConfigFromAdminModal();
           safeSetStorage(STORAGE_KEYS.localOverride, JSON.stringify(cfg));
-          state.userSwitchedMode = false;
           applyConfig(cfg, true);
           renderFilterPills();
           renderLive(true);
           renderSchedule();
-          closeModal("modalCalib");
-          showToast("Ajuste guardado localmente");
+          closeModal("modalConfig");
+          showToast("Vista previa local aplicada");
         });
 
         document.getElementById("btnRestoreFactory").addEventListener("click", () => {
           safeRemoveStorage(STORAGE_KEYS.localOverride);
           safeRemoveStorage(STORAGE_KEYS.configCache);
-          state.userSwitchedMode = false;
           state.syncStatus = "offline";
           applyConfig(DEFAULT_CONFIG, false);
           renderFilterPills();
           renderLive(true);
           renderSchedule();
-          closeModal("modalCalib");
+          closeModal("modalConfig");
           showToast("Valores de fábrica restaurados");
         });
 
         document.getElementById("btnCopyConfigJson").addEventListener("click", () => {
-          refreshCalibJsonPreview();
-          const ta = document.getElementById("calibJsonPreview");
+          refreshAdminJsonPreview();
+          const ta = document.getElementById("cfgJsonPreview");
           ta.focus();
           ta.select();
           ta.setSelectionRange(0, 99999);
           try {
-            document.execCommand("copy");
-            showToast("config.json copiado · Pégalo en GitHub");
+            const ok = document.execCommand("copy");
+            showToast(ok ? "config.json copiado · Pégalo en GitHub" : "Selecciona y copia el JSON manualmente");
           } catch (_) {
-            showToast("Selecciona el JSON y cópialo manualmente");
+            showToast("Selecciona y copia el JSON manualmente");
+          }
+        });
+
+        document.getElementById("btnDownloadConfigJson").addEventListener("click", () => {
+          refreshAdminJsonPreview();
+          try {
+            const content = document.getElementById("cfgJsonPreview").value;
+            const blob = new Blob([content], { type: "application/json;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "config.json";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            showToast("config.json descargado");
+          } catch (_) {
+            showToast("No se pudo descargar config.json");
           }
         });
 
@@ -2498,32 +2836,30 @@
         document.getElementById("posterHighlightCheck").addEventListener("change", renderPosterCanvas);
 
         document.getElementById("btnDownloadPoster").addEventListener("click", () => {
-          const canvas = document.getElementById("posterCanvas");
-          const dateTag = state.activeMode === "contingencia"
-            ? state.config.contingencia.date
-            : state.selectedDateStr;
-          const link = document.createElement("a");
-          link.download = `luz-amazonas-${dateTag}.png`;
-          link.href = canvas.toDataURL("image/png");
-          link.click();
-          showToast("Afiche PNG descargado");
+          try {
+            const canvas = document.getElementById("posterCanvas");
+            const link = document.createElement("a");
+            link.download = `luz-amazonas-${normalizeText(state.config.title).replace(/\s+/g, "-")}.png`;
+            link.href = canvas.toDataURL("image/png");
+            link.click();
+            showToast("Afiche PNG descargado");
+          } catch (_) {
+            showToast("No se pudo descargar la imagen en este navegador");
+          }
         });
 
         document.getElementById("btnSharePoster").addEventListener("click", () => {
-          const canvas = document.getElementById("posterCanvas");
-          const dateTag = state.activeMode === "contingencia"
-            ? state.config.contingencia.date
-            : state.selectedDateStr;
           try {
+            const canvas = document.getElementById("posterCanvas");
             canvas.toBlob(async (blob) => {
               if (!blob) return;
-              const file = new File([blob], `luz-amazonas-${dateTag}.png`, { type: "image/png" });
+              const file = new File([blob], "luz-amazonas-pac.png", { type: "image/png" });
               if (navigator.canShare && navigator.canShare({ files: [file] })) {
                 try {
                   await navigator.share({
                     files: [file],
-                    title: "Luz Amazonas",
-                    text: `Cronograma eléctrico Puerto Ayacucho (${dateTag})`
+                    title: `Luz Amazonas · ${state.config.title}`,
+                    text: `${state.config.title} (${state.config.subtitle})`
                   });
                 } catch (_) {}
               } else {
@@ -2534,54 +2870,12 @@
             showToast("Usa Descargar PNG para guardar la imagen");
           }
         });
-
-        // Modal Fondo
-        document.getElementById("bgOpacityRange").addEventListener("input", (e) => {
-          const val = Number(e.target.value) / 100;
-          document.documentElement.style.setProperty("--map-opacity", String(val));
-          document.getElementById("bgOpacityVal").textContent = `${e.target.value}%`;
-          safeSetStorage(STORAGE_KEYS.bgOpacity, String(val));
-        });
-
-        document.getElementById("bgFileInput").addEventListener("change", (e) => {
-          const file = e.target.files && e.target.files[0];
-          if (!file) return;
-          const reader = new FileReader();
-          reader.onload = (ev) => {
-            const img = new Image();
-            img.onload = () => {
-              const maxDim = 1400;
-              const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
-              const c = document.createElement("canvas");
-              c.width = Math.round(img.width * scale);
-              c.height = Math.round(img.height * scale);
-              c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
-              const dataUrl = c.toDataURL("image/jpeg", 0.78);
-              safeSetStorage(STORAGE_KEYS.customBg, dataUrl);
-              loadMapBackground(dataUrl);
-              showToast("Fondo personalizado aplicado");
-            };
-            img.src = ev.target.result;
-          };
-          reader.readAsDataURL(file);
-        });
-
-        document.getElementById("btnResetBg").addEventListener("click", () => {
-          safeRemoveStorage(STORAGE_KEYS.customBg);
-          safeRemoveStorage(STORAGE_KEYS.bgOpacity);
-          document.documentElement.style.setProperty("--map-opacity", "0.34");
-          document.getElementById("bgOpacityRange").value = "34";
-          document.getElementById("bgOpacityVal").textContent = "34%";
-          loadMapBackground("./fondo-mapa.png");
-          showToast("Fondo restaurado por defecto");
-        });
       }
 
       /* ========================================================================
-         10. INICIALIZACIÓN
+         11. INICIALIZACIÓN
          ======================================================================== */
       function init() {
-        state.selectedDateStr = toDateStr(new Date());
         loadInitialLocalState();
         bindEvents();
         renderFilterPills();
