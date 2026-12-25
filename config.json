@@ -1,36 +1,92 @@
-﻿{
-  "version": 3,
-  "defaultMode": "ciclico",
-  "contingencia": {
-    "title": "Contingencia 24 Dic",
-    "date": "2026-12-24",
-    "blocks": [
-      {
-        "start": "10:30",
-        "end": "13:30",
-        "name": "Samariapo / Carinagua"
-      },
-      {
-        "start": "13:30",
-        "end": "16:30",
-        "name": "Aeropuerto / Pavoni"
-      },
-      {
-        "start": "16:30",
-        "end": "19:30",
-        "name": "Cerro Perico / Exprés"
-      },
-      {
-        "start": "19:30",
-        "end": "22:30",
-        "name": "Aramare / Gobernación"
-      }
-    ]
-  },
-  "ciclico": {
-    "refDate": "2026-12-24",
-    "refTime": "09:00",
-    "refIndex": 1,
-    "blockHours": 3
-  }
+{
+  "version": 4,
+  "mode": "contingency",
+  "title": "PAC 25DIC26",
+  "subtitle": "Viernes 25 – Madrugada 26 Dic 2026",
+  "blocks": [
+    {
+      "start": "2026-12-25T10:00",
+      "end": "2026-12-25T13:00",
+      "label": "Samariapo / Carinagua",
+      "sectors": [
+        "Samariapo",
+        "Carinagua"
+      ]
+    },
+    {
+      "start": "2026-12-25T13:00",
+      "end": "2026-12-25T16:00",
+      "label": "Aramare / Gobernación",
+      "sectors": [
+        "Aramare",
+        "Gobernación"
+      ]
+    },
+    {
+      "start": "2026-12-25T16:00",
+      "end": "2026-12-25T19:00",
+      "label": "Cerro Perico / Exprés",
+      "sectors": [
+        "Cerro Perico",
+        "Exprés"
+      ]
+    },
+    {
+      "start": "2026-12-25T19:00",
+      "end": "2026-12-25T22:00",
+      "label": "Aeropuerto / Pavoni",
+      "sectors": [
+        "Aeropuerto",
+        "Pavoni"
+      ]
+    },
+    {
+      "start": "2026-12-25T22:00",
+      "end": "2026-12-25T23:00",
+      "label": "Carinagua",
+      "sectors": [
+        "Carinagua"
+      ]
+    },
+    {
+      "start": "2026-12-25T23:00",
+      "end": "2026-12-26T00:00",
+      "label": "Samariapo",
+      "sectors": [
+        "Samariapo"
+      ]
+    },
+    {
+      "start": "2026-12-26T00:00",
+      "end": "2026-12-26T01:00",
+      "label": "Gobernación",
+      "sectors": [
+        "Gobernación"
+      ]
+    },
+    {
+      "start": "2026-12-26T01:00",
+      "end": "2026-12-26T02:00",
+      "label": "Aramare",
+      "sectors": [
+        "Aramare"
+      ]
+    },
+    {
+      "start": "2026-12-26T02:00",
+      "end": "2026-12-26T03:00",
+      "label": "Cerro Perico",
+      "sectors": [
+        "Cerro Perico"
+      ]
+    },
+    {
+      "start": "2026-12-26T03:00",
+      "end": "2026-12-26T04:00",
+      "label": "Exprés",
+      "sectors": [
+        "Exprés"
+      ]
+    }
+  ]
 }
