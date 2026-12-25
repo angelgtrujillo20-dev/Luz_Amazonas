@@ -1,8 +1,8 @@
 {
-  "version": 5,
-  "updatedAt": "2026-12-25T13:08:00-04:00",
+  "version": 4,
+  "updatedAt": "2026-12-25T11:20:00-04:00",
   "mode": "contingencia",
-  "title": "PAC 25DIC26",
+  "title": "ADMINISTRACIÓN 25DIC26",
   "subtitle": "Puerto Ayacucho - Municipio Atures",
   "date": "2026-12-25",
   "blocks": [
@@ -23,10 +23,10 @@
       "end": "16:00",
       "endDate": "2026-12-25",
       "sectors": [
-        "Aramare",
-        "Gobernación"
+        "Aeropuerto",
+        "Pavoni"
       ],
-      "label": "Aramare / Gobernación"
+      "label": "Aeropuerto / Pavoni"
     },
     {
       "date": "2026-12-25",
@@ -45,10 +45,10 @@
       "end": "22:00",
       "endDate": "2026-12-25",
       "sectors": [
-        "Aeropuerto",
-        "Pavoni"
+        "Aramare",
+        "Gobernación"
       ],
-      "label": "Aeropuerto / Pavoni"
+      "label": "Aramare / Gobernación"
     },
     {
       "date": "2026-12-25",
@@ -76,9 +76,9 @@
       "end": "01:00",
       "endDate": "2026-12-26",
       "sectors": [
-        "Gobernación"
+        "Aeropuerto"
       ],
-      "label": "Gobernación"
+      "label": "Aeropuerto"
     },
     {
       "date": "2026-12-26",
@@ -86,9 +86,9 @@
       "end": "02:00",
       "endDate": "2026-12-26",
       "sectors": [
-        "Aramare"
+        "Pavoni"
       ],
-      "label": "Aramare"
+      "label": "Pavoni"
     },
     {
       "date": "2026-12-26",
